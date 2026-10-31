@@ -5,6 +5,11 @@
 -- A pin's look:
 --   colour     its access rule; the "^" in "^$race|61" means the rule returns
 --              an AccessibilityLevel (race below)
+--   grey       its section's chest count at 0: the room checked the location
+--              (tick_section)
+-- PopTracker re-evaluates rules when an item changes, not a Lua table, so the
+-- autotracker brings LOGIC's changes here by incrementing the "logic" counter
+-- item (bump_logic).
 
 -- In logic, out of logic (only drag parts short), or neither, by one of
 -- Logic's tests; the out-of-logic view is asked only when logic says no.

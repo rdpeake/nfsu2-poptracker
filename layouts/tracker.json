@@ -1,4 +1,18 @@
 {
+  "room_group": {
+    "type": "group",
+    "header": "Room",
+    "content": {
+      "type": "itemgrid",
+      "h_alignment": "left",
+      "item_size": "32,32",
+      "rows": [
+        [
+          "status"
+        ]
+      ]
+    }
+  },
   "options_group": {
     "type": "group",
     "header": "Options",

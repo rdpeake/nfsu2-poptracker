@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Logic",
+    "type": "consumable",
+    "img": "images/icons/status_ok.png",
+    "codes": "logic",
+    "min_quantity": 0,
+    "max_quantity": -1
+  }
+]

@@ -11,7 +11,7 @@ Nothing under `tools/`, `tests/` or `data/` ships: `.gitattributes` marks them `
 | `tools/board.py`, `tools/make_images.py` | the career board's geometry per variant; draws the item icons, the stage cards and the board images (ImageMagick; run by hand, the images are committed) |
 | `tests/logic_test.lua` | replays `tests/fixtures/*.lua`: the pack's logic must agree with Archipelago's own at every point |
 | `tests/make_fixtures.py`, `tests/ap_core.py` | writes the fixtures from real seeds; needs an Archipelago checkout with this world (the script's docstring says how) |
-| `tests/room_test.lua` | option buttons and rule functions against a stand-in for PopTracker's Lua API |
+| `tests/room_test.lua` | the room handlers, option buttons and rule functions against a stand-in for PopTracker's Lua API |
 
 ## Syncing to the apworld
 

@@ -492,14 +492,16 @@ def part_config_layout(config: str, cars: int) -> dict:
     return {
         "panel_vertical": {
             "type": "array", "orientation": "vertical", "margin": "4,4",
-            "content": [{"type": "layout", "key": "options_group"},
+            "content": [{"type": "layout", "key": "room_group"},
+                        {"type": "layout", "key": "options_group"},
                         group],
         },
         "panel_horizontal": {
             "type": "array", "orientation": "vertical", "margin": "4,4",
             "content": [{"type": "array", "orientation": "horizontal",
                          "content": [{"type": "array", "orientation": "vertical",
-                                      "content": [{"type": "layout", "key": "options_group"}]}]},
+                                      "content": [{"type": "layout", "key": "room_group"},
+                                                  {"type": "layout", "key": "options_group"}]}]},
                         group],
         },
     }
