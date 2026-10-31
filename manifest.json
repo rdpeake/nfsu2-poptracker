@@ -1,0 +1,19 @@
+{
+  "name": "Need for Speed: Underground 2 (Archipelago)",
+  "game_name": "Need for Speed Underground 2",
+  "package_uid": "nfsu2_archipelago",
+  "package_version": "0.1.0",
+  "platform": "pc",
+  "author": "rdpeake",
+  "versions_url": "https://raw.githubusercontent.com/rdpeake/nfsu2-poptracker/main/versions.json",
+  "min_poptracker_version": "0.32.0",
+  "target_poptracker_version": "0.35.4",
+  "variants": {
+    "ap": {
+      "display_name": "Map tracker (Archipelago)",
+      "flags": [
+        "ap"
+      ]
+    }
+  }
+}

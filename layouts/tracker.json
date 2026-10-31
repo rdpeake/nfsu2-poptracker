@@ -1,0 +1,34 @@
+{
+  "maps": {
+    "type": "tabbed",
+    "tabs": [
+      {
+        "title": "Bayview",
+        "content": {
+          "type": "map",
+          "maps": [
+            "bayview"
+          ]
+        }
+      }
+    ]
+  },
+  "tracker_horizontal": {
+    "type": "dock",
+    "content": [
+      {
+        "type": "layout",
+        "key": "maps"
+      }
+    ]
+  },
+  "tracker_vertical": {
+    "type": "dock",
+    "content": [
+      {
+        "type": "layout",
+        "key": "maps"
+      }
+    ]
+  }
+}

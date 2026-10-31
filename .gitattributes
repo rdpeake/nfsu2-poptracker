@@ -1,0 +1,8 @@
+# What a player does not need stays out of `git archive`, and so out of the release zip.
+.gitattributes export-ignore
+.gitignore export-ignore
+tools/ export-ignore
+tests/ export-ignore
+data/ export-ignore
+synced.json export-ignore
+versions.json export-ignore
