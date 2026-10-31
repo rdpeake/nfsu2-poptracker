@@ -1,4 +1,4 @@
-"""Everything the pack derives from `data/` and the apworld: the Lua id tables.
+"""Everything the pack derives from `data/` and the apworld: the map pins, the Lua id tables.
 
 `outputs(world, data_dir)` returns {pack-relative path: file text}; the sync
 command writes or compares them.
@@ -11,10 +11,13 @@ import json
 from pathlib import Path
 
 RACE_TYPES = ("CIRCUIT", "SPRINT", "STREETX", "DRAG", "DRIFT", "SPONSOR")
+RACE_TYPE_NAMES = {"CIRCUIT": "Circuit", "SPRINT": "Sprint", "STREETX": "Street X",
+                   "DRAG": "Drag", "DRIFT": "Drift", "SPONSOR": "Sponsor", "URL": "URL"}
 SPONSOR_SLOTS = 3
 DEMO_RECORDS = 1000
 """Records from here on are the demo career, not the player's."""
 
+MAP = "bayview"
 GENERATED_LUA = "scripts/generated/tables.lua"
 
 
@@ -37,11 +40,48 @@ def item_code_part(part: int, slot: int | None) -> str:
     return f"part_{part}" if slot is None else f"part_{slot + 1}_{part}"
 
 
+def title_case(key: str) -> str:
+    return key.replace("_", " ").title()
+
+
+def section_name(race: dict) -> str:
+    word = RACE_TYPE_NAMES[race["type"]]
+    hidden = "Hidden " if race["hidden"] else ""
+    return f"{hidden}{word} #{race['index']}"
+
+
+def markers(data: dict) -> list[list[dict]]:
+    """The pinned races grouped by map position: races sharing a marker share
+    one pin, a section each."""
+    groups: dict[tuple[int, int], list[dict]] = {}
+    for race in pinned_races(data):
+        groups.setdefault((round(race["x"]), round(race["y"])), []).append(race)
+    return list(groups.values())
+
+
+def marker_name(races: list[dict]) -> str:
+    neighbourhood = title_case(races[0]["hood"])
+    if len(races) == 1:
+        return f"{neighbourhood}: {section_name(races[0])}"
+    return f"{neighbourhood}: {len(races)} races (#" + ", #".join(str(r["index"]) for r in races) + ")"
+
+
+def pin_codes(data: dict) -> dict[int, str]:
+    """record -> its pin section's code."""
+    return {race["index"]: f"@{marker_name(group)}/{section_name(race)}"
+            for group in markers(data) for race in group}
+
+
 # ---- reading -----------------------------------------------------------------
 
 def read_data(data_dir: Path) -> dict:
     return {name: json.loads((data_dir / f"{name}.json").read_text(encoding="utf-8"))
             for name in ("races", "shops", "regions")}
+
+
+def pinned_races(data: dict) -> list[dict]:
+    """The career records with a place on the map."""
+    return [r for r in data["races"] if r["index"] < DEMO_RECORDS and "x" in r]
 
 
 # ---- checks against the apworld ---------------------------------------------
@@ -287,13 +327,35 @@ def tables(world, data: dict, unlocks: dict) -> dict:
         "parts": parts,
         "race_type": {r["index"]: r["type"] for r in career_races},
         "suv": {race.index: True for race in game.career_events.values() if race.is_suv},
+        "hidden": {r["index"]: True for r in career_races if r["hidden"]},
         "region_opens_at": {r["index"]: r["region_opens_at"] for r in career_races if "region_opens_at" in r},
         "suv_stage": game.cars.suv_stage,
         "grand_final": {"record": game.career.grand_final.index, "stage": game.career.grand_final.stage},
         "sponsor_stages": list(game.career.sponsor_stages),
         "signable": signable,
         "car_slot_stage": {slot: game.career.garage_slot_stages[slot] for slot in garage_slots},
+        "pins": pin_codes(data),
     }
+
+
+# ---- locations ---------------------------------------------------------------
+
+def map_pins(data: dict) -> list[dict]:
+    out = []
+    for group in markers(data):
+        records = "|".join(str(race["index"]) for race in group)
+        first = group[0]
+        out.append({
+            "name": marker_name(group),
+            "visibility_rules": [f"$pin|{records}"],
+            "map_locations": [{"map": MAP, "x": round(first["x"]), "y": round(first["y"])}],
+            "sections": [{
+                "name": section_name(race),
+                "access_rules": [f"^$race|{race['index']}"],
+                "visibility_rules": [f"$pin|{race['index']}"],
+            } for race in group],
+        })
+    return out
 
 
 def parts_by_category(world) -> dict[int, list[dict]]:
@@ -463,6 +525,7 @@ def outputs(world, data_dir: Path) -> dict[str, str]:
             f"{world.meta['world_version']} and data/. Do not edit.\n")
     return {
         GENERATED_LUA: head + "return " + lua(lua_tables) + "\n",
+        "locations/bayview.json": dumps(map_pins(data)),
         "items/options.json": dumps(option_items(options)),
         "items/parts.json": dumps(part_definitions),
         **{part_config_file(config): dumps(part_config_layout(config, len(part_rows["per_car_each"])))

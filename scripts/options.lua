@@ -2,6 +2,9 @@
 -- (items/options.json). They start at the apworld's defaults and take the
 -- room's values at connect; a player may flip them, which changes only what
 -- the pack draws.
+--
+-- Rules read the buttons from `values`, which read_button keeps current, so
+-- a rule pass makes no item lookup.
 
 local values = {}
 

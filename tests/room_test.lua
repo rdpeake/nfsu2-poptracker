@@ -1,4 +1,5 @@
--- Runs the pack's scripts against a stand-in for PopTracker's Lua API.
+-- Runs the pack's scripts against a stand-in for PopTracker's Lua API: the rule
+-- functions the locations call.
 --
 --     lua tests/room_test.lua [pack root]
 
@@ -16,6 +17,8 @@ local function expect(ok, what)
 end
 
 -- ---- the stand-in -----------------------------------------------------------
+
+AccessibilityLevel = { None = 0, Partial = 1, Inspect = 3, SequenceBreak = 5, Normal = 6, Cleared = 7 }
 
 local objects = {}
 local layout_loads = {}
@@ -79,6 +82,7 @@ end
 Tracker = {
     AddItems = function() return true end,
     AddMaps = function() return true end,
+    AddLocations = function() return true end,
     AddLayouts = function(_, file)
         layout_loads[#layout_loads + 1] = file
         return true
@@ -112,6 +116,34 @@ expect(Tracker:FindObjectForCode("race_sanity").overlay == "Race Sanity: " .. de
     "a choice button reads name: value (" .. Tracker:FindObjectForCode("race_sanity").overlay .. ")")
 expect(Tracker:FindObjectForCode("per_race_checks").overlay == "Per-Race Checks: Yes",
     "a toggle button reads name: Yes")
+
+local function shown_hidden()
+    local n = 0
+    for record in pairs(TABLES.pins) do
+        if TABLES.hidden[record] and pin(tostring(record)) == 1 then
+            n = n + 1
+        end
+    end
+    return n
+end
+local hidden_total = 0
+for record in pairs(TABLES.pins) do
+    if TABLES.hidden[record] then
+        hidden_total = hidden_total + 1
+    end
+end
+expect(hidden_total > 0 and shown_hidden() == 0,
+    "with no room and default buttons (hidden races not in AP), no hidden race shows")
+press("hidden_races", "vanilla")
+expect(Tracker:FindObjectForCode("hidden_races").overlay == "Hidden Races: vanilla", "a pressed button shows its new value")
+expect(shown_hidden() == hidden_total, "hidden races vanilla with per-race checks: every hidden race (a check) shows")
+press("per_race_checks", 0)
+expect(shown_hidden() == 0, "hidden races vanilla, per-race checks off: no hidden race shows")
+press("hidden_races", "unhidden")
+expect(shown_hidden() == hidden_total, "hidden races unhidden: every hidden race shows")
+press("per_race_checks", 1)
+expect(shown_hidden() == hidden_total, "hidden races unhidden with per-race checks: every hidden race shows")
+press("hidden_races", "not_ap")
 
 local function parts_loaded()
     local last

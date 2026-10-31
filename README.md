@@ -7,6 +7,7 @@ reads the seed's career from slot data and shows what you can do next.
 
 ## What it shows
 
+- **Bayview** - the city map with a pin per career race. Races sharing a marker in the game share a pin, with a section each.
 - **Options** - a button per seed option the pack reads, as "name: value" (Race Sanity, Stage Exit Checks,
   Per-Race Checks, Hidden Races, SUV Races, Sponsor Races, Performance Part Sanity, Progressive
   Performance Parts). They start at the apworld's defaults and take the room's settings when you connect;

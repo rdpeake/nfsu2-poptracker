@@ -1,9 +1,13 @@
 TABLES = require("generated.tables")
+local Logic = require("logic")
+LOGIC = Logic.new(TABLES)
 
 Tracker:AddItems("items/options.json")
 Tracker:AddItems("items/parts.json")
 require("options")
 Tracker:AddMaps("maps.json")
+require("rules")
+Tracker:AddLocations("locations/bayview.json")
 Tracker:AddLayouts("layouts/grid.json")
 Tracker:AddLayouts(TABLES.part_config_files[TABLES.default_part_config])
 Tracker:AddLayouts("layouts/tracker.json")
