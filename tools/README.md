@@ -4,4 +4,30 @@ Nothing under `tools/`, `tests/` or `data/` ships: `.gitattributes` marks them `
 
 | path | what it is |
 |---|---|
+| `data/` | the static race, shop and map-region facts (positions in `images/map.png` pixels), **generated** by the maintainer's export and committed as is. Never hand-edit. |
+| `tools/sync_apworld.py` | regenerates everything the pack derives from the apworld and `data/`, records `synced.json`, runs the tests |
+| `tools/packgen.py` | what the sync generates (`outputs()` lists every file): `scripts/generated/tables.lua` |
+| `tools/apworld.py` | imports an apworld checkout or `.apworld` without Archipelago |
 | `tools/board.py`, `tools/make_images.py` | the career board's geometry per variant; draws the item icons, the stage cards and the board images (ImageMagick; run by hand, the images are committed) |
+| `tests/logic_test.lua` | replays `tests/fixtures/*.lua`: the pack's logic must agree with Archipelago's own at every point |
+| `tests/make_fixtures.py`, `tests/ap_core.py` | writes the fixtures from real seeds; needs an Archipelago checkout with this world (the script's docstring says how) |
+
+## Syncing to the apworld
+
+```sh
+python3 tools/sync_apworld.py --lua <lua 5.4>                  # write, record synced.json, test
+python3 tools/sync_apworld.py --check --lua <lua 5.4>          # compare and test, write nothing
+python3 tools/sync_apworld.py --apworld <checkout|.apworld>    # preview another version
+python3 tools/sync_apworld.py --check --schemas <PopTracker>/schema/packs   # also validate the JSON
+```
+
+The script's docstring says which apworld it reads and what `synced.json` records. The sync refuses an
+apworld whose records, regions or race types disagree with `data/`.
+
+The pack's logic is static, keyed by fixed ids: `scripts/generated/tables.lua` holds what each location id
+and retail career record is (`packgen.tables()` names every table). At connect, slot data's `tracker`
+block says which record each location is and what each stage needs; the rules are then table lookups
+(`scripts/logic.lua`).
+
+To refresh the fixtures after the apworld's logic changes, run `tests/make_fixtures.py` (its docstring
+names the environment it needs).

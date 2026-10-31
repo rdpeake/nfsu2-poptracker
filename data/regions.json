@@ -1,0 +1,56 @@
+{
+ "map": 2048,
+ "regions": {
+  "0": {
+   "name": "CITY CORE (+ the north airport apron)",
+   "opens_at": 0
+  },
+  "1": {
+   "name": "BEACON HILL (+ Pigeon Park)",
+   "opens_at": 2
+  },
+  "2": {
+   "name": "COAL HARBOUR EAST (+ airport south)",
+   "opens_at": 4
+  },
+  "3": {
+   "name": "JACKSON HEIGHTS",
+   "opens_at": 3
+  },
+  "4": {
+   "name": "COAL HARBOUR WEST",
+   "opens_at": 5
+  }
+ },
+ "start_region": 0,
+ "walls": [
+  {
+   "opens_at": 2,
+   "regions": [
+    0,
+    1
+   ]
+  },
+  {
+   "opens_at": 4,
+   "regions": [
+    0,
+    2
+   ]
+  },
+  {
+   "opens_at": 3,
+   "regions": [
+    1,
+    3
+   ]
+  },
+  {
+   "opens_at": 5,
+   "regions": [
+    2,
+    4
+   ]
+  }
+ ]
+}
