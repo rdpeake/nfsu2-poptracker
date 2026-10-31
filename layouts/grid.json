@@ -1,0 +1,533 @@
+{
+  "parts_career_progressive": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_margin": "2,2",
+    "item_size": "32,32",
+    "rows": [
+      [
+        "parts_0",
+        "parts_1",
+        "parts_2",
+        "parts_3",
+        "parts_4",
+        "parts_5",
+        "parts_6",
+        "parts_7",
+        "parts_8"
+      ]
+    ]
+  },
+  "parts_career_each": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_size": "20,20",
+    "item_margin": "1,1",
+    "rows": [
+      [
+        "part_0",
+        "part_1",
+        "part_2",
+        "part_3",
+        "part_4",
+        "part_5",
+        "part_6",
+        "part_7",
+        "part_8",
+        "part_9",
+        "part_10",
+        "part_11",
+        "part_12",
+        "part_13",
+        "part_14",
+        "part_15",
+        "part_16",
+        "part_17"
+      ],
+      [
+        "part_18",
+        "part_19",
+        "part_20",
+        "part_21",
+        "part_22",
+        "part_23",
+        "part_24",
+        "part_25",
+        "part_26",
+        "part_27",
+        "part_28",
+        "part_29",
+        "part_30",
+        "part_31",
+        "part_32",
+        "part_35",
+        "part_36",
+        "part_37"
+      ],
+      [
+        "part_38",
+        "part_39",
+        "part_40",
+        "part_41",
+        "part_42",
+        "part_43",
+        "part_44",
+        "part_45",
+        "part_46",
+        "part_47",
+        "part_48",
+        "part_49",
+        "part_50",
+        "part_51",
+        "part_52",
+        "part_53",
+        "part_54",
+        "part_55"
+      ]
+    ]
+  },
+  "parts_per_car_progressive": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_size": "20,20",
+    "item_margin": "1,1",
+    "rows": [
+      [
+        "car_1",
+        "parts_1_0",
+        "parts_1_1",
+        "parts_1_2",
+        "parts_1_3",
+        "parts_1_4",
+        "parts_1_5",
+        "parts_1_6",
+        "parts_1_7",
+        "parts_1_8"
+      ],
+      [
+        "car_2",
+        "parts_2_0",
+        "parts_2_1",
+        "parts_2_2",
+        "parts_2_3",
+        "parts_2_4",
+        "parts_2_5",
+        "parts_2_6",
+        "parts_2_7",
+        "parts_2_8"
+      ],
+      [
+        "car_3",
+        "parts_3_0",
+        "parts_3_1",
+        "parts_3_2",
+        "parts_3_3",
+        "parts_3_4",
+        "parts_3_5",
+        "parts_3_6",
+        "parts_3_7",
+        "parts_3_8"
+      ],
+      [
+        "car_4",
+        "parts_4_0",
+        "parts_4_1",
+        "parts_4_2",
+        "parts_4_3",
+        "parts_4_4",
+        "parts_4_5",
+        "parts_4_6",
+        "parts_4_7",
+        "parts_4_8"
+      ],
+      [
+        "car_5",
+        "parts_5_0",
+        "parts_5_1",
+        "parts_5_2",
+        "parts_5_3",
+        "parts_5_4",
+        "parts_5_5",
+        "parts_5_6",
+        "parts_5_7",
+        "parts_5_8"
+      ]
+    ]
+  },
+  "parts_off": {
+    "type": "text",
+    "text": "Performance parts are not checks in this seed."
+  },
+  "parts_per_car_each_1": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_size": "20,20",
+    "item_margin": "1,1",
+    "rows": [
+      [
+        "part_1_0",
+        "part_1_1",
+        "part_1_2",
+        "part_1_3",
+        "part_1_4",
+        "part_1_5",
+        "part_1_6",
+        "part_1_7",
+        "part_1_8",
+        "part_1_9",
+        "part_1_10",
+        "part_1_11",
+        "part_1_12",
+        "part_1_13",
+        "part_1_14",
+        "part_1_15",
+        "part_1_16",
+        "part_1_17"
+      ],
+      [
+        "part_1_18",
+        "part_1_19",
+        "part_1_20",
+        "part_1_21",
+        "part_1_22",
+        "part_1_23",
+        "part_1_24",
+        "part_1_25",
+        "part_1_26",
+        "part_1_27",
+        "part_1_28",
+        "part_1_29",
+        "part_1_30",
+        "part_1_31",
+        "part_1_32",
+        "part_1_35",
+        "part_1_36",
+        "part_1_37"
+      ],
+      [
+        "part_1_38",
+        "part_1_39",
+        "part_1_40",
+        "part_1_41",
+        "part_1_42",
+        "part_1_43",
+        "part_1_44",
+        "part_1_45",
+        "part_1_46",
+        "part_1_47",
+        "part_1_48",
+        "part_1_49",
+        "part_1_50",
+        "part_1_51",
+        "part_1_52",
+        "part_1_53",
+        "part_1_54",
+        "part_1_55"
+      ]
+    ]
+  },
+  "parts_per_car_each_2": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_size": "20,20",
+    "item_margin": "1,1",
+    "rows": [
+      [
+        "part_2_0",
+        "part_2_1",
+        "part_2_2",
+        "part_2_3",
+        "part_2_4",
+        "part_2_5",
+        "part_2_6",
+        "part_2_7",
+        "part_2_8",
+        "part_2_9",
+        "part_2_10",
+        "part_2_11",
+        "part_2_12",
+        "part_2_13",
+        "part_2_14",
+        "part_2_15",
+        "part_2_16",
+        "part_2_17"
+      ],
+      [
+        "part_2_18",
+        "part_2_19",
+        "part_2_20",
+        "part_2_21",
+        "part_2_22",
+        "part_2_23",
+        "part_2_24",
+        "part_2_25",
+        "part_2_26",
+        "part_2_27",
+        "part_2_28",
+        "part_2_29",
+        "part_2_30",
+        "part_2_31",
+        "part_2_32",
+        "part_2_35",
+        "part_2_36",
+        "part_2_37"
+      ],
+      [
+        "part_2_38",
+        "part_2_39",
+        "part_2_40",
+        "part_2_41",
+        "part_2_42",
+        "part_2_43",
+        "part_2_44",
+        "part_2_45",
+        "part_2_46",
+        "part_2_47",
+        "part_2_48",
+        "part_2_49",
+        "part_2_50",
+        "part_2_51",
+        "part_2_52",
+        "part_2_53",
+        "part_2_54",
+        "part_2_55"
+      ]
+    ]
+  },
+  "parts_per_car_each_3": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_size": "20,20",
+    "item_margin": "1,1",
+    "rows": [
+      [
+        "part_3_0",
+        "part_3_1",
+        "part_3_2",
+        "part_3_3",
+        "part_3_4",
+        "part_3_5",
+        "part_3_6",
+        "part_3_7",
+        "part_3_8",
+        "part_3_9",
+        "part_3_10",
+        "part_3_11",
+        "part_3_12",
+        "part_3_13",
+        "part_3_14",
+        "part_3_15",
+        "part_3_16",
+        "part_3_17"
+      ],
+      [
+        "part_3_18",
+        "part_3_19",
+        "part_3_20",
+        "part_3_21",
+        "part_3_22",
+        "part_3_23",
+        "part_3_24",
+        "part_3_25",
+        "part_3_26",
+        "part_3_27",
+        "part_3_28",
+        "part_3_29",
+        "part_3_30",
+        "part_3_31",
+        "part_3_32",
+        "part_3_35",
+        "part_3_36",
+        "part_3_37"
+      ],
+      [
+        "part_3_38",
+        "part_3_39",
+        "part_3_40",
+        "part_3_41",
+        "part_3_42",
+        "part_3_43",
+        "part_3_44",
+        "part_3_45",
+        "part_3_46",
+        "part_3_47",
+        "part_3_48",
+        "part_3_49",
+        "part_3_50",
+        "part_3_51",
+        "part_3_52",
+        "part_3_53",
+        "part_3_54",
+        "part_3_55"
+      ]
+    ]
+  },
+  "parts_per_car_each_4": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_size": "20,20",
+    "item_margin": "1,1",
+    "rows": [
+      [
+        "part_4_0",
+        "part_4_1",
+        "part_4_2",
+        "part_4_3",
+        "part_4_4",
+        "part_4_5",
+        "part_4_6",
+        "part_4_7",
+        "part_4_8",
+        "part_4_9",
+        "part_4_10",
+        "part_4_11",
+        "part_4_12",
+        "part_4_13",
+        "part_4_14",
+        "part_4_15",
+        "part_4_16",
+        "part_4_17"
+      ],
+      [
+        "part_4_18",
+        "part_4_19",
+        "part_4_20",
+        "part_4_21",
+        "part_4_22",
+        "part_4_23",
+        "part_4_24",
+        "part_4_25",
+        "part_4_26",
+        "part_4_27",
+        "part_4_28",
+        "part_4_29",
+        "part_4_30",
+        "part_4_31",
+        "part_4_32",
+        "part_4_35",
+        "part_4_36",
+        "part_4_37"
+      ],
+      [
+        "part_4_38",
+        "part_4_39",
+        "part_4_40",
+        "part_4_41",
+        "part_4_42",
+        "part_4_43",
+        "part_4_44",
+        "part_4_45",
+        "part_4_46",
+        "part_4_47",
+        "part_4_48",
+        "part_4_49",
+        "part_4_50",
+        "part_4_51",
+        "part_4_52",
+        "part_4_53",
+        "part_4_54",
+        "part_4_55"
+      ]
+    ]
+  },
+  "parts_per_car_each_5": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_size": "20,20",
+    "item_margin": "1,1",
+    "rows": [
+      [
+        "part_5_0",
+        "part_5_1",
+        "part_5_2",
+        "part_5_3",
+        "part_5_4",
+        "part_5_5",
+        "part_5_6",
+        "part_5_7",
+        "part_5_8",
+        "part_5_9",
+        "part_5_10",
+        "part_5_11",
+        "part_5_12",
+        "part_5_13",
+        "part_5_14",
+        "part_5_15",
+        "part_5_16",
+        "part_5_17"
+      ],
+      [
+        "part_5_18",
+        "part_5_19",
+        "part_5_20",
+        "part_5_21",
+        "part_5_22",
+        "part_5_23",
+        "part_5_24",
+        "part_5_25",
+        "part_5_26",
+        "part_5_27",
+        "part_5_28",
+        "part_5_29",
+        "part_5_30",
+        "part_5_31",
+        "part_5_32",
+        "part_5_35",
+        "part_5_36",
+        "part_5_37"
+      ],
+      [
+        "part_5_38",
+        "part_5_39",
+        "part_5_40",
+        "part_5_41",
+        "part_5_42",
+        "part_5_43",
+        "part_5_44",
+        "part_5_45",
+        "part_5_46",
+        "part_5_47",
+        "part_5_48",
+        "part_5_49",
+        "part_5_50",
+        "part_5_51",
+        "part_5_52",
+        "part_5_53",
+        "part_5_54",
+        "part_5_55"
+      ]
+    ]
+  },
+  "options_grid": {
+    "type": "itemgrid",
+    "h_alignment": "left",
+    "item_margin": "1,1",
+    "item_size": "250,16",
+    "rows": [
+      [
+        "race_sanity"
+      ],
+      [
+        "stage_exit_checks"
+      ],
+      [
+        "per_race_checks"
+      ],
+      [
+        "hidden_races"
+      ],
+      [
+        "suv_races"
+      ],
+      [
+        "sponsor_races"
+      ],
+      [
+        "perf_sanity"
+      ],
+      [
+        "perf_progressive"
+      ]
+    ]
+  }
+}

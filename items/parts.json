@@ -1,0 +1,2678 @@
+[
+  {
+    "name": "Progressive Weight Reduction Part",
+    "type": "consumable",
+    "img": "images/icons/part0.png",
+    "codes": "parts_0",
+    "max_quantity": 6
+  },
+  {
+    "name": "Weight Reduction: Remove Rear Seats",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_0"
+  },
+  {
+    "name": "Weight Reduction: Remove Interior Panels",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Windows",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Seats",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Doors",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4"
+  },
+  {
+    "name": "Weight Reduction: Foam Filled Interior",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5"
+  },
+  {
+    "name": "Progressive Transmission Part",
+    "type": "consumable",
+    "img": "images/icons/part1.png",
+    "codes": "parts_1",
+    "max_quantity": 6
+  },
+  {
+    "name": "Transmission: Short Throw Shift Kit",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_6"
+  },
+  {
+    "name": "Transmission: Lightweight Flywheel",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_7"
+  },
+  {
+    "name": "Transmission: Differential",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_8"
+  },
+  {
+    "name": "Transmission: Limited Slip Differential",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_9"
+  },
+  {
+    "name": "Transmission: High Performance Clutch",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_10"
+  },
+  {
+    "name": "Transmission: 6 Speed Transmission",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_11"
+  },
+  {
+    "name": "Progressive Nitrous Part",
+    "type": "consumable",
+    "img": "images/icons/part2.png",
+    "codes": "parts_2",
+    "max_quantity": 3
+  },
+  {
+    "name": "Nitrous: Dry Shot of Nitrous Oxide",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_12"
+  },
+  {
+    "name": "Nitrous: Wet Shot of Nitrous Oxide",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_13"
+  },
+  {
+    "name": "Nitrous: Direct Port Nitrous Oxide",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_14"
+  },
+  {
+    "name": "Progressive Engine Part",
+    "type": "consumable",
+    "img": "images/icons/part3.png",
+    "codes": "parts_3",
+    "max_quantity": 11
+  },
+  {
+    "name": "Engine: Performance Exhaust",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_15"
+  },
+  {
+    "name": "Engine: Cold Air Intake System",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_16"
+  },
+  {
+    "name": "Engine: Replace Headers",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_17"
+  },
+  {
+    "name": "Engine: Mild Camshaft & Cam Gears",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_18"
+  },
+  {
+    "name": "Engine: Cat Back Exhaust System",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_19"
+  },
+  {
+    "name": "Engine: High Flow Intake Manifold",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_20"
+  },
+  {
+    "name": "Engine: Larger Diameter Downpipe",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_21"
+  },
+  {
+    "name": "Engine: Racing Camshaft and Gears",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_22"
+  },
+  {
+    "name": "Engine: Port and Polish Heads",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_23"
+  },
+  {
+    "name": "Engine: Blueprint the Block",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_24"
+  },
+  {
+    "name": "Engine: High Flow Headers",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_25"
+  },
+  {
+    "name": "Progressive Turbo Part",
+    "type": "consumable",
+    "img": "images/icons/part4.png",
+    "codes": "parts_4",
+    "max_quantity": 3
+  },
+  {
+    "name": "Turbo: Stage 1 Turbo Kit",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_26"
+  },
+  {
+    "name": "Turbo: Stage 2 Turbo Kit",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_27"
+  },
+  {
+    "name": "Turbo: Stage 3 Turbo Kit",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_28"
+  },
+  {
+    "name": "Progressive Suspension Part",
+    "type": "consumable",
+    "img": "images/icons/part5.png",
+    "codes": "parts_5",
+    "max_quantity": 7
+  },
+  {
+    "name": "Suspension: Sport Springs and Shocks",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_29"
+  },
+  {
+    "name": "Suspension: Strut Tower Bar",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_30"
+  },
+  {
+    "name": "Suspension: Performance Springs and Shocks",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_31"
+  },
+  {
+    "name": "Suspension: Front and Rear Sway Bars",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_32"
+  },
+  {
+    "name": "Suspension: Coil Over Suspension System",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_35"
+  },
+  {
+    "name": "Suspension: Adjustable Camber Plates",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_36"
+  },
+  {
+    "name": "Suspension: Large Diameter Sway Bars",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_37"
+  },
+  {
+    "name": "Progressive Brakes Part",
+    "type": "consumable",
+    "img": "images/icons/part6.png",
+    "codes": "parts_6",
+    "max_quantity": 7
+  },
+  {
+    "name": "Brakes: Street Compound Brake Pads",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_38"
+  },
+  {
+    "name": "Brakes: Steel Braided Brake Lines",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_39"
+  },
+  {
+    "name": "Brakes: Cross Drilled Rotors",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_40"
+  },
+  {
+    "name": "Brakes: Large Diameter Rotors",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_41"
+  },
+  {
+    "name": "Brakes: Race Compound Brake Pads",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_42"
+  },
+  {
+    "name": "Brakes: Cross Drilled and Slotted Rotors",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_43"
+  },
+  {
+    "name": "Brakes: 6 Piston Racing Calipers",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_44"
+  },
+  {
+    "name": "Progressive ECU Part",
+    "type": "consumable",
+    "img": "images/icons/part7.png",
+    "codes": "parts_7",
+    "max_quantity": 8
+  },
+  {
+    "name": "ECU: Remove Top Speed Limiter",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_45"
+  },
+  {
+    "name": "ECU: Performance Chip",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_46"
+  },
+  {
+    "name": "ECU: High Flow Fuel Pump",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_47"
+  },
+  {
+    "name": "ECU: Fuel Pressure Regulator",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_48"
+  },
+  {
+    "name": "ECU: Fuel Rail",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_49"
+  },
+  {
+    "name": "ECU: Fuel Filter",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_50"
+  },
+  {
+    "name": "ECU: Engine Management Unit",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_51"
+  },
+  {
+    "name": "ECU: Fuel Injectors",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_52"
+  },
+  {
+    "name": "Progressive Tires Part",
+    "type": "consumable",
+    "img": "images/icons/part8.png",
+    "codes": "parts_8",
+    "max_quantity": 3
+  },
+  {
+    "name": "Tires: Street Performance Tires",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_53"
+  },
+  {
+    "name": "Tires: Pro Performance Tires",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_54"
+  },
+  {
+    "name": "Tires: Extreme Performance Tires",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_55"
+  },
+  {
+    "name": "Progressive Weight Reduction Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part0.png",
+    "codes": "parts_1_0",
+    "max_quantity": 6
+  },
+  {
+    "name": "Weight Reduction: Remove Rear Seats (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_0"
+  },
+  {
+    "name": "Weight Reduction: Remove Interior Panels (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_1"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Windows (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_2"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Seats (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_3"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Doors (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_4"
+  },
+  {
+    "name": "Weight Reduction: Foam Filled Interior (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_5"
+  },
+  {
+    "name": "Progressive Transmission Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part1.png",
+    "codes": "parts_1_1",
+    "max_quantity": 6
+  },
+  {
+    "name": "Transmission: Short Throw Shift Kit (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_6"
+  },
+  {
+    "name": "Transmission: Lightweight Flywheel (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_7"
+  },
+  {
+    "name": "Transmission: Differential (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_8"
+  },
+  {
+    "name": "Transmission: Limited Slip Differential (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_9"
+  },
+  {
+    "name": "Transmission: High Performance Clutch (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_10"
+  },
+  {
+    "name": "Transmission: 6 Speed Transmission (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_11"
+  },
+  {
+    "name": "Progressive Nitrous Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part2.png",
+    "codes": "parts_1_2",
+    "max_quantity": 3
+  },
+  {
+    "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_12"
+  },
+  {
+    "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_13"
+  },
+  {
+    "name": "Nitrous: Direct Port Nitrous Oxide (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_14"
+  },
+  {
+    "name": "Progressive Engine Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part3.png",
+    "codes": "parts_1_3",
+    "max_quantity": 11
+  },
+  {
+    "name": "Engine: Performance Exhaust (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_15"
+  },
+  {
+    "name": "Engine: Cold Air Intake System (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_16"
+  },
+  {
+    "name": "Engine: Replace Headers (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_17"
+  },
+  {
+    "name": "Engine: Mild Camshaft & Cam Gears (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_18"
+  },
+  {
+    "name": "Engine: Cat Back Exhaust System (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_19"
+  },
+  {
+    "name": "Engine: High Flow Intake Manifold (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_20"
+  },
+  {
+    "name": "Engine: Larger Diameter Downpipe (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_21"
+  },
+  {
+    "name": "Engine: Racing Camshaft and Gears (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_22"
+  },
+  {
+    "name": "Engine: Port and Polish Heads (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_23"
+  },
+  {
+    "name": "Engine: Blueprint the Block (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_24"
+  },
+  {
+    "name": "Engine: High Flow Headers (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_25"
+  },
+  {
+    "name": "Progressive Turbo Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part4.png",
+    "codes": "parts_1_4",
+    "max_quantity": 3
+  },
+  {
+    "name": "Turbo: Stage 1 Turbo Kit (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_26"
+  },
+  {
+    "name": "Turbo: Stage 2 Turbo Kit (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_27"
+  },
+  {
+    "name": "Turbo: Stage 3 Turbo Kit (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_28"
+  },
+  {
+    "name": "Progressive Suspension Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part5.png",
+    "codes": "parts_1_5",
+    "max_quantity": 7
+  },
+  {
+    "name": "Suspension: Sport Springs and Shocks (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_29"
+  },
+  {
+    "name": "Suspension: Strut Tower Bar (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_30"
+  },
+  {
+    "name": "Suspension: Performance Springs and Shocks (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_31"
+  },
+  {
+    "name": "Suspension: Front and Rear Sway Bars (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_32"
+  },
+  {
+    "name": "Suspension: Coil Over Suspension System (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_35"
+  },
+  {
+    "name": "Suspension: Adjustable Camber Plates (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_36"
+  },
+  {
+    "name": "Suspension: Large Diameter Sway Bars (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_37"
+  },
+  {
+    "name": "Progressive Brakes Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part6.png",
+    "codes": "parts_1_6",
+    "max_quantity": 7
+  },
+  {
+    "name": "Brakes: Street Compound Brake Pads (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_38"
+  },
+  {
+    "name": "Brakes: Steel Braided Brake Lines (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_39"
+  },
+  {
+    "name": "Brakes: Cross Drilled Rotors (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_40"
+  },
+  {
+    "name": "Brakes: Large Diameter Rotors (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_41"
+  },
+  {
+    "name": "Brakes: Race Compound Brake Pads (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_42"
+  },
+  {
+    "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_43"
+  },
+  {
+    "name": "Brakes: 6 Piston Racing Calipers (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_44"
+  },
+  {
+    "name": "Progressive ECU Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part7.png",
+    "codes": "parts_1_7",
+    "max_quantity": 8
+  },
+  {
+    "name": "ECU: Remove Top Speed Limiter (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_45"
+  },
+  {
+    "name": "ECU: Performance Chip (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_46"
+  },
+  {
+    "name": "ECU: High Flow Fuel Pump (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_47"
+  },
+  {
+    "name": "ECU: Fuel Pressure Regulator (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_48"
+  },
+  {
+    "name": "ECU: Fuel Rail (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_49"
+  },
+  {
+    "name": "ECU: Fuel Filter (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_50"
+  },
+  {
+    "name": "ECU: Engine Management Unit (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_51"
+  },
+  {
+    "name": "ECU: Fuel Injectors (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_52"
+  },
+  {
+    "name": "Progressive Tires Part (Slot 1)",
+    "type": "consumable",
+    "img": "images/icons/part8.png",
+    "codes": "parts_1_8",
+    "max_quantity": 3
+  },
+  {
+    "name": "Tires: Street Performance Tires (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_53"
+  },
+  {
+    "name": "Tires: Pro Performance Tires (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_54"
+  },
+  {
+    "name": "Tires: Extreme Performance Tires (Slot 1)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_1_55"
+  },
+  {
+    "name": "Progressive Weight Reduction Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part0.png",
+    "codes": "parts_2_0",
+    "max_quantity": 6
+  },
+  {
+    "name": "Weight Reduction: Remove Rear Seats (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_0"
+  },
+  {
+    "name": "Weight Reduction: Remove Interior Panels (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_1"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Windows (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_2"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Seats (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_3"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Doors (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_4"
+  },
+  {
+    "name": "Weight Reduction: Foam Filled Interior (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_5"
+  },
+  {
+    "name": "Progressive Transmission Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part1.png",
+    "codes": "parts_2_1",
+    "max_quantity": 6
+  },
+  {
+    "name": "Transmission: Short Throw Shift Kit (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_6"
+  },
+  {
+    "name": "Transmission: Lightweight Flywheel (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_7"
+  },
+  {
+    "name": "Transmission: Differential (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_8"
+  },
+  {
+    "name": "Transmission: Limited Slip Differential (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_9"
+  },
+  {
+    "name": "Transmission: High Performance Clutch (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_10"
+  },
+  {
+    "name": "Transmission: 6 Speed Transmission (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_11"
+  },
+  {
+    "name": "Progressive Nitrous Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part2.png",
+    "codes": "parts_2_2",
+    "max_quantity": 3
+  },
+  {
+    "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_12"
+  },
+  {
+    "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_13"
+  },
+  {
+    "name": "Nitrous: Direct Port Nitrous Oxide (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_14"
+  },
+  {
+    "name": "Progressive Engine Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part3.png",
+    "codes": "parts_2_3",
+    "max_quantity": 11
+  },
+  {
+    "name": "Engine: Performance Exhaust (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_15"
+  },
+  {
+    "name": "Engine: Cold Air Intake System (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_16"
+  },
+  {
+    "name": "Engine: Replace Headers (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_17"
+  },
+  {
+    "name": "Engine: Mild Camshaft & Cam Gears (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_18"
+  },
+  {
+    "name": "Engine: Cat Back Exhaust System (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_19"
+  },
+  {
+    "name": "Engine: High Flow Intake Manifold (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_20"
+  },
+  {
+    "name": "Engine: Larger Diameter Downpipe (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_21"
+  },
+  {
+    "name": "Engine: Racing Camshaft and Gears (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_22"
+  },
+  {
+    "name": "Engine: Port and Polish Heads (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_23"
+  },
+  {
+    "name": "Engine: Blueprint the Block (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_24"
+  },
+  {
+    "name": "Engine: High Flow Headers (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_25"
+  },
+  {
+    "name": "Progressive Turbo Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part4.png",
+    "codes": "parts_2_4",
+    "max_quantity": 3
+  },
+  {
+    "name": "Turbo: Stage 1 Turbo Kit (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_26"
+  },
+  {
+    "name": "Turbo: Stage 2 Turbo Kit (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_27"
+  },
+  {
+    "name": "Turbo: Stage 3 Turbo Kit (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_28"
+  },
+  {
+    "name": "Progressive Suspension Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part5.png",
+    "codes": "parts_2_5",
+    "max_quantity": 7
+  },
+  {
+    "name": "Suspension: Sport Springs and Shocks (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_29"
+  },
+  {
+    "name": "Suspension: Strut Tower Bar (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_30"
+  },
+  {
+    "name": "Suspension: Performance Springs and Shocks (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_31"
+  },
+  {
+    "name": "Suspension: Front and Rear Sway Bars (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_32"
+  },
+  {
+    "name": "Suspension: Coil Over Suspension System (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_35"
+  },
+  {
+    "name": "Suspension: Adjustable Camber Plates (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_36"
+  },
+  {
+    "name": "Suspension: Large Diameter Sway Bars (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_37"
+  },
+  {
+    "name": "Progressive Brakes Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part6.png",
+    "codes": "parts_2_6",
+    "max_quantity": 7
+  },
+  {
+    "name": "Brakes: Street Compound Brake Pads (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_38"
+  },
+  {
+    "name": "Brakes: Steel Braided Brake Lines (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_39"
+  },
+  {
+    "name": "Brakes: Cross Drilled Rotors (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_40"
+  },
+  {
+    "name": "Brakes: Large Diameter Rotors (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_41"
+  },
+  {
+    "name": "Brakes: Race Compound Brake Pads (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_42"
+  },
+  {
+    "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_43"
+  },
+  {
+    "name": "Brakes: 6 Piston Racing Calipers (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_44"
+  },
+  {
+    "name": "Progressive ECU Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part7.png",
+    "codes": "parts_2_7",
+    "max_quantity": 8
+  },
+  {
+    "name": "ECU: Remove Top Speed Limiter (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_45"
+  },
+  {
+    "name": "ECU: Performance Chip (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_46"
+  },
+  {
+    "name": "ECU: High Flow Fuel Pump (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_47"
+  },
+  {
+    "name": "ECU: Fuel Pressure Regulator (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_48"
+  },
+  {
+    "name": "ECU: Fuel Rail (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_49"
+  },
+  {
+    "name": "ECU: Fuel Filter (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_50"
+  },
+  {
+    "name": "ECU: Engine Management Unit (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_51"
+  },
+  {
+    "name": "ECU: Fuel Injectors (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_52"
+  },
+  {
+    "name": "Progressive Tires Part (Slot 2)",
+    "type": "consumable",
+    "img": "images/icons/part8.png",
+    "codes": "parts_2_8",
+    "max_quantity": 3
+  },
+  {
+    "name": "Tires: Street Performance Tires (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_53"
+  },
+  {
+    "name": "Tires: Pro Performance Tires (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_54"
+  },
+  {
+    "name": "Tires: Extreme Performance Tires (Slot 2)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_2_55"
+  },
+  {
+    "name": "Progressive Weight Reduction Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part0.png",
+    "codes": "parts_3_0",
+    "max_quantity": 6
+  },
+  {
+    "name": "Weight Reduction: Remove Rear Seats (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_0"
+  },
+  {
+    "name": "Weight Reduction: Remove Interior Panels (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_1"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Windows (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_2"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Seats (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_3"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Doors (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_4"
+  },
+  {
+    "name": "Weight Reduction: Foam Filled Interior (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_5"
+  },
+  {
+    "name": "Progressive Transmission Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part1.png",
+    "codes": "parts_3_1",
+    "max_quantity": 6
+  },
+  {
+    "name": "Transmission: Short Throw Shift Kit (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_6"
+  },
+  {
+    "name": "Transmission: Lightweight Flywheel (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_7"
+  },
+  {
+    "name": "Transmission: Differential (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_8"
+  },
+  {
+    "name": "Transmission: Limited Slip Differential (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_9"
+  },
+  {
+    "name": "Transmission: High Performance Clutch (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_10"
+  },
+  {
+    "name": "Transmission: 6 Speed Transmission (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_11"
+  },
+  {
+    "name": "Progressive Nitrous Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part2.png",
+    "codes": "parts_3_2",
+    "max_quantity": 3
+  },
+  {
+    "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_12"
+  },
+  {
+    "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_13"
+  },
+  {
+    "name": "Nitrous: Direct Port Nitrous Oxide (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_14"
+  },
+  {
+    "name": "Progressive Engine Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part3.png",
+    "codes": "parts_3_3",
+    "max_quantity": 11
+  },
+  {
+    "name": "Engine: Performance Exhaust (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_15"
+  },
+  {
+    "name": "Engine: Cold Air Intake System (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_16"
+  },
+  {
+    "name": "Engine: Replace Headers (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_17"
+  },
+  {
+    "name": "Engine: Mild Camshaft & Cam Gears (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_18"
+  },
+  {
+    "name": "Engine: Cat Back Exhaust System (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_19"
+  },
+  {
+    "name": "Engine: High Flow Intake Manifold (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_20"
+  },
+  {
+    "name": "Engine: Larger Diameter Downpipe (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_21"
+  },
+  {
+    "name": "Engine: Racing Camshaft and Gears (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_22"
+  },
+  {
+    "name": "Engine: Port and Polish Heads (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_23"
+  },
+  {
+    "name": "Engine: Blueprint the Block (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_24"
+  },
+  {
+    "name": "Engine: High Flow Headers (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_25"
+  },
+  {
+    "name": "Progressive Turbo Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part4.png",
+    "codes": "parts_3_4",
+    "max_quantity": 3
+  },
+  {
+    "name": "Turbo: Stage 1 Turbo Kit (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_26"
+  },
+  {
+    "name": "Turbo: Stage 2 Turbo Kit (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_27"
+  },
+  {
+    "name": "Turbo: Stage 3 Turbo Kit (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_28"
+  },
+  {
+    "name": "Progressive Suspension Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part5.png",
+    "codes": "parts_3_5",
+    "max_quantity": 7
+  },
+  {
+    "name": "Suspension: Sport Springs and Shocks (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_29"
+  },
+  {
+    "name": "Suspension: Strut Tower Bar (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_30"
+  },
+  {
+    "name": "Suspension: Performance Springs and Shocks (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_31"
+  },
+  {
+    "name": "Suspension: Front and Rear Sway Bars (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_32"
+  },
+  {
+    "name": "Suspension: Coil Over Suspension System (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_35"
+  },
+  {
+    "name": "Suspension: Adjustable Camber Plates (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_36"
+  },
+  {
+    "name": "Suspension: Large Diameter Sway Bars (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_37"
+  },
+  {
+    "name": "Progressive Brakes Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part6.png",
+    "codes": "parts_3_6",
+    "max_quantity": 7
+  },
+  {
+    "name": "Brakes: Street Compound Brake Pads (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_38"
+  },
+  {
+    "name": "Brakes: Steel Braided Brake Lines (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_39"
+  },
+  {
+    "name": "Brakes: Cross Drilled Rotors (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_40"
+  },
+  {
+    "name": "Brakes: Large Diameter Rotors (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_41"
+  },
+  {
+    "name": "Brakes: Race Compound Brake Pads (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_42"
+  },
+  {
+    "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_43"
+  },
+  {
+    "name": "Brakes: 6 Piston Racing Calipers (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_44"
+  },
+  {
+    "name": "Progressive ECU Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part7.png",
+    "codes": "parts_3_7",
+    "max_quantity": 8
+  },
+  {
+    "name": "ECU: Remove Top Speed Limiter (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_45"
+  },
+  {
+    "name": "ECU: Performance Chip (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_46"
+  },
+  {
+    "name": "ECU: High Flow Fuel Pump (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_47"
+  },
+  {
+    "name": "ECU: Fuel Pressure Regulator (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_48"
+  },
+  {
+    "name": "ECU: Fuel Rail (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_49"
+  },
+  {
+    "name": "ECU: Fuel Filter (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_50"
+  },
+  {
+    "name": "ECU: Engine Management Unit (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_51"
+  },
+  {
+    "name": "ECU: Fuel Injectors (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_52"
+  },
+  {
+    "name": "Progressive Tires Part (Slot 3)",
+    "type": "consumable",
+    "img": "images/icons/part8.png",
+    "codes": "parts_3_8",
+    "max_quantity": 3
+  },
+  {
+    "name": "Tires: Street Performance Tires (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_53"
+  },
+  {
+    "name": "Tires: Pro Performance Tires (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_54"
+  },
+  {
+    "name": "Tires: Extreme Performance Tires (Slot 3)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_3_55"
+  },
+  {
+    "name": "Progressive Weight Reduction Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part0.png",
+    "codes": "parts_4_0",
+    "max_quantity": 6
+  },
+  {
+    "name": "Weight Reduction: Remove Rear Seats (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_0"
+  },
+  {
+    "name": "Weight Reduction: Remove Interior Panels (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_1"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Windows (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_2"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Seats (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_3"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Doors (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_4"
+  },
+  {
+    "name": "Weight Reduction: Foam Filled Interior (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_5"
+  },
+  {
+    "name": "Progressive Transmission Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part1.png",
+    "codes": "parts_4_1",
+    "max_quantity": 6
+  },
+  {
+    "name": "Transmission: Short Throw Shift Kit (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_6"
+  },
+  {
+    "name": "Transmission: Lightweight Flywheel (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_7"
+  },
+  {
+    "name": "Transmission: Differential (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_8"
+  },
+  {
+    "name": "Transmission: Limited Slip Differential (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_9"
+  },
+  {
+    "name": "Transmission: High Performance Clutch (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_10"
+  },
+  {
+    "name": "Transmission: 6 Speed Transmission (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_11"
+  },
+  {
+    "name": "Progressive Nitrous Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part2.png",
+    "codes": "parts_4_2",
+    "max_quantity": 3
+  },
+  {
+    "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_12"
+  },
+  {
+    "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_13"
+  },
+  {
+    "name": "Nitrous: Direct Port Nitrous Oxide (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_14"
+  },
+  {
+    "name": "Progressive Engine Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part3.png",
+    "codes": "parts_4_3",
+    "max_quantity": 11
+  },
+  {
+    "name": "Engine: Performance Exhaust (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_15"
+  },
+  {
+    "name": "Engine: Cold Air Intake System (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_16"
+  },
+  {
+    "name": "Engine: Replace Headers (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_17"
+  },
+  {
+    "name": "Engine: Mild Camshaft & Cam Gears (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_18"
+  },
+  {
+    "name": "Engine: Cat Back Exhaust System (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_19"
+  },
+  {
+    "name": "Engine: High Flow Intake Manifold (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_20"
+  },
+  {
+    "name": "Engine: Larger Diameter Downpipe (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_21"
+  },
+  {
+    "name": "Engine: Racing Camshaft and Gears (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_22"
+  },
+  {
+    "name": "Engine: Port and Polish Heads (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_23"
+  },
+  {
+    "name": "Engine: Blueprint the Block (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_24"
+  },
+  {
+    "name": "Engine: High Flow Headers (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_25"
+  },
+  {
+    "name": "Progressive Turbo Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part4.png",
+    "codes": "parts_4_4",
+    "max_quantity": 3
+  },
+  {
+    "name": "Turbo: Stage 1 Turbo Kit (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_26"
+  },
+  {
+    "name": "Turbo: Stage 2 Turbo Kit (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_27"
+  },
+  {
+    "name": "Turbo: Stage 3 Turbo Kit (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_28"
+  },
+  {
+    "name": "Progressive Suspension Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part5.png",
+    "codes": "parts_4_5",
+    "max_quantity": 7
+  },
+  {
+    "name": "Suspension: Sport Springs and Shocks (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_29"
+  },
+  {
+    "name": "Suspension: Strut Tower Bar (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_30"
+  },
+  {
+    "name": "Suspension: Performance Springs and Shocks (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_31"
+  },
+  {
+    "name": "Suspension: Front and Rear Sway Bars (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_32"
+  },
+  {
+    "name": "Suspension: Coil Over Suspension System (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_35"
+  },
+  {
+    "name": "Suspension: Adjustable Camber Plates (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_36"
+  },
+  {
+    "name": "Suspension: Large Diameter Sway Bars (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_37"
+  },
+  {
+    "name": "Progressive Brakes Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part6.png",
+    "codes": "parts_4_6",
+    "max_quantity": 7
+  },
+  {
+    "name": "Brakes: Street Compound Brake Pads (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_38"
+  },
+  {
+    "name": "Brakes: Steel Braided Brake Lines (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_39"
+  },
+  {
+    "name": "Brakes: Cross Drilled Rotors (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_40"
+  },
+  {
+    "name": "Brakes: Large Diameter Rotors (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_41"
+  },
+  {
+    "name": "Brakes: Race Compound Brake Pads (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_42"
+  },
+  {
+    "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_43"
+  },
+  {
+    "name": "Brakes: 6 Piston Racing Calipers (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_44"
+  },
+  {
+    "name": "Progressive ECU Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part7.png",
+    "codes": "parts_4_7",
+    "max_quantity": 8
+  },
+  {
+    "name": "ECU: Remove Top Speed Limiter (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_45"
+  },
+  {
+    "name": "ECU: Performance Chip (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_46"
+  },
+  {
+    "name": "ECU: High Flow Fuel Pump (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_47"
+  },
+  {
+    "name": "ECU: Fuel Pressure Regulator (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_48"
+  },
+  {
+    "name": "ECU: Fuel Rail (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_49"
+  },
+  {
+    "name": "ECU: Fuel Filter (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_50"
+  },
+  {
+    "name": "ECU: Engine Management Unit (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_51"
+  },
+  {
+    "name": "ECU: Fuel Injectors (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_52"
+  },
+  {
+    "name": "Progressive Tires Part (Slot 4)",
+    "type": "consumable",
+    "img": "images/icons/part8.png",
+    "codes": "parts_4_8",
+    "max_quantity": 3
+  },
+  {
+    "name": "Tires: Street Performance Tires (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_53"
+  },
+  {
+    "name": "Tires: Pro Performance Tires (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_54"
+  },
+  {
+    "name": "Tires: Extreme Performance Tires (Slot 4)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_4_55"
+  },
+  {
+    "name": "Progressive Weight Reduction Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part0.png",
+    "codes": "parts_5_0",
+    "max_quantity": 6
+  },
+  {
+    "name": "Weight Reduction: Remove Rear Seats (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_0"
+  },
+  {
+    "name": "Weight Reduction: Remove Interior Panels (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_1"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Windows (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_2"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Seats (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_3"
+  },
+  {
+    "name": "Weight Reduction: Lightweight Doors (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_4"
+  },
+  {
+    "name": "Weight Reduction: Foam Filled Interior (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part0.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_5"
+  },
+  {
+    "name": "Progressive Transmission Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part1.png",
+    "codes": "parts_5_1",
+    "max_quantity": 6
+  },
+  {
+    "name": "Transmission: Short Throw Shift Kit (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_6"
+  },
+  {
+    "name": "Transmission: Lightweight Flywheel (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_7"
+  },
+  {
+    "name": "Transmission: Differential (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_8"
+  },
+  {
+    "name": "Transmission: Limited Slip Differential (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_9"
+  },
+  {
+    "name": "Transmission: High Performance Clutch (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_10"
+  },
+  {
+    "name": "Transmission: 6 Speed Transmission (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part1.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_11"
+  },
+  {
+    "name": "Progressive Nitrous Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part2.png",
+    "codes": "parts_5_2",
+    "max_quantity": 3
+  },
+  {
+    "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_12"
+  },
+  {
+    "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_13"
+  },
+  {
+    "name": "Nitrous: Direct Port Nitrous Oxide (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part2.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_14"
+  },
+  {
+    "name": "Progressive Engine Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part3.png",
+    "codes": "parts_5_3",
+    "max_quantity": 11
+  },
+  {
+    "name": "Engine: Performance Exhaust (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_15"
+  },
+  {
+    "name": "Engine: Cold Air Intake System (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_16"
+  },
+  {
+    "name": "Engine: Replace Headers (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_17"
+  },
+  {
+    "name": "Engine: Mild Camshaft & Cam Gears (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_18"
+  },
+  {
+    "name": "Engine: Cat Back Exhaust System (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_19"
+  },
+  {
+    "name": "Engine: High Flow Intake Manifold (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_20"
+  },
+  {
+    "name": "Engine: Larger Diameter Downpipe (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_21"
+  },
+  {
+    "name": "Engine: Racing Camshaft and Gears (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_22"
+  },
+  {
+    "name": "Engine: Port and Polish Heads (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_23"
+  },
+  {
+    "name": "Engine: Blueprint the Block (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_24"
+  },
+  {
+    "name": "Engine: High Flow Headers (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part3.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_25"
+  },
+  {
+    "name": "Progressive Turbo Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part4.png",
+    "codes": "parts_5_4",
+    "max_quantity": 3
+  },
+  {
+    "name": "Turbo: Stage 1 Turbo Kit (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_26"
+  },
+  {
+    "name": "Turbo: Stage 2 Turbo Kit (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_27"
+  },
+  {
+    "name": "Turbo: Stage 3 Turbo Kit (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part4.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_28"
+  },
+  {
+    "name": "Progressive Suspension Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part5.png",
+    "codes": "parts_5_5",
+    "max_quantity": 7
+  },
+  {
+    "name": "Suspension: Sport Springs and Shocks (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_29"
+  },
+  {
+    "name": "Suspension: Strut Tower Bar (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_30"
+  },
+  {
+    "name": "Suspension: Performance Springs and Shocks (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_31"
+  },
+  {
+    "name": "Suspension: Front and Rear Sway Bars (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_32"
+  },
+  {
+    "name": "Suspension: Coil Over Suspension System (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_35"
+  },
+  {
+    "name": "Suspension: Adjustable Camber Plates (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_36"
+  },
+  {
+    "name": "Suspension: Large Diameter Sway Bars (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part5.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_37"
+  },
+  {
+    "name": "Progressive Brakes Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part6.png",
+    "codes": "parts_5_6",
+    "max_quantity": 7
+  },
+  {
+    "name": "Brakes: Street Compound Brake Pads (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_38"
+  },
+  {
+    "name": "Brakes: Steel Braided Brake Lines (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_39"
+  },
+  {
+    "name": "Brakes: Cross Drilled Rotors (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_40"
+  },
+  {
+    "name": "Brakes: Large Diameter Rotors (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_41"
+  },
+  {
+    "name": "Brakes: Race Compound Brake Pads (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_42"
+  },
+  {
+    "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_43"
+  },
+  {
+    "name": "Brakes: 6 Piston Racing Calipers (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part6.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_44"
+  },
+  {
+    "name": "Progressive ECU Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part7.png",
+    "codes": "parts_5_7",
+    "max_quantity": 8
+  },
+  {
+    "name": "ECU: Remove Top Speed Limiter (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_45"
+  },
+  {
+    "name": "ECU: Performance Chip (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_46"
+  },
+  {
+    "name": "ECU: High Flow Fuel Pump (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_47"
+  },
+  {
+    "name": "ECU: Fuel Pressure Regulator (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_48"
+  },
+  {
+    "name": "ECU: Fuel Rail (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_49"
+  },
+  {
+    "name": "ECU: Fuel Filter (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_50"
+  },
+  {
+    "name": "ECU: Engine Management Unit (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_51"
+  },
+  {
+    "name": "ECU: Fuel Injectors (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part7.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_52"
+  },
+  {
+    "name": "Progressive Tires Part (Slot 5)",
+    "type": "consumable",
+    "img": "images/icons/part8.png",
+    "codes": "parts_5_8",
+    "max_quantity": 3
+  },
+  {
+    "name": "Tires: Street Performance Tires (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_53"
+  },
+  {
+    "name": "Tires: Pro Performance Tires (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_54"
+  },
+  {
+    "name": "Tires: Extreme Performance Tires (Slot 5)",
+    "type": "toggle",
+    "img": "images/icons/part8.png",
+    "disabled_img_mods": "brightness|0.4",
+    "codes": "part_5_55"
+  },
+  {
+    "name": "Car 1",
+    "type": "static",
+    "img": "images/icons/car1.png",
+    "codes": "car_1"
+  },
+  {
+    "name": "Car 2",
+    "type": "static",
+    "img": "images/icons/car2.png",
+    "codes": "car_2"
+  },
+  {
+    "name": "Car 3",
+    "type": "static",
+    "img": "images/icons/car3.png",
+    "codes": "car_3"
+  },
+  {
+    "name": "Car 4",
+    "type": "static",
+    "img": "images/icons/car4.png",
+    "codes": "car_4"
+  },
+  {
+    "name": "Car 5",
+    "type": "static",
+    "img": "images/icons/car5.png",
+    "codes": "car_5"
+  }
+]

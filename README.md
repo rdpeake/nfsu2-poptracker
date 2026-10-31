@@ -5,6 +5,16 @@ A [PopTracker](https://github.com/black-sliver/PopTracker) pack for the Need for
 the game client is [nfsu2-apclient](https://github.com/rdpeake/nfsu2-apclient)). It connects to your room,
 reads the seed's career from slot data and shows what you can do next.
 
+## What it shows
+
+- **Options** - a button per seed option the pack reads, as "name: value" (Race Sanity, Stage Exit Checks,
+  Per-Race Checks, Hidden Races, SUV Races, Sponsor Races, Performance Part Sanity, Progressive
+  Performance Parts). They start at the apworld's defaults and take the room's settings when you connect;
+  flipping one changes only what the pack draws.
+- **Performance parts** - the part items you hold, in the form your seed uses: a count per category for
+  progressive parts or one item per part, for every car or per car. Each category has its own colour; an
+  individual part's badge is its place in its category, and a part you do not hold is dimmed.
+
 ## Use
 
 1. Install PopTracker 0.32 or newer and put the pack's zip in its `packs` folder.

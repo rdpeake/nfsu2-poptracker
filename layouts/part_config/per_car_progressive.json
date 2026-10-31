@@ -1,0 +1,52 @@
+{
+  "panel_vertical": {
+    "type": "array",
+    "orientation": "vertical",
+    "margin": "4,4",
+    "content": [
+      {
+        "type": "layout",
+        "key": "options_group"
+      },
+      {
+        "type": "group",
+        "header": "Performance parts",
+        "content": {
+          "type": "layout",
+          "key": "parts_per_car_progressive"
+        }
+      }
+    ]
+  },
+  "panel_horizontal": {
+    "type": "array",
+    "orientation": "vertical",
+    "margin": "4,4",
+    "content": [
+      {
+        "type": "array",
+        "orientation": "horizontal",
+        "content": [
+          {
+            "type": "array",
+            "orientation": "vertical",
+            "content": [
+              {
+                "type": "layout",
+                "key": "options_group"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "header": "Performance parts",
+        "content": {
+          "type": "layout",
+          "key": "parts_per_car_progressive"
+        }
+      }
+    ]
+  }
+}

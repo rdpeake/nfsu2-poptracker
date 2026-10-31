@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Race Sanity",
+    "type": "progressive",
+    "allow_disabled": false,
+    "loop": true,
+    "overlay_align": "left",
+    "initial_stage_idx": 0,
+    "stages": [
+      {
+        "name": "Race Sanity: by_stage_and_type",
+        "img": "images/icons/text_line.png",
+        "codes": "race_sanity,race_sanity__by_stage_and_type",
+        "inherit_codes": false
+      },
+      {
+        "name": "Race Sanity: full",
+        "img": "images/icons/text_line.png",
+        "codes": "race_sanity,race_sanity__full",
+        "inherit_codes": false
+      }
+    ]
+  },
+  {
+    "name": "Stage Exit Checks",
+    "type": "progressive",
+    "allow_disabled": false,
+    "loop": true,
+    "overlay_align": "left",
+    "initial_stage_idx": 1,
+    "stages": [
+      {
+        "name": "Stage Exit Checks: missable",
+        "img": "images/icons/text_line.png",
+        "codes": "stage_exit_checks,stage_exit_checks__missable",
+        "inherit_codes": false
+      },
+      {
+        "name": "Stage Exit Checks: auto_send",
+        "img": "images/icons/text_line.png",
+        "codes": "stage_exit_checks,stage_exit_checks__auto_send",
+        "inherit_codes": false
+      }
+    ]
+  },
+  {
+    "name": "Per-Race Checks",
+    "type": "toggle",
+    "img": "images/icons/text_line.png",
+    "overlay_align": "left",
+    "codes": "per_race_checks",
+    "initial_active_state": true
+  },
+  {
+    "name": "Hidden Races",
+    "type": "progressive",
+    "allow_disabled": false,
+    "loop": true,
+    "overlay_align": "left",
+    "initial_stage_idx": 0,
+    "stages": [
+      {
+        "name": "Hidden Races: not_ap",
+        "img": "images/icons/text_line.png",
+        "codes": "hidden_races,hidden_races__not_ap",
+        "inherit_codes": false
+      },
+      {
+        "name": "Hidden Races: vanilla",
+        "img": "images/icons/text_line.png",
+        "codes": "hidden_races,hidden_races__vanilla",
+        "inherit_codes": false
+      },
+      {
+        "name": "Hidden Races: unhidden",
+        "img": "images/icons/text_line.png",
+        "codes": "hidden_races,hidden_races__unhidden",
+        "inherit_codes": false
+      }
+    ]
+  },
+  {
+    "name": "SUV Races",
+    "type": "progressive",
+    "allow_disabled": false,
+    "loop": true,
+    "overlay_align": "left",
+    "initial_stage_idx": 1,
+    "stages": [
+      {
+        "name": "SUV Races: vanilla",
+        "img": "images/icons/text_line.png",
+        "codes": "suv_races,suv_races__vanilla",
+        "inherit_codes": false
+      },
+      {
+        "name": "SUV Races: any_car",
+        "img": "images/icons/text_line.png",
+        "codes": "suv_races,suv_races__any_car",
+        "inherit_codes": false
+      }
+    ]
+  },
+  {
+    "name": "Sponsor Races",
+    "type": "progressive",
+    "allow_disabled": false,
+    "loop": true,
+    "overlay_align": "left",
+    "initial_stage_idx": 0,
+    "stages": [
+      {
+        "name": "Sponsor Races: per_slot",
+        "img": "images/icons/text_line.png",
+        "codes": "sponsor_races,sponsor_races__per_slot",
+        "inherit_codes": false
+      },
+      {
+        "name": "Sponsor Races: all_plain",
+        "img": "images/icons/text_line.png",
+        "codes": "sponsor_races,sponsor_races__all_plain",
+        "inherit_codes": false
+      }
+    ]
+  },
+  {
+    "name": "Performance Part Sanity",
+    "type": "progressive",
+    "allow_disabled": false,
+    "loop": true,
+    "overlay_align": "left",
+    "initial_stage_idx": 1,
+    "stages": [
+      {
+        "name": "Performance Part Sanity: off",
+        "img": "images/icons/text_line.png",
+        "codes": "perf_sanity,perf_sanity__off",
+        "inherit_codes": false
+      },
+      {
+        "name": "Performance Part Sanity: career",
+        "img": "images/icons/text_line.png",
+        "codes": "perf_sanity,perf_sanity__career",
+        "inherit_codes": false
+      },
+      {
+        "name": "Performance Part Sanity: per_car",
+        "img": "images/icons/text_line.png",
+        "codes": "perf_sanity,perf_sanity__per_car",
+        "inherit_codes": false
+      }
+    ]
+  },
+  {
+    "name": "Progressive Performance Parts",
+    "type": "toggle",
+    "img": "images/icons/text_line.png",
+    "overlay_align": "left",
+    "codes": "perf_progressive",
+    "initial_active_state": true
+  }
+]

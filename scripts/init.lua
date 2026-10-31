@@ -1,2 +1,10 @@
+TABLES = require("generated.tables")
+
+Tracker:AddItems("items/options.json")
+Tracker:AddItems("items/parts.json")
+require("options")
 Tracker:AddMaps("maps.json")
+Tracker:AddLayouts("layouts/grid.json")
+Tracker:AddLayouts(TABLES.part_config_files[TABLES.default_part_config])
 Tracker:AddLayouts("layouts/tracker.json")
+require("autotracking.archipelago")

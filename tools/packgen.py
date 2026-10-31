@@ -6,6 +6,7 @@ command writes or compares them.
 
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 
@@ -17,9 +18,23 @@ DEMO_RECORDS = 1000
 GENERATED_LUA = "scripts/generated/tables.lua"
 
 
+#: The options the pack reads; each changes what the pack draws or how it
+#: decides logic. A button per option, in this order.
+OPTIONS = ("race_sanity", "stage_exit_checks", "per_race_checks", "hidden_races", "suv_races",
+           "sponsor_races", "perf_sanity", "perf_progressive")
+
+
 class SyncError(Exception):
     """The apworld and the pack's data disagree, or the apworld breaks an
     assumption the pack's Lua is built on."""
+
+
+def item_code_progressive(category: int, slot: int | None) -> str:
+    return f"parts_{category}" if slot is None else f"parts_{slot + 1}_{category}"
+
+
+def item_code_part(part: int, slot: int | None) -> str:
+    return f"part_{part}" if slot is None else f"part_{slot + 1}_{part}"
 
 
 # ---- reading -----------------------------------------------------------------
@@ -67,6 +82,60 @@ def verify(world, data: dict) -> None:
 
     if problems:
         raise SyncError("\n".join(problems))
+
+
+# ---- options -----------------------------------------------------------------
+
+def read_options(world) -> dict[str, dict]:
+    """The pack's options: a choice's keys and default key and a toggle's
+    default 0/1 from the career planner, which options.py builds them from,
+    and the display name from options.py's source, which imports Archipelago."""
+    tree = ast.parse(world.option_source)
+    classes: dict[str, ast.ClassDef] = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
+    fields: dict[str, str] = {}
+    for node in classes["NFSU2Options"].body:
+        if isinstance(node, ast.AnnAssign) and isinstance(node.annotation, ast.Name):
+            fields[node.target.id] = node.annotation.id
+    out = {}
+    for name in OPTIONS:
+        display = name
+        for node in classes[fields[name]].body:
+            if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) \
+                    and node.targets[0].id == "display_name":
+                display = node.value.value if isinstance(node.value, ast.Constant) else None
+        default = world.career_defaults[name]
+        if name in world.choices:
+            out[name] = {"display": display, "keys": list(world.choices[name]), "default": default}
+        elif isinstance(default, bool):
+            out[name] = {"display": display, "default": int(default)}
+        else:
+            raise SyncError(f"option {name} is neither a choice nor a toggle, "
+                            f"which the pack has no button for")
+    return out
+
+
+def option_items(options: dict) -> list[dict]:
+    """The option buttons: each a line of text, "Name: value", which
+    scripts/options.lua writes into its badge."""
+    text_line = "images/icons/text_line.png"
+    out = []
+    for name, option in options.items():
+        if "keys" in option:
+            out.append({
+                "name": option["display"],
+                "type": "progressive",
+                "allow_disabled": False,
+                "loop": True,
+                "overlay_align": "left",
+                "initial_stage_idx": option["keys"].index(option["default"]),
+                "stages": [{"name": f"{option['display']}: {key}", "img": text_line,
+                            "codes": f"{name},{name}__{key}", "inherit_codes": False}
+                           for key in option["keys"]],
+            })
+        else:
+            out.append({"name": option["display"], "type": "toggle", "img": text_line, "overlay_align": "left",
+                        "codes": name, "initial_active_state": option["default"] == 1})
+    return out
 
 
 # ---- the Lua tables ----------------------------------------------------------
@@ -227,13 +296,181 @@ def tables(world, data: dict, unlocks: dict) -> dict:
     }
 
 
+def parts_by_category(world) -> dict[int, list[dict]]:
+    """Each category's parts in the shop's order, cheapest first: ascending
+    catalogue index, the order a progressive item grants them in."""
+    perf = world.data.shop.perf
+    out: dict[int, list] = {c: [] for c in sorted(perf.categories)}
+    for part in sorted(perf.parts, key=lambda p: p.id):
+        out[part.category].append(part)
+    return out
+
+
+# ---- items -------------------------------------------------------------------
+
+#: An unheld part item is dimmed, not greyed: its icon's colour says its
+#: category (tools/make_images.py), held or not.
+PART_UNHELD_FILTER = "brightness|0.4"
+
+
+def part_items(world) -> tuple[list[dict], dict[int, str], dict[str, str], dict[str, list]]:
+    """The part items of every configuration, generated from the apworld's own
+    spellings: per (perf_sanity, perf_progressive) one set. Returns the item
+    definitions, item id -> its item's code, toggle code -> its badge (the
+    part's place in its category), and the layout rows of each set."""
+    ids = world.ids
+    names = ids.item_name_to_id()
+    garage_slots = tuple(range(world.gamedata.N_GARAGE_SLOTS))
+    categories = world.data.shop.perf.categories
+    by_category = parts_by_category(world)
+    definitions: list[dict] = []
+    codes: dict[int, str] = {}
+    badges: dict[str, str] = {}
+    rows: dict[str, list] = {"career_progressive": [[]], "career_each": [],
+                             "per_car_progressive": [], "per_car_each": []}
+    for slot in (None, *garage_slots):
+        progressive_row = [] if slot is None else [f"car_{slot + 1}"]
+        each_rows = []
+        for category, members in by_category.items():
+            name = ids.part_item_name(categories[category], slot, True)
+            if name in names:
+                code = item_code_progressive(category, slot)
+                definitions.append({"name": name, "type": "consumable",
+                             "img": f"images/icons/part{category}.png",
+                             "codes": code, "max_quantity": len(members)})
+                codes[names[name]] = code
+                progressive_row.append(code)
+            row = []
+            for level, part in enumerate(members, start=1):
+                name = ids.part_item_name(part, slot)
+                if name in names:
+                    code = item_code_part(part.id, slot)
+                    definitions.append({"name": name, "type": "toggle",
+                                 "img": f"images/icons/part{category}.png",
+                                 "disabled_img_mods": PART_UNHELD_FILTER, "codes": code})
+                    codes[names[name]] = code
+                    badges[code] = str(level)
+                    row.append(code)
+            each_rows.append(row)
+        if slot is None:
+            rows["career_progressive"] = [progressive_row]
+            rows["career_each"] = each_rows
+        else:
+            rows["per_car_progressive"].append(progressive_row)
+            rows["per_car_each"].append(each_rows)
+    for slot in garage_slots:
+        definitions.append({"name": f"Car {slot + 1}", "type": "static",
+                     "img": f"images/icons/car{slot + 1}.png", "codes": f"car_{slot + 1}"})
+    return definitions, codes, badges, rows
+
+
+#: The part configurations, by (perf_sanity, perf_progressive). A configuration's file defines `panel_vertical`,
+#: `panel_horizontal`, so scripts/options.lua swaps the
+#: side panel with one AddLayouts: PopTracker keeps the
+#: selected tabs over one reload, not over two before the next draw.
+PART_CONFIGS = {"career_progressive": "career", "career_each": "career",
+                "per_car_progressive": "per_car", "per_car_each": "per_car",
+                "off": "off"}
+
+
+def part_config_file(config: str) -> str:
+    return f"layouts/part_config/{config}.json"
+
+
+def default_part_config(options: dict) -> str:
+    sanity = options["perf_sanity"]["default"]
+    if sanity not in ("career", "per_car"):
+        return "off"
+    return sanity + ("_progressive" if options["perf_progressive"]["default"] == 1 else "_each")
+
+
+#: The part items of every configuration but career progressive are small,
+#: so a whole set fits under the stages at 1280x720: 20 px and 1 px apart,
+#: PARTS_PER_ROW to a row as wide as the stages grid. Individual parts run in
+#: category order: the icon's colour says the category, the badge the part's
+#: place in it.
+SMALL_PART_ITEM = {"item_size": "20,20", "item_margin": "1,1"}
+PARTS_PER_ROW = 18
+
+
+def packed(category_rows: list[list[str]]) -> list[list[str]]:
+    """One category's items after another, PARTS_PER_ROW to a row."""
+    items = [code for row in category_rows for code in row]
+    return [items[start:start + PARTS_PER_ROW] for start in range(0, len(items), PARTS_PER_ROW)]
+
+
+def part_pieces(rows: dict[str, list]) -> dict[str, dict]:
+    """The part grids, each defined once under its own key."""
+    def small_grid(item_rows):
+        return {"type": "itemgrid", "h_alignment": "left", **SMALL_PART_ITEM, "rows": item_rows}
+    pieces = {
+        "parts_career_progressive": {"type": "itemgrid", "h_alignment": "left", "item_margin": "2,2",
+                                     "item_size": "32,32", "rows": rows["career_progressive"]},
+        "parts_career_each": small_grid(packed(rows["career_each"])),
+        "parts_per_car_progressive": small_grid(rows["per_car_progressive"]),
+        "parts_off": {"type": "text", "text": "Performance parts are not checks in this seed."},
+    }
+    for slot, category_rows in enumerate(rows["per_car_each"], start=1):
+        pieces[f"parts_per_car_each_{slot}"] = small_grid(packed(category_rows))
+    return pieces
+
+
+def part_config_layout(config: str, cars: int) -> dict:
+    """One configuration's side panel, in both orientations (the shared
+    pieces by key, and its part items). Only per_car
+    individual parts have a tab per car."""
+    if config == "per_car_each":
+        parts = {"type": "tabbed",
+                 "tabs": [{"title": f"Car {slot}",
+                           "content": {"type": "layout", "key": f"parts_per_car_each_{slot}"}}
+                          for slot in range(1, cars + 1)]}
+    else:
+        parts = {"type": "layout", "key": f"parts_{config}"}
+    group = {"type": "group", "header": "Performance parts", "content": parts}
+    return {
+        "panel_vertical": {
+            "type": "array", "orientation": "vertical", "margin": "4,4",
+            "content": [{"type": "layout", "key": "options_group"},
+                        group],
+        },
+        "panel_horizontal": {
+            "type": "array", "orientation": "vertical", "margin": "4,4",
+            "content": [{"type": "array", "orientation": "horizontal",
+                         "content": [{"type": "array", "orientation": "vertical",
+                                      "content": [{"type": "layout", "key": "options_group"}]}]},
+                        group],
+        },
+    }
+
+
+def dumps(value) -> str:
+    return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
+
+
 def outputs(world, data_dir: Path) -> dict[str, str]:
     data = read_data(data_dir)
     verify(world, data)
     unlocks = unlock_items(world)
     lua_tables = tables(world, data, unlocks)
+    options = read_options(world)
+    lua_tables["options"] = options
+    part_definitions, part_codes, part_badges, part_rows = part_items(world)
+    lua_tables["part_item_codes"] = part_codes
+    lua_tables["part_badges"] = part_badges
+    lua_tables["part_config_files"] = {config: part_config_file(config) for config in PART_CONFIGS}
+    lua_tables["default_part_config"] = default_part_config(options)
     head = (f"-- Generated by tools/sync_apworld.py from nfsu2-apworld "
             f"{world.meta['world_version']} and data/. Do not edit.\n")
     return {
         GENERATED_LUA: head + "return " + lua(lua_tables) + "\n",
+        "items/options.json": dumps(option_items(options)),
+        "items/parts.json": dumps(part_definitions),
+        **{part_config_file(config): dumps(part_config_layout(config, len(part_rows["per_car_each"])))
+           for config in PART_CONFIGS},
+        "layouts/grid.json": dumps({
+            **part_pieces(part_rows),
+            "options_grid": {"type": "itemgrid", "h_alignment": "left",
+                             "item_margin": "1,1", "item_size": "250,16",
+                             "rows": [[code] for code in list(options)]},
+        }),
     }

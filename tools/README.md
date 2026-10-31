@@ -6,11 +6,12 @@ Nothing under `tools/`, `tests/` or `data/` ships: `.gitattributes` marks them `
 |---|---|
 | `data/` | the static race, shop and map-region facts (positions in `images/map.png` pixels), **generated** by the maintainer's export and committed as is. Never hand-edit. |
 | `tools/sync_apworld.py` | regenerates everything the pack derives from the apworld and `data/`, records `synced.json`, runs the tests |
-| `tools/packgen.py` | what the sync generates (`outputs()` lists every file): `scripts/generated/tables.lua` |
+| `tools/packgen.py` | what the sync generates (`outputs()` lists every file): option and part items, the shared grids, the side panel per part configuration (one file each, swapped by `scripts/options.lua`), and `scripts/generated/tables.lua` |
 | `tools/apworld.py` | imports an apworld checkout or `.apworld` without Archipelago |
 | `tools/board.py`, `tools/make_images.py` | the career board's geometry per variant; draws the item icons, the stage cards and the board images (ImageMagick; run by hand, the images are committed) |
 | `tests/logic_test.lua` | replays `tests/fixtures/*.lua`: the pack's logic must agree with Archipelago's own at every point |
 | `tests/make_fixtures.py`, `tests/ap_core.py` | writes the fixtures from real seeds; needs an Archipelago checkout with this world (the script's docstring says how) |
+| `tests/room_test.lua` | option buttons against a stand-in for PopTracker's Lua API |
 
 ## Syncing to the apworld
 

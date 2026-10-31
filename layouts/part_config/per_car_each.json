@@ -1,0 +1,124 @@
+{
+  "panel_vertical": {
+    "type": "array",
+    "orientation": "vertical",
+    "margin": "4,4",
+    "content": [
+      {
+        "type": "layout",
+        "key": "options_group"
+      },
+      {
+        "type": "group",
+        "header": "Performance parts",
+        "content": {
+          "type": "tabbed",
+          "tabs": [
+            {
+              "title": "Car 1",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_1"
+              }
+            },
+            {
+              "title": "Car 2",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_2"
+              }
+            },
+            {
+              "title": "Car 3",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_3"
+              }
+            },
+            {
+              "title": "Car 4",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_4"
+              }
+            },
+            {
+              "title": "Car 5",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_5"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "panel_horizontal": {
+    "type": "array",
+    "orientation": "vertical",
+    "margin": "4,4",
+    "content": [
+      {
+        "type": "array",
+        "orientation": "horizontal",
+        "content": [
+          {
+            "type": "array",
+            "orientation": "vertical",
+            "content": [
+              {
+                "type": "layout",
+                "key": "options_group"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "header": "Performance parts",
+        "content": {
+          "type": "tabbed",
+          "tabs": [
+            {
+              "title": "Car 1",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_1"
+              }
+            },
+            {
+              "title": "Car 2",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_2"
+              }
+            },
+            {
+              "title": "Car 3",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_3"
+              }
+            },
+            {
+              "title": "Car 4",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_4"
+              }
+            },
+            {
+              "title": "Car 5",
+              "content": {
+                "type": "layout",
+                "key": "parts_per_car_each_5"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
