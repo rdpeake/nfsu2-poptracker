@@ -32,6 +32,13 @@
             "bayview"
           ]
         }
+      },
+      {
+        "title": "Career",
+        "content": {
+          "type": "layout",
+          "key": "career_board"
+        }
       }
     ]
   },

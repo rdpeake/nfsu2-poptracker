@@ -20,6 +20,7 @@ end
 -- ---- the stand-in -----------------------------------------------------------
 
 AccessibilityLevel = { None = 0, Partial = 1, Inspect = 3, SequenceBreak = 5, Normal = 6, Cleared = 7 }
+Highlight = { Avoid = -1, None = 0, NoPriority = 1, Unspecified = 2, Priority = 3 }
 
 local objects = {}
 local layout_loads = {}
@@ -32,15 +33,20 @@ function JsonItem:SetOverlay(text) self.overlay = text end
 function JsonItem:SetOverlayFontSize(size) self.font = size end
 function JsonItem:SetOverlayColor(colour) self.colour = colour end
 
--- A location section.
+local section_handlers = {}
+
+-- A location section: a write that changes it calls the section-changed handlers.
 local function section_stand_in(code)
-    local state = { ChestCount = 1, AvailableChestCount = 1 }
+    local state = { ChestCount = 1, AvailableChestCount = 1, Highlight = Highlight.None, FullID = code:sub(2) }
     local section = {}
     setmetatable(section, {
         __index = state,
         __newindex = function(_, key, value)
             if state[key] ~= value then
                 state[key] = value
+                for _, handler in ipairs(section_handlers) do
+                    handler(section)
+                end
             end
         end,
     })
@@ -103,6 +109,9 @@ ScriptHost = {
     AddWatchForCode = function(_, _, code, callback)
         watches[#watches + 1] = { code = code, callback = callback }
     end,
+    AddOnLocationSectionChangedHandler = function(_, _, handler)
+        section_handlers[#section_handlers + 1] = handler
+    end,
     -- A Lua item counts its change events: like PopTracker's, a write of the
     -- value it already has (Name, Icon, IconMods, the overlay) emits none.
     CreateLuaItem = function()
@@ -163,6 +172,17 @@ expect(Tracker:FindObjectForCode("race_sanity").overlay == "Race Sanity: " .. de
 expect(Tracker:FindObjectForCode("per_race_checks").overlay == "Per-Race Checks: Yes",
     "a toggle button reads name: Yes")
 
+-- Each part check's kind: a career check, or one garage slot's.
+local part_kind = {}
+for _, part in pairs(TABLES.parts) do
+    if part.location then
+        part_kind[part.location] = "career"
+    end
+    for _, location in pairs(part.cars or {}) do
+        part_kind[location] = "per_car"
+    end
+end
+
 local function shown_hidden()
     local n = 0
     for record in pairs(TABLES.pins) do
@@ -190,6 +210,12 @@ expect(shown_hidden() == hidden_total, "hidden races unhidden: every hidden race
 press("per_race_checks", 1)
 expect(shown_hidden() == hidden_total, "hidden races unhidden with per-race checks: every hidden race shows")
 press("hidden_races", "not_ap")
+local sponsor_slot = next(TABLES.sponsor_locations)
+local slot_stage = TABLES.sponsor_locations[sponsor_slot][1]
+expect(at(tostring(sponsor_slot)), "sponsor slots show under per_slot")
+press("sponsor_races", "all_plain")
+expect(not at(tostring(sponsor_slot)), "all_plain hides the sponsor slots")
+press("sponsor_races", "per_slot")
 
 local function parts_loaded()
     local last
@@ -372,7 +398,7 @@ for _, id in ipairs(point.in_logic) do
     expected[id] = AccessibilityLevel.Normal
 end
 
-local races = 0
+local races, board = 0, 0
 for _, id in ipairs(fixture.locations) do
     local record = LOGIC.record_of[id]
     if record ~= nil and TABLES.pins[record] then
@@ -381,9 +407,21 @@ for _, id in ipairs(fixture.locations) do
         expect(race(tostring(record)) == want,
             string.format("pin of record %d (location %d) has the apworld's colour", record, id))
         expect(pin(tostring(record)), string.format("record %d's pin is shown", record))
+    elseif part_kind[id] then
+        board = board + 1
+        local want = expected[id] or AccessibilityLevel.None
+        expect(check(tostring(id)) == want,
+            string.format("part check %d has the apworld's colour", id))
+        expect(part_shown(tostring(id)), string.format("part check %d is shown", id))
+    elseif TABLES.board_sections[id] then
+        board = board + 1
+        local want = expected[id] or AccessibilityLevel.None
+        expect(check(tostring(id)) == want,
+            string.format("board check %d has the apworld's colour", id))
+        expect(at(tostring(id)), string.format("board check %d is shown", id))
     end
 end
-expect(races > 0, "the fixture reaches pins")
+expect(races > 0 and board > 0, "the fixture reaches both pins and board checks")
 
 -- Flipping a button redraws logic for the same room and items.
 local function colours()
@@ -392,6 +430,8 @@ local function colours()
         local record = LOGIC.record_of[id]
         if record ~= nil and TABLES.pins[record] then
             out[id] = race(tostring(record))
+        elseif TABLES.board_sections[id] then
+            out[id] = check(tostring(id))
         end
     end
     return out
@@ -473,6 +513,12 @@ for slot = 1, 5 do
     end
 end
 expect(not active("part_" .. part_id), "a slot-2 part lights no career item")
+for location, kind in pairs(part_kind) do
+    local per_slot = TABLES.board_sections[location]:match("%(Slot %d%)$") ~= nil
+    expect(per_slot == (kind == "per_car"), string.format("part check %d's section names its slot", location))
+    expect(part_shown(tostring(location)) == LOGIC:location_exists(location),
+        "a part check's section shows exactly while the room has it")
+end
 
 Archipelago.MissingLocations = fixture.locations
 handlers.clear(fixture.slot_data)
@@ -489,8 +535,194 @@ handlers.location(some_race, "")
 local code = TABLES.pins[LOGIC.record_of[some_race]]
 expect(objects[code].AvailableChestCount == 0, "a checked race clears its pin section")
 
+-- ---- the career board ----------------------------------------------------
+
+-- The career tab's map in the part configuration loaded last.
+local board_map_of = {}
+for config, file in pairs(TABLES.part_config_files) do
+    board_map_of[file] = io.open(root .. "/" .. file):read("a"):match('"career_board": {[^}]-"maps": %[%s*"([^"]+)"')
+end
+local function board_loaded()
+    return board_map_of[parts_loaded()], part_loads()
+end
+
+-- The board is what keeps one part configuration's pins off screen under
+-- another: each perf_sanity value loads its own board, from a button or from
+-- a room's slot data, and each board's map holds only that value's part pins.
+local part_pin_maps = {}
+local career_json = io.open(root .. "/locations/career.json"):read("a")
+for name, map in career_json:gmatch('"name": "(Performance parts: [^"]+)",%s*"map_locations": %[%s*{%s*"map": "([^"]+)"') do
+    local variant = name:match("%(Car %d%)$") and "per_car" or "career"
+    part_pin_maps[map] = part_pin_maps[map] or {}
+    part_pin_maps[map][variant] = (part_pin_maps[map][variant] or 0) + 1
+end
+local function board_holds(variant)
+    local pins = part_pin_maps[board_loaded()]
+    if variant == "off" then
+        return pins == nil
+    end
+    local other = variant == "career" and "per_car" or "career"
+    local want = variant == "career" and 9 or 45
+    return pins ~= nil and pins[variant] == want and pins[other] == nil
+end
+for config, file in pairs(TABLES.part_config_files) do
+    expect(board_map_of[file] ~= nil, "part configuration " .. config .. " defines the career board")
+end
+
+press("perf_progressive", 0)
+expect(board_holds("career"), "perf_progressive keeps the per-category board")
+press("perf_sanity", "per_car")
+expect(board_holds("per_car"), "perf_sanity per_car loads the per-car board, its 45 per-car pins only")
+press("perf_progressive", 1)
+expect(board_holds("per_car"), "perf_progressive keeps the per-car board")
+press("perf_sanity", "off")
+expect(board_holds("off"), "perf_sanity off loads the board without part pins")
+press("perf_sanity", "career")
+expect(board_holds("career"), "perf_sanity career loads the per-category board, its 9 category pins only")
+for _, sanity in ipairs(TABLES.options.perf_sanity.keys) do
+    local variant = (sanity == "career" or sanity == "per_car") and sanity or "off"
+    press("perf_sanity", sanity)
+    expect(board_holds(variant), "the perf_sanity button " .. sanity .. " loads its board")
+    local room = {}
+    for k, v in pairs(per_car.slot_data) do
+        room[k] = v
+    end
+    room.options = {}
+    for k, v in pairs(per_car.slot_data.options) do
+        room.options[k] = v
+    end
+    room.options.perf_sanity = sanity
+    press("perf_sanity", sanity == "off" and "career" or "off")
+    Archipelago.MissingLocations = per_car.locations
+    local before = #layout_loads
+    handlers.clear(room)
+    expect(board_holds(variant), "a room with perf_sanity " .. sanity .. " loads its board")
+    expect(#layout_loads - before <= 1, "a room's slot data reloads at most one layout file")
+end
+press("perf_sanity", "career")
+
+Archipelago.MissingLocations = per_car.locations
+handlers.clear(per_car.slot_data)
+expect(board_holds("per_car"), "a per_car room loads the per-car board")
+local board_loads = select(2, board_loaded())
+handlers.clear(per_car.slot_data)
+expect(select(2, board_loaded()) == board_loads, "reconnecting to the same room reloads no board")
+
+-- Under per_car each part pin is one garage slot's one category: every part
+-- check of that slot and category, and nothing else.
+local pin_of = {}
+local pin_checks = {}
+local parts_in = {}
+for _, part in pairs(TABLES.parts) do
+    parts_in[part.category] = (parts_in[part.category] or 0) + 1
+    for slot, location in pairs(part.cars or {}) do
+        local pin_name = TABLES.board_sections[location]:match("^@(.-)/")
+        local key = part.category .. "/" .. slot
+        expect(pin_name:match(string.format("%%(Car %d%%)$", slot + 1)) and (pin_of[key] == nil or pin_of[key] == pin_name),
+            string.format("part check %d is on its slot and category's pin (%s)", location, pin_name))
+        pin_of[key] = pin_name
+        pin_checks[pin_name] = pin_checks[pin_name] or { n = 0, category = part.category }
+        expect(pin_checks[pin_name].category == part.category, pin_name .. " holds one category")
+        pin_checks[pin_name].n = pin_checks[pin_name].n + 1
+    end
+end
+local car_pins = 0
+for pin_name, held in pairs(pin_checks) do
+    car_pins = car_pins + 1
+    expect(held.n == parts_in[held.category], string.format("%s holds each of its category's %d parts once", pin_name,
+        parts_in[held.category]))
+end
+expect(car_pins == 45, string.format("the per-car board has 5 x 9 part pins (%d)", car_pins))
+
+-- Win sections are listed in rung order.
+local board_json = io.open(root .. "/locations/career.json"):read("a")
+local last_win, ordered, win_sections = 0, true, 0
+for name in board_json:gmatch('"name": "([^"]+)"') do
+    local n = tonumber(name:match("^Win (%d+)$"))
+    if n then
+        win_sections = win_sections + 1
+        ordered = ordered and n == last_win + 1
+        last_win = n
+    else
+        last_win = 0
+    end
+end
+expect(win_sections > 0 and ordered, "every win pin lists Win 1, Win 2, ... in order")
+
+-- A ladder mid-stage: wins 1..k sent, the rest open.
+Archipelago.MissingLocations = fixture.locations
+handlers.clear(fixture.slot_data)
+index = 0
+for id, n in pairs(point.items) do
+    for _ = 1, n do
+        index = index + 1
+        handlers.item(index, id, "")
+    end
+end
+local ladder = {}
+for location, win in pairs(TABLES.wins) do
+    if win[1] == 3 and win[2] == "regular_wins" and TABLES.board_sections[location] then
+        ladder[win[3]] = location
+    end
+end
+local function rung_shown(n)
+    return rung(tostring(ladder[n]))
+end
+local function shown_rungs()
+    local out = {}
+    for n = 1, #ladder do
+        if rung_shown(n) then
+            out[#out + 1] = n
+        end
+    end
+    return table.concat(out, ",")
+end
+expect(#ladder == 35, "stage 3 has 35 race-win rungs")
+expect(shown_rungs():match("^1,?") ~= nil, "nothing sent: Win 1 is the next rung")
+for n = 1, 12 do
+    handlers.location(ladder[n], "")
+end
+local next_in_logic = LOGIC:in_logic(ladder[13])
+local shown = shown_rungs()
+if next_in_logic then
+    expect(shown == "12,13", "12 wins sent, 13 in logic: Win 12 (ticked) and Win 13 show (" .. shown .. ")")
+else
+    local first
+    for n = 14, 35 do
+        if first == nil and LOGIC:in_logic(ladder[n]) then
+            first = n
+        end
+    end
+    local want = "12,13" .. (first and ("," .. first) or "")
+    expect(shown == want, "12 wins sent: Win 12, Win 13 and the first in logic show (" .. shown .. ")")
+end
+handlers.location(ladder[20], "")
+expect(shown_rungs() == shown, "a rung sent out of order moves nothing")
+local in_logic = LOGIC.in_logic
+LOGIC.in_logic = function(self, location)
+    local n = TABLES.wins[location] and TABLES.wins[location][3]
+    if TABLES.wins[location] and TABLES.wins[location][1] == 3 then
+        return n == 15 or n == 16
+    end
+    return in_logic(self, location)
+end
+expect(shown_rungs() == "12,13,15", "the next rung out of logic: the first in logic shows too ("
+    .. shown_rungs() .. ")")
+LOGIC.in_logic = in_logic
+for n = 1, 35 do
+    handlers.location(ladder[n], "")
+end
+local top = 0
+for n = 1, 35 do
+    if LOGIC:location_exists(ladder[n]) then
+        top = n
+    end
+end
+expect(shown_rungs() == tostring(top), "every win sent: only the room's top rung shows, ticked ("
+    .. shown_rungs() .. ")")
+
 if failures > 0 then
     print(string.format("%d room checks failed", failures))
     os.exit(1)
 end
-print(string.format("%d room checks pass (%d pins)", checks, races))
+print(string.format("%d room checks pass (%d pins, %d board checks)", checks, races, board))

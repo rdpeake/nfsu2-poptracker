@@ -1,0 +1,6007 @@
+[
+  {
+    "name": "Stage 1 Race Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 480,
+        "y": 115
+      },
+      {
+        "map": "career",
+        "x": 480,
+        "y": 115
+      },
+      {
+        "map": "career_per_car",
+        "x": 480,
+        "y": 115
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058101"
+        ],
+        "visibility_rules": [
+          "$rung|20058101"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058102"
+        ],
+        "visibility_rules": [
+          "$rung|20058102"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058103"
+        ],
+        "visibility_rules": [
+          "$rung|20058103"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058104"
+        ],
+        "visibility_rules": [
+          "$rung|20058104"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058105"
+        ],
+        "visibility_rules": [
+          "$rung|20058105"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058106"
+        ],
+        "visibility_rules": [
+          "$rung|20058106"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058107"
+        ],
+        "visibility_rules": [
+          "$rung|20058107"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058108"
+        ],
+        "visibility_rules": [
+          "$rung|20058108"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058109"
+        ],
+        "visibility_rules": [
+          "$rung|20058109"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058110"
+        ],
+        "visibility_rules": [
+          "$rung|20058110"
+        ]
+      },
+      {
+        "name": "Win 11",
+        "access_rules": [
+          "^$check|20058111"
+        ],
+        "visibility_rules": [
+          "$rung|20058111"
+        ]
+      },
+      {
+        "name": "Win 12",
+        "access_rules": [
+          "^$check|20058112"
+        ],
+        "visibility_rules": [
+          "$rung|20058112"
+        ]
+      },
+      {
+        "name": "Win 13",
+        "access_rules": [
+          "^$check|20058113"
+        ],
+        "visibility_rules": [
+          "$rung|20058113"
+        ]
+      },
+      {
+        "name": "Win 14",
+        "access_rules": [
+          "^$check|20058114"
+        ],
+        "visibility_rules": [
+          "$rung|20058114"
+        ]
+      },
+      {
+        "name": "Win 15",
+        "access_rules": [
+          "^$check|20058115"
+        ],
+        "visibility_rules": [
+          "$rung|20058115"
+        ]
+      },
+      {
+        "name": "Win 16",
+        "access_rules": [
+          "^$check|20058116"
+        ],
+        "visibility_rules": [
+          "$rung|20058116"
+        ]
+      },
+      {
+        "name": "Win 17",
+        "access_rules": [
+          "^$check|20058117"
+        ],
+        "visibility_rules": [
+          "$rung|20058117"
+        ]
+      },
+      {
+        "name": "Win 18",
+        "access_rules": [
+          "^$check|20058118"
+        ],
+        "visibility_rules": [
+          "$rung|20058118"
+        ]
+      },
+      {
+        "name": "Win 19",
+        "access_rules": [
+          "^$check|20058119"
+        ],
+        "visibility_rules": [
+          "$rung|20058119"
+        ]
+      },
+      {
+        "name": "Win 20",
+        "access_rules": [
+          "^$check|20058120"
+        ],
+        "visibility_rules": [
+          "$rung|20058120"
+        ]
+      },
+      {
+        "name": "Win 21",
+        "access_rules": [
+          "^$check|20058121"
+        ],
+        "visibility_rules": [
+          "$rung|20058121"
+        ]
+      },
+      {
+        "name": "Win 22",
+        "access_rules": [
+          "^$check|20058122"
+        ],
+        "visibility_rules": [
+          "$rung|20058122"
+        ]
+      },
+      {
+        "name": "Win 23",
+        "access_rules": [
+          "^$check|20058123"
+        ],
+        "visibility_rules": [
+          "$rung|20058123"
+        ]
+      },
+      {
+        "name": "Win 24",
+        "access_rules": [
+          "^$check|20058124"
+        ],
+        "visibility_rules": [
+          "$rung|20058124"
+        ]
+      },
+      {
+        "name": "Win 25",
+        "access_rules": [
+          "^$check|20058125"
+        ],
+        "visibility_rules": [
+          "$rung|20058125"
+        ]
+      },
+      {
+        "name": "Win 26",
+        "access_rules": [
+          "^$check|20058126"
+        ],
+        "visibility_rules": [
+          "$rung|20058126"
+        ]
+      },
+      {
+        "name": "Win 27",
+        "access_rules": [
+          "^$check|20058127"
+        ],
+        "visibility_rules": [
+          "$rung|20058127"
+        ]
+      },
+      {
+        "name": "Win 28",
+        "access_rules": [
+          "^$check|20058128"
+        ],
+        "visibility_rules": [
+          "$rung|20058128"
+        ]
+      },
+      {
+        "name": "Win 29",
+        "access_rules": [
+          "^$check|20058129"
+        ],
+        "visibility_rules": [
+          "$rung|20058129"
+        ]
+      },
+      {
+        "name": "Win 30",
+        "access_rules": [
+          "^$check|20058130"
+        ],
+        "visibility_rules": [
+          "$rung|20058130"
+        ]
+      },
+      {
+        "name": "Win 31",
+        "access_rules": [
+          "^$check|20058131"
+        ],
+        "visibility_rules": [
+          "$rung|20058131"
+        ]
+      },
+      {
+        "name": "Win 32",
+        "access_rules": [
+          "^$check|20058132"
+        ],
+        "visibility_rules": [
+          "$rung|20058132"
+        ]
+      },
+      {
+        "name": "Win 33",
+        "access_rules": [
+          "^$check|20058133"
+        ],
+        "visibility_rules": [
+          "$rung|20058133"
+        ]
+      },
+      {
+        "name": "Win 34",
+        "access_rules": [
+          "^$check|20058134"
+        ],
+        "visibility_rules": [
+          "$rung|20058134"
+        ]
+      },
+      {
+        "name": "Win 35",
+        "access_rules": [
+          "^$check|20058135"
+        ],
+        "visibility_rules": [
+          "$rung|20058135"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 1 URL Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 480,
+        "y": 205
+      },
+      {
+        "map": "career",
+        "x": 480,
+        "y": 205
+      },
+      {
+        "map": "career_per_car",
+        "x": 480,
+        "y": 205
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058151"
+        ],
+        "visibility_rules": [
+          "$rung|20058151"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058152"
+        ],
+        "visibility_rules": [
+          "$rung|20058152"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058153"
+        ],
+        "visibility_rules": [
+          "$rung|20058153"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058154"
+        ],
+        "visibility_rules": [
+          "$rung|20058154"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058155"
+        ],
+        "visibility_rules": [
+          "$rung|20058155"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058156"
+        ],
+        "visibility_rules": [
+          "$rung|20058156"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058157"
+        ],
+        "visibility_rules": [
+          "$rung|20058157"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058158"
+        ],
+        "visibility_rules": [
+          "$rung|20058158"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058159"
+        ],
+        "visibility_rules": [
+          "$rung|20058159"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058160"
+        ],
+        "visibility_rules": [
+          "$rung|20058160"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 2 Race Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 620,
+        "y": 115
+      },
+      {
+        "map": "career",
+        "x": 620,
+        "y": 115
+      },
+      {
+        "map": "career_per_car",
+        "x": 620,
+        "y": 115
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058201"
+        ],
+        "visibility_rules": [
+          "$rung|20058201"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058202"
+        ],
+        "visibility_rules": [
+          "$rung|20058202"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058203"
+        ],
+        "visibility_rules": [
+          "$rung|20058203"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058204"
+        ],
+        "visibility_rules": [
+          "$rung|20058204"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058205"
+        ],
+        "visibility_rules": [
+          "$rung|20058205"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058206"
+        ],
+        "visibility_rules": [
+          "$rung|20058206"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058207"
+        ],
+        "visibility_rules": [
+          "$rung|20058207"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058208"
+        ],
+        "visibility_rules": [
+          "$rung|20058208"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058209"
+        ],
+        "visibility_rules": [
+          "$rung|20058209"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058210"
+        ],
+        "visibility_rules": [
+          "$rung|20058210"
+        ]
+      },
+      {
+        "name": "Win 11",
+        "access_rules": [
+          "^$check|20058211"
+        ],
+        "visibility_rules": [
+          "$rung|20058211"
+        ]
+      },
+      {
+        "name": "Win 12",
+        "access_rules": [
+          "^$check|20058212"
+        ],
+        "visibility_rules": [
+          "$rung|20058212"
+        ]
+      },
+      {
+        "name": "Win 13",
+        "access_rules": [
+          "^$check|20058213"
+        ],
+        "visibility_rules": [
+          "$rung|20058213"
+        ]
+      },
+      {
+        "name": "Win 14",
+        "access_rules": [
+          "^$check|20058214"
+        ],
+        "visibility_rules": [
+          "$rung|20058214"
+        ]
+      },
+      {
+        "name": "Win 15",
+        "access_rules": [
+          "^$check|20058215"
+        ],
+        "visibility_rules": [
+          "$rung|20058215"
+        ]
+      },
+      {
+        "name": "Win 16",
+        "access_rules": [
+          "^$check|20058216"
+        ],
+        "visibility_rules": [
+          "$rung|20058216"
+        ]
+      },
+      {
+        "name": "Win 17",
+        "access_rules": [
+          "^$check|20058217"
+        ],
+        "visibility_rules": [
+          "$rung|20058217"
+        ]
+      },
+      {
+        "name": "Win 18",
+        "access_rules": [
+          "^$check|20058218"
+        ],
+        "visibility_rules": [
+          "$rung|20058218"
+        ]
+      },
+      {
+        "name": "Win 19",
+        "access_rules": [
+          "^$check|20058219"
+        ],
+        "visibility_rules": [
+          "$rung|20058219"
+        ]
+      },
+      {
+        "name": "Win 20",
+        "access_rules": [
+          "^$check|20058220"
+        ],
+        "visibility_rules": [
+          "$rung|20058220"
+        ]
+      },
+      {
+        "name": "Win 21",
+        "access_rules": [
+          "^$check|20058221"
+        ],
+        "visibility_rules": [
+          "$rung|20058221"
+        ]
+      },
+      {
+        "name": "Win 22",
+        "access_rules": [
+          "^$check|20058222"
+        ],
+        "visibility_rules": [
+          "$rung|20058222"
+        ]
+      },
+      {
+        "name": "Win 23",
+        "access_rules": [
+          "^$check|20058223"
+        ],
+        "visibility_rules": [
+          "$rung|20058223"
+        ]
+      },
+      {
+        "name": "Win 24",
+        "access_rules": [
+          "^$check|20058224"
+        ],
+        "visibility_rules": [
+          "$rung|20058224"
+        ]
+      },
+      {
+        "name": "Win 25",
+        "access_rules": [
+          "^$check|20058225"
+        ],
+        "visibility_rules": [
+          "$rung|20058225"
+        ]
+      },
+      {
+        "name": "Win 26",
+        "access_rules": [
+          "^$check|20058226"
+        ],
+        "visibility_rules": [
+          "$rung|20058226"
+        ]
+      },
+      {
+        "name": "Win 27",
+        "access_rules": [
+          "^$check|20058227"
+        ],
+        "visibility_rules": [
+          "$rung|20058227"
+        ]
+      },
+      {
+        "name": "Win 28",
+        "access_rules": [
+          "^$check|20058228"
+        ],
+        "visibility_rules": [
+          "$rung|20058228"
+        ]
+      },
+      {
+        "name": "Win 29",
+        "access_rules": [
+          "^$check|20058229"
+        ],
+        "visibility_rules": [
+          "$rung|20058229"
+        ]
+      },
+      {
+        "name": "Win 30",
+        "access_rules": [
+          "^$check|20058230"
+        ],
+        "visibility_rules": [
+          "$rung|20058230"
+        ]
+      },
+      {
+        "name": "Win 31",
+        "access_rules": [
+          "^$check|20058231"
+        ],
+        "visibility_rules": [
+          "$rung|20058231"
+        ]
+      },
+      {
+        "name": "Win 32",
+        "access_rules": [
+          "^$check|20058232"
+        ],
+        "visibility_rules": [
+          "$rung|20058232"
+        ]
+      },
+      {
+        "name": "Win 33",
+        "access_rules": [
+          "^$check|20058233"
+        ],
+        "visibility_rules": [
+          "$rung|20058233"
+        ]
+      },
+      {
+        "name": "Win 34",
+        "access_rules": [
+          "^$check|20058234"
+        ],
+        "visibility_rules": [
+          "$rung|20058234"
+        ]
+      },
+      {
+        "name": "Win 35",
+        "access_rules": [
+          "^$check|20058235"
+        ],
+        "visibility_rules": [
+          "$rung|20058235"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 2 URL Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 620,
+        "y": 205
+      },
+      {
+        "map": "career",
+        "x": 620,
+        "y": 205
+      },
+      {
+        "map": "career_per_car",
+        "x": 620,
+        "y": 205
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058251"
+        ],
+        "visibility_rules": [
+          "$rung|20058251"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058252"
+        ],
+        "visibility_rules": [
+          "$rung|20058252"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058253"
+        ],
+        "visibility_rules": [
+          "$rung|20058253"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058254"
+        ],
+        "visibility_rules": [
+          "$rung|20058254"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058255"
+        ],
+        "visibility_rules": [
+          "$rung|20058255"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058256"
+        ],
+        "visibility_rules": [
+          "$rung|20058256"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058257"
+        ],
+        "visibility_rules": [
+          "$rung|20058257"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058258"
+        ],
+        "visibility_rules": [
+          "$rung|20058258"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058259"
+        ],
+        "visibility_rules": [
+          "$rung|20058259"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058260"
+        ],
+        "visibility_rules": [
+          "$rung|20058260"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 3 Race Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 760,
+        "y": 115
+      },
+      {
+        "map": "career",
+        "x": 760,
+        "y": 115
+      },
+      {
+        "map": "career_per_car",
+        "x": 760,
+        "y": 115
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058301"
+        ],
+        "visibility_rules": [
+          "$rung|20058301"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058302"
+        ],
+        "visibility_rules": [
+          "$rung|20058302"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058303"
+        ],
+        "visibility_rules": [
+          "$rung|20058303"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058304"
+        ],
+        "visibility_rules": [
+          "$rung|20058304"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058305"
+        ],
+        "visibility_rules": [
+          "$rung|20058305"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058306"
+        ],
+        "visibility_rules": [
+          "$rung|20058306"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058307"
+        ],
+        "visibility_rules": [
+          "$rung|20058307"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058308"
+        ],
+        "visibility_rules": [
+          "$rung|20058308"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058309"
+        ],
+        "visibility_rules": [
+          "$rung|20058309"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058310"
+        ],
+        "visibility_rules": [
+          "$rung|20058310"
+        ]
+      },
+      {
+        "name": "Win 11",
+        "access_rules": [
+          "^$check|20058311"
+        ],
+        "visibility_rules": [
+          "$rung|20058311"
+        ]
+      },
+      {
+        "name": "Win 12",
+        "access_rules": [
+          "^$check|20058312"
+        ],
+        "visibility_rules": [
+          "$rung|20058312"
+        ]
+      },
+      {
+        "name": "Win 13",
+        "access_rules": [
+          "^$check|20058313"
+        ],
+        "visibility_rules": [
+          "$rung|20058313"
+        ]
+      },
+      {
+        "name": "Win 14",
+        "access_rules": [
+          "^$check|20058314"
+        ],
+        "visibility_rules": [
+          "$rung|20058314"
+        ]
+      },
+      {
+        "name": "Win 15",
+        "access_rules": [
+          "^$check|20058315"
+        ],
+        "visibility_rules": [
+          "$rung|20058315"
+        ]
+      },
+      {
+        "name": "Win 16",
+        "access_rules": [
+          "^$check|20058316"
+        ],
+        "visibility_rules": [
+          "$rung|20058316"
+        ]
+      },
+      {
+        "name": "Win 17",
+        "access_rules": [
+          "^$check|20058317"
+        ],
+        "visibility_rules": [
+          "$rung|20058317"
+        ]
+      },
+      {
+        "name": "Win 18",
+        "access_rules": [
+          "^$check|20058318"
+        ],
+        "visibility_rules": [
+          "$rung|20058318"
+        ]
+      },
+      {
+        "name": "Win 19",
+        "access_rules": [
+          "^$check|20058319"
+        ],
+        "visibility_rules": [
+          "$rung|20058319"
+        ]
+      },
+      {
+        "name": "Win 20",
+        "access_rules": [
+          "^$check|20058320"
+        ],
+        "visibility_rules": [
+          "$rung|20058320"
+        ]
+      },
+      {
+        "name": "Win 21",
+        "access_rules": [
+          "^$check|20058321"
+        ],
+        "visibility_rules": [
+          "$rung|20058321"
+        ]
+      },
+      {
+        "name": "Win 22",
+        "access_rules": [
+          "^$check|20058322"
+        ],
+        "visibility_rules": [
+          "$rung|20058322"
+        ]
+      },
+      {
+        "name": "Win 23",
+        "access_rules": [
+          "^$check|20058323"
+        ],
+        "visibility_rules": [
+          "$rung|20058323"
+        ]
+      },
+      {
+        "name": "Win 24",
+        "access_rules": [
+          "^$check|20058324"
+        ],
+        "visibility_rules": [
+          "$rung|20058324"
+        ]
+      },
+      {
+        "name": "Win 25",
+        "access_rules": [
+          "^$check|20058325"
+        ],
+        "visibility_rules": [
+          "$rung|20058325"
+        ]
+      },
+      {
+        "name": "Win 26",
+        "access_rules": [
+          "^$check|20058326"
+        ],
+        "visibility_rules": [
+          "$rung|20058326"
+        ]
+      },
+      {
+        "name": "Win 27",
+        "access_rules": [
+          "^$check|20058327"
+        ],
+        "visibility_rules": [
+          "$rung|20058327"
+        ]
+      },
+      {
+        "name": "Win 28",
+        "access_rules": [
+          "^$check|20058328"
+        ],
+        "visibility_rules": [
+          "$rung|20058328"
+        ]
+      },
+      {
+        "name": "Win 29",
+        "access_rules": [
+          "^$check|20058329"
+        ],
+        "visibility_rules": [
+          "$rung|20058329"
+        ]
+      },
+      {
+        "name": "Win 30",
+        "access_rules": [
+          "^$check|20058330"
+        ],
+        "visibility_rules": [
+          "$rung|20058330"
+        ]
+      },
+      {
+        "name": "Win 31",
+        "access_rules": [
+          "^$check|20058331"
+        ],
+        "visibility_rules": [
+          "$rung|20058331"
+        ]
+      },
+      {
+        "name": "Win 32",
+        "access_rules": [
+          "^$check|20058332"
+        ],
+        "visibility_rules": [
+          "$rung|20058332"
+        ]
+      },
+      {
+        "name": "Win 33",
+        "access_rules": [
+          "^$check|20058333"
+        ],
+        "visibility_rules": [
+          "$rung|20058333"
+        ]
+      },
+      {
+        "name": "Win 34",
+        "access_rules": [
+          "^$check|20058334"
+        ],
+        "visibility_rules": [
+          "$rung|20058334"
+        ]
+      },
+      {
+        "name": "Win 35",
+        "access_rules": [
+          "^$check|20058335"
+        ],
+        "visibility_rules": [
+          "$rung|20058335"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 3 URL Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 760,
+        "y": 205
+      },
+      {
+        "map": "career",
+        "x": 760,
+        "y": 205
+      },
+      {
+        "map": "career_per_car",
+        "x": 760,
+        "y": 205
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058351"
+        ],
+        "visibility_rules": [
+          "$rung|20058351"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058352"
+        ],
+        "visibility_rules": [
+          "$rung|20058352"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058353"
+        ],
+        "visibility_rules": [
+          "$rung|20058353"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058354"
+        ],
+        "visibility_rules": [
+          "$rung|20058354"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058355"
+        ],
+        "visibility_rules": [
+          "$rung|20058355"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058356"
+        ],
+        "visibility_rules": [
+          "$rung|20058356"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058357"
+        ],
+        "visibility_rules": [
+          "$rung|20058357"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058358"
+        ],
+        "visibility_rules": [
+          "$rung|20058358"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058359"
+        ],
+        "visibility_rules": [
+          "$rung|20058359"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058360"
+        ],
+        "visibility_rules": [
+          "$rung|20058360"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 4 Race Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 900,
+        "y": 115
+      },
+      {
+        "map": "career",
+        "x": 900,
+        "y": 115
+      },
+      {
+        "map": "career_per_car",
+        "x": 900,
+        "y": 115
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058401"
+        ],
+        "visibility_rules": [
+          "$rung|20058401"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058402"
+        ],
+        "visibility_rules": [
+          "$rung|20058402"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058403"
+        ],
+        "visibility_rules": [
+          "$rung|20058403"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058404"
+        ],
+        "visibility_rules": [
+          "$rung|20058404"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058405"
+        ],
+        "visibility_rules": [
+          "$rung|20058405"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058406"
+        ],
+        "visibility_rules": [
+          "$rung|20058406"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058407"
+        ],
+        "visibility_rules": [
+          "$rung|20058407"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058408"
+        ],
+        "visibility_rules": [
+          "$rung|20058408"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058409"
+        ],
+        "visibility_rules": [
+          "$rung|20058409"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058410"
+        ],
+        "visibility_rules": [
+          "$rung|20058410"
+        ]
+      },
+      {
+        "name": "Win 11",
+        "access_rules": [
+          "^$check|20058411"
+        ],
+        "visibility_rules": [
+          "$rung|20058411"
+        ]
+      },
+      {
+        "name": "Win 12",
+        "access_rules": [
+          "^$check|20058412"
+        ],
+        "visibility_rules": [
+          "$rung|20058412"
+        ]
+      },
+      {
+        "name": "Win 13",
+        "access_rules": [
+          "^$check|20058413"
+        ],
+        "visibility_rules": [
+          "$rung|20058413"
+        ]
+      },
+      {
+        "name": "Win 14",
+        "access_rules": [
+          "^$check|20058414"
+        ],
+        "visibility_rules": [
+          "$rung|20058414"
+        ]
+      },
+      {
+        "name": "Win 15",
+        "access_rules": [
+          "^$check|20058415"
+        ],
+        "visibility_rules": [
+          "$rung|20058415"
+        ]
+      },
+      {
+        "name": "Win 16",
+        "access_rules": [
+          "^$check|20058416"
+        ],
+        "visibility_rules": [
+          "$rung|20058416"
+        ]
+      },
+      {
+        "name": "Win 17",
+        "access_rules": [
+          "^$check|20058417"
+        ],
+        "visibility_rules": [
+          "$rung|20058417"
+        ]
+      },
+      {
+        "name": "Win 18",
+        "access_rules": [
+          "^$check|20058418"
+        ],
+        "visibility_rules": [
+          "$rung|20058418"
+        ]
+      },
+      {
+        "name": "Win 19",
+        "access_rules": [
+          "^$check|20058419"
+        ],
+        "visibility_rules": [
+          "$rung|20058419"
+        ]
+      },
+      {
+        "name": "Win 20",
+        "access_rules": [
+          "^$check|20058420"
+        ],
+        "visibility_rules": [
+          "$rung|20058420"
+        ]
+      },
+      {
+        "name": "Win 21",
+        "access_rules": [
+          "^$check|20058421"
+        ],
+        "visibility_rules": [
+          "$rung|20058421"
+        ]
+      },
+      {
+        "name": "Win 22",
+        "access_rules": [
+          "^$check|20058422"
+        ],
+        "visibility_rules": [
+          "$rung|20058422"
+        ]
+      },
+      {
+        "name": "Win 23",
+        "access_rules": [
+          "^$check|20058423"
+        ],
+        "visibility_rules": [
+          "$rung|20058423"
+        ]
+      },
+      {
+        "name": "Win 24",
+        "access_rules": [
+          "^$check|20058424"
+        ],
+        "visibility_rules": [
+          "$rung|20058424"
+        ]
+      },
+      {
+        "name": "Win 25",
+        "access_rules": [
+          "^$check|20058425"
+        ],
+        "visibility_rules": [
+          "$rung|20058425"
+        ]
+      },
+      {
+        "name": "Win 26",
+        "access_rules": [
+          "^$check|20058426"
+        ],
+        "visibility_rules": [
+          "$rung|20058426"
+        ]
+      },
+      {
+        "name": "Win 27",
+        "access_rules": [
+          "^$check|20058427"
+        ],
+        "visibility_rules": [
+          "$rung|20058427"
+        ]
+      },
+      {
+        "name": "Win 28",
+        "access_rules": [
+          "^$check|20058428"
+        ],
+        "visibility_rules": [
+          "$rung|20058428"
+        ]
+      },
+      {
+        "name": "Win 29",
+        "access_rules": [
+          "^$check|20058429"
+        ],
+        "visibility_rules": [
+          "$rung|20058429"
+        ]
+      },
+      {
+        "name": "Win 30",
+        "access_rules": [
+          "^$check|20058430"
+        ],
+        "visibility_rules": [
+          "$rung|20058430"
+        ]
+      },
+      {
+        "name": "Win 31",
+        "access_rules": [
+          "^$check|20058431"
+        ],
+        "visibility_rules": [
+          "$rung|20058431"
+        ]
+      },
+      {
+        "name": "Win 32",
+        "access_rules": [
+          "^$check|20058432"
+        ],
+        "visibility_rules": [
+          "$rung|20058432"
+        ]
+      },
+      {
+        "name": "Win 33",
+        "access_rules": [
+          "^$check|20058433"
+        ],
+        "visibility_rules": [
+          "$rung|20058433"
+        ]
+      },
+      {
+        "name": "Win 34",
+        "access_rules": [
+          "^$check|20058434"
+        ],
+        "visibility_rules": [
+          "$rung|20058434"
+        ]
+      },
+      {
+        "name": "Win 35",
+        "access_rules": [
+          "^$check|20058435"
+        ],
+        "visibility_rules": [
+          "$rung|20058435"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 4 URL Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 900,
+        "y": 205
+      },
+      {
+        "map": "career",
+        "x": 900,
+        "y": 205
+      },
+      {
+        "map": "career_per_car",
+        "x": 900,
+        "y": 205
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058451"
+        ],
+        "visibility_rules": [
+          "$rung|20058451"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058452"
+        ],
+        "visibility_rules": [
+          "$rung|20058452"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058453"
+        ],
+        "visibility_rules": [
+          "$rung|20058453"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058454"
+        ],
+        "visibility_rules": [
+          "$rung|20058454"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058455"
+        ],
+        "visibility_rules": [
+          "$rung|20058455"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058456"
+        ],
+        "visibility_rules": [
+          "$rung|20058456"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058457"
+        ],
+        "visibility_rules": [
+          "$rung|20058457"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058458"
+        ],
+        "visibility_rules": [
+          "$rung|20058458"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058459"
+        ],
+        "visibility_rules": [
+          "$rung|20058459"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058460"
+        ],
+        "visibility_rules": [
+          "$rung|20058460"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 5 Race Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 1040,
+        "y": 115
+      },
+      {
+        "map": "career",
+        "x": 1040,
+        "y": 115
+      },
+      {
+        "map": "career_per_car",
+        "x": 1040,
+        "y": 115
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058501"
+        ],
+        "visibility_rules": [
+          "$rung|20058501"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058502"
+        ],
+        "visibility_rules": [
+          "$rung|20058502"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058503"
+        ],
+        "visibility_rules": [
+          "$rung|20058503"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058504"
+        ],
+        "visibility_rules": [
+          "$rung|20058504"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058505"
+        ],
+        "visibility_rules": [
+          "$rung|20058505"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058506"
+        ],
+        "visibility_rules": [
+          "$rung|20058506"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058507"
+        ],
+        "visibility_rules": [
+          "$rung|20058507"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058508"
+        ],
+        "visibility_rules": [
+          "$rung|20058508"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058509"
+        ],
+        "visibility_rules": [
+          "$rung|20058509"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058510"
+        ],
+        "visibility_rules": [
+          "$rung|20058510"
+        ]
+      },
+      {
+        "name": "Win 11",
+        "access_rules": [
+          "^$check|20058511"
+        ],
+        "visibility_rules": [
+          "$rung|20058511"
+        ]
+      },
+      {
+        "name": "Win 12",
+        "access_rules": [
+          "^$check|20058512"
+        ],
+        "visibility_rules": [
+          "$rung|20058512"
+        ]
+      },
+      {
+        "name": "Win 13",
+        "access_rules": [
+          "^$check|20058513"
+        ],
+        "visibility_rules": [
+          "$rung|20058513"
+        ]
+      },
+      {
+        "name": "Win 14",
+        "access_rules": [
+          "^$check|20058514"
+        ],
+        "visibility_rules": [
+          "$rung|20058514"
+        ]
+      },
+      {
+        "name": "Win 15",
+        "access_rules": [
+          "^$check|20058515"
+        ],
+        "visibility_rules": [
+          "$rung|20058515"
+        ]
+      },
+      {
+        "name": "Win 16",
+        "access_rules": [
+          "^$check|20058516"
+        ],
+        "visibility_rules": [
+          "$rung|20058516"
+        ]
+      },
+      {
+        "name": "Win 17",
+        "access_rules": [
+          "^$check|20058517"
+        ],
+        "visibility_rules": [
+          "$rung|20058517"
+        ]
+      },
+      {
+        "name": "Win 18",
+        "access_rules": [
+          "^$check|20058518"
+        ],
+        "visibility_rules": [
+          "$rung|20058518"
+        ]
+      },
+      {
+        "name": "Win 19",
+        "access_rules": [
+          "^$check|20058519"
+        ],
+        "visibility_rules": [
+          "$rung|20058519"
+        ]
+      },
+      {
+        "name": "Win 20",
+        "access_rules": [
+          "^$check|20058520"
+        ],
+        "visibility_rules": [
+          "$rung|20058520"
+        ]
+      },
+      {
+        "name": "Win 21",
+        "access_rules": [
+          "^$check|20058521"
+        ],
+        "visibility_rules": [
+          "$rung|20058521"
+        ]
+      },
+      {
+        "name": "Win 22",
+        "access_rules": [
+          "^$check|20058522"
+        ],
+        "visibility_rules": [
+          "$rung|20058522"
+        ]
+      },
+      {
+        "name": "Win 23",
+        "access_rules": [
+          "^$check|20058523"
+        ],
+        "visibility_rules": [
+          "$rung|20058523"
+        ]
+      },
+      {
+        "name": "Win 24",
+        "access_rules": [
+          "^$check|20058524"
+        ],
+        "visibility_rules": [
+          "$rung|20058524"
+        ]
+      },
+      {
+        "name": "Win 25",
+        "access_rules": [
+          "^$check|20058525"
+        ],
+        "visibility_rules": [
+          "$rung|20058525"
+        ]
+      },
+      {
+        "name": "Win 26",
+        "access_rules": [
+          "^$check|20058526"
+        ],
+        "visibility_rules": [
+          "$rung|20058526"
+        ]
+      },
+      {
+        "name": "Win 27",
+        "access_rules": [
+          "^$check|20058527"
+        ],
+        "visibility_rules": [
+          "$rung|20058527"
+        ]
+      },
+      {
+        "name": "Win 28",
+        "access_rules": [
+          "^$check|20058528"
+        ],
+        "visibility_rules": [
+          "$rung|20058528"
+        ]
+      },
+      {
+        "name": "Win 29",
+        "access_rules": [
+          "^$check|20058529"
+        ],
+        "visibility_rules": [
+          "$rung|20058529"
+        ]
+      },
+      {
+        "name": "Win 30",
+        "access_rules": [
+          "^$check|20058530"
+        ],
+        "visibility_rules": [
+          "$rung|20058530"
+        ]
+      },
+      {
+        "name": "Win 31",
+        "access_rules": [
+          "^$check|20058531"
+        ],
+        "visibility_rules": [
+          "$rung|20058531"
+        ]
+      },
+      {
+        "name": "Win 32",
+        "access_rules": [
+          "^$check|20058532"
+        ],
+        "visibility_rules": [
+          "$rung|20058532"
+        ]
+      },
+      {
+        "name": "Win 33",
+        "access_rules": [
+          "^$check|20058533"
+        ],
+        "visibility_rules": [
+          "$rung|20058533"
+        ]
+      },
+      {
+        "name": "Win 34",
+        "access_rules": [
+          "^$check|20058534"
+        ],
+        "visibility_rules": [
+          "$rung|20058534"
+        ]
+      },
+      {
+        "name": "Win 35",
+        "access_rules": [
+          "^$check|20058535"
+        ],
+        "visibility_rules": [
+          "$rung|20058535"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 5 URL Wins",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 1040,
+        "y": 205
+      },
+      {
+        "map": "career",
+        "x": 1040,
+        "y": 205
+      },
+      {
+        "map": "career_per_car",
+        "x": 1040,
+        "y": 205
+      }
+    ],
+    "sections": [
+      {
+        "name": "Win 1",
+        "access_rules": [
+          "^$check|20058551"
+        ],
+        "visibility_rules": [
+          "$rung|20058551"
+        ]
+      },
+      {
+        "name": "Win 2",
+        "access_rules": [
+          "^$check|20058552"
+        ],
+        "visibility_rules": [
+          "$rung|20058552"
+        ]
+      },
+      {
+        "name": "Win 3",
+        "access_rules": [
+          "^$check|20058553"
+        ],
+        "visibility_rules": [
+          "$rung|20058553"
+        ]
+      },
+      {
+        "name": "Win 4",
+        "access_rules": [
+          "^$check|20058554"
+        ],
+        "visibility_rules": [
+          "$rung|20058554"
+        ]
+      },
+      {
+        "name": "Win 5",
+        "access_rules": [
+          "^$check|20058555"
+        ],
+        "visibility_rules": [
+          "$rung|20058555"
+        ]
+      },
+      {
+        "name": "Win 6",
+        "access_rules": [
+          "^$check|20058556"
+        ],
+        "visibility_rules": [
+          "$rung|20058556"
+        ]
+      },
+      {
+        "name": "Win 7",
+        "access_rules": [
+          "^$check|20058557"
+        ],
+        "visibility_rules": [
+          "$rung|20058557"
+        ]
+      },
+      {
+        "name": "Win 8",
+        "access_rules": [
+          "^$check|20058558"
+        ],
+        "visibility_rules": [
+          "$rung|20058558"
+        ]
+      },
+      {
+        "name": "Win 9",
+        "access_rules": [
+          "^$check|20058559"
+        ],
+        "visibility_rules": [
+          "$rung|20058559"
+        ]
+      },
+      {
+        "name": "Win 10",
+        "access_rules": [
+          "^$check|20058560"
+        ],
+        "visibility_rules": [
+          "$rung|20058560"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 2 Sponsor Races",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 620,
+        "y": 295
+      },
+      {
+        "map": "career",
+        "x": 620,
+        "y": 295
+      },
+      {
+        "map": "career_per_car",
+        "x": 620,
+        "y": 295
+      }
+    ],
+    "sections": [
+      {
+        "name": "Sponsor Race 1",
+        "access_rules": [
+          "^$check|20052020"
+        ],
+        "visibility_rules": [
+          "$at|20052020"
+        ]
+      },
+      {
+        "name": "Sponsor Race 2",
+        "access_rules": [
+          "^$check|20052021"
+        ],
+        "visibility_rules": [
+          "$at|20052021"
+        ]
+      },
+      {
+        "name": "Sponsor Race 3",
+        "access_rules": [
+          "^$check|20052022"
+        ],
+        "visibility_rules": [
+          "$at|20052022"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 3 Sponsor Races",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 760,
+        "y": 295
+      },
+      {
+        "map": "career",
+        "x": 760,
+        "y": 295
+      },
+      {
+        "map": "career_per_car",
+        "x": 760,
+        "y": 295
+      }
+    ],
+    "sections": [
+      {
+        "name": "Sponsor Race 1",
+        "access_rules": [
+          "^$check|20052030"
+        ],
+        "visibility_rules": [
+          "$at|20052030"
+        ]
+      },
+      {
+        "name": "Sponsor Race 2",
+        "access_rules": [
+          "^$check|20052031"
+        ],
+        "visibility_rules": [
+          "$at|20052031"
+        ]
+      },
+      {
+        "name": "Sponsor Race 3",
+        "access_rules": [
+          "^$check|20052032"
+        ],
+        "visibility_rules": [
+          "$at|20052032"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 4 Sponsor Races",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 900,
+        "y": 295
+      },
+      {
+        "map": "career",
+        "x": 900,
+        "y": 295
+      },
+      {
+        "map": "career_per_car",
+        "x": 900,
+        "y": 295
+      }
+    ],
+    "sections": [
+      {
+        "name": "Sponsor Race 1",
+        "access_rules": [
+          "^$check|20052040"
+        ],
+        "visibility_rules": [
+          "$at|20052040"
+        ]
+      },
+      {
+        "name": "Sponsor Race 2",
+        "access_rules": [
+          "^$check|20052041"
+        ],
+        "visibility_rules": [
+          "$at|20052041"
+        ]
+      },
+      {
+        "name": "Sponsor Race 3",
+        "access_rules": [
+          "^$check|20052042"
+        ],
+        "visibility_rules": [
+          "$at|20052042"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stage 5 Sponsor Races",
+    "map_locations": [
+      {
+        "map": "career_off",
+        "x": 1040,
+        "y": 295
+      },
+      {
+        "map": "career",
+        "x": 1040,
+        "y": 295
+      },
+      {
+        "map": "career_per_car",
+        "x": 1040,
+        "y": 295
+      }
+    ],
+    "sections": [
+      {
+        "name": "Sponsor Race 1",
+        "access_rules": [
+          "^$check|20052050"
+        ],
+        "visibility_rules": [
+          "$at|20052050"
+        ]
+      },
+      {
+        "name": "Sponsor Race 2",
+        "access_rules": [
+          "^$check|20052051"
+        ],
+        "visibility_rules": [
+          "$at|20052051"
+        ]
+      },
+      {
+        "name": "Sponsor Race 3",
+        "access_rules": [
+          "^$check|20052052"
+        ],
+        "visibility_rules": [
+          "$at|20052052"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Weight Reduction",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 316,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "Weight Reduction: Remove Rear Seats",
+        "access_rules": [
+          "^$check|20055000"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055000"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Remove Interior Panels",
+        "access_rules": [
+          "^$check|20055001"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055001"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Windows",
+        "access_rules": [
+          "^$check|20055002"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055002"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Seats",
+        "access_rules": [
+          "^$check|20055003"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055003"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Doors",
+        "access_rules": [
+          "^$check|20055004"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055004"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Foam Filled Interior",
+        "access_rules": [
+          "^$check|20055005"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055005"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Transmission",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 410,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "Transmission: Short Throw Shift Kit",
+        "access_rules": [
+          "^$check|20055006"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055006"
+        ]
+      },
+      {
+        "name": "Transmission: Lightweight Flywheel",
+        "access_rules": [
+          "^$check|20055007"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055007"
+        ]
+      },
+      {
+        "name": "Transmission: Differential",
+        "access_rules": [
+          "^$check|20055008"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055008"
+        ]
+      },
+      {
+        "name": "Transmission: Limited Slip Differential",
+        "access_rules": [
+          "^$check|20055009"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055009"
+        ]
+      },
+      {
+        "name": "Transmission: High Performance Clutch",
+        "access_rules": [
+          "^$check|20055010"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055010"
+        ]
+      },
+      {
+        "name": "Transmission: 6 Speed Transmission",
+        "access_rules": [
+          "^$check|20055011"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055011"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Nitrous",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 503,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "Nitrous: Dry Shot of Nitrous Oxide",
+        "access_rules": [
+          "^$check|20055012"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055012"
+        ]
+      },
+      {
+        "name": "Nitrous: Wet Shot of Nitrous Oxide",
+        "access_rules": [
+          "^$check|20055013"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055013"
+        ]
+      },
+      {
+        "name": "Nitrous: Direct Port Nitrous Oxide",
+        "access_rules": [
+          "^$check|20055014"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055014"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Engine",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 596,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "Engine: Performance Exhaust",
+        "access_rules": [
+          "^$check|20055015"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055015"
+        ]
+      },
+      {
+        "name": "Engine: Cold Air Intake System",
+        "access_rules": [
+          "^$check|20055016"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055016"
+        ]
+      },
+      {
+        "name": "Engine: Replace Headers",
+        "access_rules": [
+          "^$check|20055017"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055017"
+        ]
+      },
+      {
+        "name": "Engine: Mild Camshaft & Cam Gears",
+        "access_rules": [
+          "^$check|20055018"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055018"
+        ]
+      },
+      {
+        "name": "Engine: Cat Back Exhaust System",
+        "access_rules": [
+          "^$check|20055019"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055019"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Intake Manifold",
+        "access_rules": [
+          "^$check|20055020"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055020"
+        ]
+      },
+      {
+        "name": "Engine: Larger Diameter Downpipe",
+        "access_rules": [
+          "^$check|20055021"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055021"
+        ]
+      },
+      {
+        "name": "Engine: Racing Camshaft and Gears",
+        "access_rules": [
+          "^$check|20055022"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055022"
+        ]
+      },
+      {
+        "name": "Engine: Port and Polish Heads",
+        "access_rules": [
+          "^$check|20055023"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055023"
+        ]
+      },
+      {
+        "name": "Engine: Blueprint the Block",
+        "access_rules": [
+          "^$check|20055024"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055024"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Headers",
+        "access_rules": [
+          "^$check|20055025"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055025"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Turbo",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 690,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "Turbo: Stage 1 Turbo Kit",
+        "access_rules": [
+          "^$check|20055026"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055026"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 2 Turbo Kit",
+        "access_rules": [
+          "^$check|20055027"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055027"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 3 Turbo Kit",
+        "access_rules": [
+          "^$check|20055028"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055028"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Suspension",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 783,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "Suspension: Sport Springs and Shocks",
+        "access_rules": [
+          "^$check|20055029"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055029"
+        ]
+      },
+      {
+        "name": "Suspension: Strut Tower Bar",
+        "access_rules": [
+          "^$check|20055030"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055030"
+        ]
+      },
+      {
+        "name": "Suspension: Performance Springs and Shocks",
+        "access_rules": [
+          "^$check|20055031"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055031"
+        ]
+      },
+      {
+        "name": "Suspension: Front and Rear Sway Bars",
+        "access_rules": [
+          "^$check|20055032"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055032"
+        ]
+      },
+      {
+        "name": "Suspension: Coil Over Suspension System",
+        "access_rules": [
+          "^$check|20055035"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055035"
+        ]
+      },
+      {
+        "name": "Suspension: Adjustable Camber Plates",
+        "access_rules": [
+          "^$check|20055036"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055036"
+        ]
+      },
+      {
+        "name": "Suspension: Large Diameter Sway Bars",
+        "access_rules": [
+          "^$check|20055037"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055037"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Brakes",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 876,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "Brakes: Street Compound Brake Pads",
+        "access_rules": [
+          "^$check|20055038"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055038"
+        ]
+      },
+      {
+        "name": "Brakes: Steel Braided Brake Lines",
+        "access_rules": [
+          "^$check|20055039"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055039"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled Rotors",
+        "access_rules": [
+          "^$check|20055040"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055040"
+        ]
+      },
+      {
+        "name": "Brakes: Large Diameter Rotors",
+        "access_rules": [
+          "^$check|20055041"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055041"
+        ]
+      },
+      {
+        "name": "Brakes: Race Compound Brake Pads",
+        "access_rules": [
+          "^$check|20055042"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055042"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled and Slotted Rotors",
+        "access_rules": [
+          "^$check|20055043"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055043"
+        ]
+      },
+      {
+        "name": "Brakes: 6 Piston Racing Calipers",
+        "access_rules": [
+          "^$check|20055044"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055044"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: ECU",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 970,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "ECU: Remove Top Speed Limiter",
+        "access_rules": [
+          "^$check|20055045"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055045"
+        ]
+      },
+      {
+        "name": "ECU: Performance Chip",
+        "access_rules": [
+          "^$check|20055046"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055046"
+        ]
+      },
+      {
+        "name": "ECU: High Flow Fuel Pump",
+        "access_rules": [
+          "^$check|20055047"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055047"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Pressure Regulator",
+        "access_rules": [
+          "^$check|20055048"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055048"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Rail",
+        "access_rules": [
+          "^$check|20055049"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055049"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Filter",
+        "access_rules": [
+          "^$check|20055050"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055050"
+        ]
+      },
+      {
+        "name": "ECU: Engine Management Unit",
+        "access_rules": [
+          "^$check|20055051"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055051"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Injectors",
+        "access_rules": [
+          "^$check|20055052"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055052"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Tires",
+    "map_locations": [
+      {
+        "map": "career",
+        "x": 1063,
+        "y": 390
+      }
+    ],
+    "sections": [
+      {
+        "name": "Tires: Street Performance Tires",
+        "access_rules": [
+          "^$check|20055053"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055053"
+        ]
+      },
+      {
+        "name": "Tires: Pro Performance Tires",
+        "access_rules": [
+          "^$check|20055054"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055054"
+        ]
+      },
+      {
+        "name": "Tires: Extreme Performance Tires",
+        "access_rules": [
+          "^$check|20055055"
+        ],
+        "visibility_rules": [
+          "$part_shown|20055055"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Weight Reduction (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 316,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "Weight Reduction: Remove Rear Seats (Slot 1)",
+        "access_rules": [
+          "^$check|20056000"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056000"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Remove Interior Panels (Slot 1)",
+        "access_rules": [
+          "^$check|20056001"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056001"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Windows (Slot 1)",
+        "access_rules": [
+          "^$check|20056002"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056002"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Seats (Slot 1)",
+        "access_rules": [
+          "^$check|20056003"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056003"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Doors (Slot 1)",
+        "access_rules": [
+          "^$check|20056004"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056004"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Foam Filled Interior (Slot 1)",
+        "access_rules": [
+          "^$check|20056005"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056005"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Transmission (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 410,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "Transmission: Short Throw Shift Kit (Slot 1)",
+        "access_rules": [
+          "^$check|20056006"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056006"
+        ]
+      },
+      {
+        "name": "Transmission: Lightweight Flywheel (Slot 1)",
+        "access_rules": [
+          "^$check|20056007"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056007"
+        ]
+      },
+      {
+        "name": "Transmission: Differential (Slot 1)",
+        "access_rules": [
+          "^$check|20056008"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056008"
+        ]
+      },
+      {
+        "name": "Transmission: Limited Slip Differential (Slot 1)",
+        "access_rules": [
+          "^$check|20056009"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056009"
+        ]
+      },
+      {
+        "name": "Transmission: High Performance Clutch (Slot 1)",
+        "access_rules": [
+          "^$check|20056010"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056010"
+        ]
+      },
+      {
+        "name": "Transmission: 6 Speed Transmission (Slot 1)",
+        "access_rules": [
+          "^$check|20056011"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056011"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Nitrous (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 503,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 1)",
+        "access_rules": [
+          "^$check|20056012"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056012"
+        ]
+      },
+      {
+        "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 1)",
+        "access_rules": [
+          "^$check|20056013"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056013"
+        ]
+      },
+      {
+        "name": "Nitrous: Direct Port Nitrous Oxide (Slot 1)",
+        "access_rules": [
+          "^$check|20056014"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056014"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Engine (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 596,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "Engine: Performance Exhaust (Slot 1)",
+        "access_rules": [
+          "^$check|20056015"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056015"
+        ]
+      },
+      {
+        "name": "Engine: Cold Air Intake System (Slot 1)",
+        "access_rules": [
+          "^$check|20056016"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056016"
+        ]
+      },
+      {
+        "name": "Engine: Replace Headers (Slot 1)",
+        "access_rules": [
+          "^$check|20056017"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056017"
+        ]
+      },
+      {
+        "name": "Engine: Mild Camshaft & Cam Gears (Slot 1)",
+        "access_rules": [
+          "^$check|20056018"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056018"
+        ]
+      },
+      {
+        "name": "Engine: Cat Back Exhaust System (Slot 1)",
+        "access_rules": [
+          "^$check|20056019"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056019"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Intake Manifold (Slot 1)",
+        "access_rules": [
+          "^$check|20056020"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056020"
+        ]
+      },
+      {
+        "name": "Engine: Larger Diameter Downpipe (Slot 1)",
+        "access_rules": [
+          "^$check|20056021"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056021"
+        ]
+      },
+      {
+        "name": "Engine: Racing Camshaft and Gears (Slot 1)",
+        "access_rules": [
+          "^$check|20056022"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056022"
+        ]
+      },
+      {
+        "name": "Engine: Port and Polish Heads (Slot 1)",
+        "access_rules": [
+          "^$check|20056023"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056023"
+        ]
+      },
+      {
+        "name": "Engine: Blueprint the Block (Slot 1)",
+        "access_rules": [
+          "^$check|20056024"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056024"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Headers (Slot 1)",
+        "access_rules": [
+          "^$check|20056025"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056025"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Turbo (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 690,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "Turbo: Stage 1 Turbo Kit (Slot 1)",
+        "access_rules": [
+          "^$check|20056026"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056026"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 2 Turbo Kit (Slot 1)",
+        "access_rules": [
+          "^$check|20056027"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056027"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 3 Turbo Kit (Slot 1)",
+        "access_rules": [
+          "^$check|20056028"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056028"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Suspension (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 783,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "Suspension: Sport Springs and Shocks (Slot 1)",
+        "access_rules": [
+          "^$check|20056029"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056029"
+        ]
+      },
+      {
+        "name": "Suspension: Strut Tower Bar (Slot 1)",
+        "access_rules": [
+          "^$check|20056030"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056030"
+        ]
+      },
+      {
+        "name": "Suspension: Performance Springs and Shocks (Slot 1)",
+        "access_rules": [
+          "^$check|20056031"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056031"
+        ]
+      },
+      {
+        "name": "Suspension: Front and Rear Sway Bars (Slot 1)",
+        "access_rules": [
+          "^$check|20056032"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056032"
+        ]
+      },
+      {
+        "name": "Suspension: Coil Over Suspension System (Slot 1)",
+        "access_rules": [
+          "^$check|20056035"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056035"
+        ]
+      },
+      {
+        "name": "Suspension: Adjustable Camber Plates (Slot 1)",
+        "access_rules": [
+          "^$check|20056036"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056036"
+        ]
+      },
+      {
+        "name": "Suspension: Large Diameter Sway Bars (Slot 1)",
+        "access_rules": [
+          "^$check|20056037"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056037"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Brakes (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 876,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "Brakes: Street Compound Brake Pads (Slot 1)",
+        "access_rules": [
+          "^$check|20056038"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056038"
+        ]
+      },
+      {
+        "name": "Brakes: Steel Braided Brake Lines (Slot 1)",
+        "access_rules": [
+          "^$check|20056039"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056039"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled Rotors (Slot 1)",
+        "access_rules": [
+          "^$check|20056040"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056040"
+        ]
+      },
+      {
+        "name": "Brakes: Large Diameter Rotors (Slot 1)",
+        "access_rules": [
+          "^$check|20056041"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056041"
+        ]
+      },
+      {
+        "name": "Brakes: Race Compound Brake Pads (Slot 1)",
+        "access_rules": [
+          "^$check|20056042"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056042"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 1)",
+        "access_rules": [
+          "^$check|20056043"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056043"
+        ]
+      },
+      {
+        "name": "Brakes: 6 Piston Racing Calipers (Slot 1)",
+        "access_rules": [
+          "^$check|20056044"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056044"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: ECU (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 970,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "ECU: Remove Top Speed Limiter (Slot 1)",
+        "access_rules": [
+          "^$check|20056045"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056045"
+        ]
+      },
+      {
+        "name": "ECU: Performance Chip (Slot 1)",
+        "access_rules": [
+          "^$check|20056046"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056046"
+        ]
+      },
+      {
+        "name": "ECU: High Flow Fuel Pump (Slot 1)",
+        "access_rules": [
+          "^$check|20056047"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056047"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Pressure Regulator (Slot 1)",
+        "access_rules": [
+          "^$check|20056048"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056048"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Rail (Slot 1)",
+        "access_rules": [
+          "^$check|20056049"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056049"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Filter (Slot 1)",
+        "access_rules": [
+          "^$check|20056050"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056050"
+        ]
+      },
+      {
+        "name": "ECU: Engine Management Unit (Slot 1)",
+        "access_rules": [
+          "^$check|20056051"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056051"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Injectors (Slot 1)",
+        "access_rules": [
+          "^$check|20056052"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056052"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Tires (Car 1)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 1063,
+        "y": 422
+      }
+    ],
+    "sections": [
+      {
+        "name": "Tires: Street Performance Tires (Slot 1)",
+        "access_rules": [
+          "^$check|20056053"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056053"
+        ]
+      },
+      {
+        "name": "Tires: Pro Performance Tires (Slot 1)",
+        "access_rules": [
+          "^$check|20056054"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056054"
+        ]
+      },
+      {
+        "name": "Tires: Extreme Performance Tires (Slot 1)",
+        "access_rules": [
+          "^$check|20056055"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056055"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Weight Reduction (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 316,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "Weight Reduction: Remove Rear Seats (Slot 2)",
+        "access_rules": [
+          "^$check|20056100"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056100"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Remove Interior Panels (Slot 2)",
+        "access_rules": [
+          "^$check|20056101"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056101"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Windows (Slot 2)",
+        "access_rules": [
+          "^$check|20056102"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056102"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Seats (Slot 2)",
+        "access_rules": [
+          "^$check|20056103"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056103"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Doors (Slot 2)",
+        "access_rules": [
+          "^$check|20056104"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056104"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Foam Filled Interior (Slot 2)",
+        "access_rules": [
+          "^$check|20056105"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056105"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Transmission (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 410,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "Transmission: Short Throw Shift Kit (Slot 2)",
+        "access_rules": [
+          "^$check|20056106"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056106"
+        ]
+      },
+      {
+        "name": "Transmission: Lightweight Flywheel (Slot 2)",
+        "access_rules": [
+          "^$check|20056107"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056107"
+        ]
+      },
+      {
+        "name": "Transmission: Differential (Slot 2)",
+        "access_rules": [
+          "^$check|20056108"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056108"
+        ]
+      },
+      {
+        "name": "Transmission: Limited Slip Differential (Slot 2)",
+        "access_rules": [
+          "^$check|20056109"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056109"
+        ]
+      },
+      {
+        "name": "Transmission: High Performance Clutch (Slot 2)",
+        "access_rules": [
+          "^$check|20056110"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056110"
+        ]
+      },
+      {
+        "name": "Transmission: 6 Speed Transmission (Slot 2)",
+        "access_rules": [
+          "^$check|20056111"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056111"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Nitrous (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 503,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 2)",
+        "access_rules": [
+          "^$check|20056112"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056112"
+        ]
+      },
+      {
+        "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 2)",
+        "access_rules": [
+          "^$check|20056113"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056113"
+        ]
+      },
+      {
+        "name": "Nitrous: Direct Port Nitrous Oxide (Slot 2)",
+        "access_rules": [
+          "^$check|20056114"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056114"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Engine (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 596,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "Engine: Performance Exhaust (Slot 2)",
+        "access_rules": [
+          "^$check|20056115"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056115"
+        ]
+      },
+      {
+        "name": "Engine: Cold Air Intake System (Slot 2)",
+        "access_rules": [
+          "^$check|20056116"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056116"
+        ]
+      },
+      {
+        "name": "Engine: Replace Headers (Slot 2)",
+        "access_rules": [
+          "^$check|20056117"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056117"
+        ]
+      },
+      {
+        "name": "Engine: Mild Camshaft & Cam Gears (Slot 2)",
+        "access_rules": [
+          "^$check|20056118"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056118"
+        ]
+      },
+      {
+        "name": "Engine: Cat Back Exhaust System (Slot 2)",
+        "access_rules": [
+          "^$check|20056119"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056119"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Intake Manifold (Slot 2)",
+        "access_rules": [
+          "^$check|20056120"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056120"
+        ]
+      },
+      {
+        "name": "Engine: Larger Diameter Downpipe (Slot 2)",
+        "access_rules": [
+          "^$check|20056121"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056121"
+        ]
+      },
+      {
+        "name": "Engine: Racing Camshaft and Gears (Slot 2)",
+        "access_rules": [
+          "^$check|20056122"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056122"
+        ]
+      },
+      {
+        "name": "Engine: Port and Polish Heads (Slot 2)",
+        "access_rules": [
+          "^$check|20056123"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056123"
+        ]
+      },
+      {
+        "name": "Engine: Blueprint the Block (Slot 2)",
+        "access_rules": [
+          "^$check|20056124"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056124"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Headers (Slot 2)",
+        "access_rules": [
+          "^$check|20056125"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056125"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Turbo (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 690,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "Turbo: Stage 1 Turbo Kit (Slot 2)",
+        "access_rules": [
+          "^$check|20056126"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056126"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 2 Turbo Kit (Slot 2)",
+        "access_rules": [
+          "^$check|20056127"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056127"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 3 Turbo Kit (Slot 2)",
+        "access_rules": [
+          "^$check|20056128"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056128"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Suspension (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 783,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "Suspension: Sport Springs and Shocks (Slot 2)",
+        "access_rules": [
+          "^$check|20056129"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056129"
+        ]
+      },
+      {
+        "name": "Suspension: Strut Tower Bar (Slot 2)",
+        "access_rules": [
+          "^$check|20056130"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056130"
+        ]
+      },
+      {
+        "name": "Suspension: Performance Springs and Shocks (Slot 2)",
+        "access_rules": [
+          "^$check|20056131"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056131"
+        ]
+      },
+      {
+        "name": "Suspension: Front and Rear Sway Bars (Slot 2)",
+        "access_rules": [
+          "^$check|20056132"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056132"
+        ]
+      },
+      {
+        "name": "Suspension: Coil Over Suspension System (Slot 2)",
+        "access_rules": [
+          "^$check|20056135"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056135"
+        ]
+      },
+      {
+        "name": "Suspension: Adjustable Camber Plates (Slot 2)",
+        "access_rules": [
+          "^$check|20056136"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056136"
+        ]
+      },
+      {
+        "name": "Suspension: Large Diameter Sway Bars (Slot 2)",
+        "access_rules": [
+          "^$check|20056137"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056137"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Brakes (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 876,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "Brakes: Street Compound Brake Pads (Slot 2)",
+        "access_rules": [
+          "^$check|20056138"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056138"
+        ]
+      },
+      {
+        "name": "Brakes: Steel Braided Brake Lines (Slot 2)",
+        "access_rules": [
+          "^$check|20056139"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056139"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled Rotors (Slot 2)",
+        "access_rules": [
+          "^$check|20056140"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056140"
+        ]
+      },
+      {
+        "name": "Brakes: Large Diameter Rotors (Slot 2)",
+        "access_rules": [
+          "^$check|20056141"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056141"
+        ]
+      },
+      {
+        "name": "Brakes: Race Compound Brake Pads (Slot 2)",
+        "access_rules": [
+          "^$check|20056142"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056142"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 2)",
+        "access_rules": [
+          "^$check|20056143"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056143"
+        ]
+      },
+      {
+        "name": "Brakes: 6 Piston Racing Calipers (Slot 2)",
+        "access_rules": [
+          "^$check|20056144"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056144"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: ECU (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 970,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "ECU: Remove Top Speed Limiter (Slot 2)",
+        "access_rules": [
+          "^$check|20056145"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056145"
+        ]
+      },
+      {
+        "name": "ECU: Performance Chip (Slot 2)",
+        "access_rules": [
+          "^$check|20056146"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056146"
+        ]
+      },
+      {
+        "name": "ECU: High Flow Fuel Pump (Slot 2)",
+        "access_rules": [
+          "^$check|20056147"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056147"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Pressure Regulator (Slot 2)",
+        "access_rules": [
+          "^$check|20056148"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056148"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Rail (Slot 2)",
+        "access_rules": [
+          "^$check|20056149"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056149"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Filter (Slot 2)",
+        "access_rules": [
+          "^$check|20056150"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056150"
+        ]
+      },
+      {
+        "name": "ECU: Engine Management Unit (Slot 2)",
+        "access_rules": [
+          "^$check|20056151"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056151"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Injectors (Slot 2)",
+        "access_rules": [
+          "^$check|20056152"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056152"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Tires (Car 2)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 1063,
+        "y": 478
+      }
+    ],
+    "sections": [
+      {
+        "name": "Tires: Street Performance Tires (Slot 2)",
+        "access_rules": [
+          "^$check|20056153"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056153"
+        ]
+      },
+      {
+        "name": "Tires: Pro Performance Tires (Slot 2)",
+        "access_rules": [
+          "^$check|20056154"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056154"
+        ]
+      },
+      {
+        "name": "Tires: Extreme Performance Tires (Slot 2)",
+        "access_rules": [
+          "^$check|20056155"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056155"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Weight Reduction (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 316,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "Weight Reduction: Remove Rear Seats (Slot 3)",
+        "access_rules": [
+          "^$check|20056200"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056200"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Remove Interior Panels (Slot 3)",
+        "access_rules": [
+          "^$check|20056201"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056201"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Windows (Slot 3)",
+        "access_rules": [
+          "^$check|20056202"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056202"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Seats (Slot 3)",
+        "access_rules": [
+          "^$check|20056203"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056203"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Doors (Slot 3)",
+        "access_rules": [
+          "^$check|20056204"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056204"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Foam Filled Interior (Slot 3)",
+        "access_rules": [
+          "^$check|20056205"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056205"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Transmission (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 410,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "Transmission: Short Throw Shift Kit (Slot 3)",
+        "access_rules": [
+          "^$check|20056206"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056206"
+        ]
+      },
+      {
+        "name": "Transmission: Lightweight Flywheel (Slot 3)",
+        "access_rules": [
+          "^$check|20056207"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056207"
+        ]
+      },
+      {
+        "name": "Transmission: Differential (Slot 3)",
+        "access_rules": [
+          "^$check|20056208"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056208"
+        ]
+      },
+      {
+        "name": "Transmission: Limited Slip Differential (Slot 3)",
+        "access_rules": [
+          "^$check|20056209"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056209"
+        ]
+      },
+      {
+        "name": "Transmission: High Performance Clutch (Slot 3)",
+        "access_rules": [
+          "^$check|20056210"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056210"
+        ]
+      },
+      {
+        "name": "Transmission: 6 Speed Transmission (Slot 3)",
+        "access_rules": [
+          "^$check|20056211"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056211"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Nitrous (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 503,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 3)",
+        "access_rules": [
+          "^$check|20056212"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056212"
+        ]
+      },
+      {
+        "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 3)",
+        "access_rules": [
+          "^$check|20056213"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056213"
+        ]
+      },
+      {
+        "name": "Nitrous: Direct Port Nitrous Oxide (Slot 3)",
+        "access_rules": [
+          "^$check|20056214"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056214"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Engine (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 596,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "Engine: Performance Exhaust (Slot 3)",
+        "access_rules": [
+          "^$check|20056215"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056215"
+        ]
+      },
+      {
+        "name": "Engine: Cold Air Intake System (Slot 3)",
+        "access_rules": [
+          "^$check|20056216"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056216"
+        ]
+      },
+      {
+        "name": "Engine: Replace Headers (Slot 3)",
+        "access_rules": [
+          "^$check|20056217"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056217"
+        ]
+      },
+      {
+        "name": "Engine: Mild Camshaft & Cam Gears (Slot 3)",
+        "access_rules": [
+          "^$check|20056218"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056218"
+        ]
+      },
+      {
+        "name": "Engine: Cat Back Exhaust System (Slot 3)",
+        "access_rules": [
+          "^$check|20056219"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056219"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Intake Manifold (Slot 3)",
+        "access_rules": [
+          "^$check|20056220"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056220"
+        ]
+      },
+      {
+        "name": "Engine: Larger Diameter Downpipe (Slot 3)",
+        "access_rules": [
+          "^$check|20056221"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056221"
+        ]
+      },
+      {
+        "name": "Engine: Racing Camshaft and Gears (Slot 3)",
+        "access_rules": [
+          "^$check|20056222"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056222"
+        ]
+      },
+      {
+        "name": "Engine: Port and Polish Heads (Slot 3)",
+        "access_rules": [
+          "^$check|20056223"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056223"
+        ]
+      },
+      {
+        "name": "Engine: Blueprint the Block (Slot 3)",
+        "access_rules": [
+          "^$check|20056224"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056224"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Headers (Slot 3)",
+        "access_rules": [
+          "^$check|20056225"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056225"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Turbo (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 690,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "Turbo: Stage 1 Turbo Kit (Slot 3)",
+        "access_rules": [
+          "^$check|20056226"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056226"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 2 Turbo Kit (Slot 3)",
+        "access_rules": [
+          "^$check|20056227"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056227"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 3 Turbo Kit (Slot 3)",
+        "access_rules": [
+          "^$check|20056228"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056228"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Suspension (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 783,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "Suspension: Sport Springs and Shocks (Slot 3)",
+        "access_rules": [
+          "^$check|20056229"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056229"
+        ]
+      },
+      {
+        "name": "Suspension: Strut Tower Bar (Slot 3)",
+        "access_rules": [
+          "^$check|20056230"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056230"
+        ]
+      },
+      {
+        "name": "Suspension: Performance Springs and Shocks (Slot 3)",
+        "access_rules": [
+          "^$check|20056231"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056231"
+        ]
+      },
+      {
+        "name": "Suspension: Front and Rear Sway Bars (Slot 3)",
+        "access_rules": [
+          "^$check|20056232"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056232"
+        ]
+      },
+      {
+        "name": "Suspension: Coil Over Suspension System (Slot 3)",
+        "access_rules": [
+          "^$check|20056235"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056235"
+        ]
+      },
+      {
+        "name": "Suspension: Adjustable Camber Plates (Slot 3)",
+        "access_rules": [
+          "^$check|20056236"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056236"
+        ]
+      },
+      {
+        "name": "Suspension: Large Diameter Sway Bars (Slot 3)",
+        "access_rules": [
+          "^$check|20056237"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056237"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Brakes (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 876,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "Brakes: Street Compound Brake Pads (Slot 3)",
+        "access_rules": [
+          "^$check|20056238"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056238"
+        ]
+      },
+      {
+        "name": "Brakes: Steel Braided Brake Lines (Slot 3)",
+        "access_rules": [
+          "^$check|20056239"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056239"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled Rotors (Slot 3)",
+        "access_rules": [
+          "^$check|20056240"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056240"
+        ]
+      },
+      {
+        "name": "Brakes: Large Diameter Rotors (Slot 3)",
+        "access_rules": [
+          "^$check|20056241"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056241"
+        ]
+      },
+      {
+        "name": "Brakes: Race Compound Brake Pads (Slot 3)",
+        "access_rules": [
+          "^$check|20056242"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056242"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 3)",
+        "access_rules": [
+          "^$check|20056243"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056243"
+        ]
+      },
+      {
+        "name": "Brakes: 6 Piston Racing Calipers (Slot 3)",
+        "access_rules": [
+          "^$check|20056244"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056244"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: ECU (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 970,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "ECU: Remove Top Speed Limiter (Slot 3)",
+        "access_rules": [
+          "^$check|20056245"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056245"
+        ]
+      },
+      {
+        "name": "ECU: Performance Chip (Slot 3)",
+        "access_rules": [
+          "^$check|20056246"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056246"
+        ]
+      },
+      {
+        "name": "ECU: High Flow Fuel Pump (Slot 3)",
+        "access_rules": [
+          "^$check|20056247"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056247"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Pressure Regulator (Slot 3)",
+        "access_rules": [
+          "^$check|20056248"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056248"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Rail (Slot 3)",
+        "access_rules": [
+          "^$check|20056249"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056249"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Filter (Slot 3)",
+        "access_rules": [
+          "^$check|20056250"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056250"
+        ]
+      },
+      {
+        "name": "ECU: Engine Management Unit (Slot 3)",
+        "access_rules": [
+          "^$check|20056251"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056251"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Injectors (Slot 3)",
+        "access_rules": [
+          "^$check|20056252"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056252"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Tires (Car 3)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 1063,
+        "y": 534
+      }
+    ],
+    "sections": [
+      {
+        "name": "Tires: Street Performance Tires (Slot 3)",
+        "access_rules": [
+          "^$check|20056253"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056253"
+        ]
+      },
+      {
+        "name": "Tires: Pro Performance Tires (Slot 3)",
+        "access_rules": [
+          "^$check|20056254"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056254"
+        ]
+      },
+      {
+        "name": "Tires: Extreme Performance Tires (Slot 3)",
+        "access_rules": [
+          "^$check|20056255"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056255"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Weight Reduction (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 316,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Weight Reduction: Remove Rear Seats (Slot 4)",
+        "access_rules": [
+          "^$check|20056300"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056300"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Remove Interior Panels (Slot 4)",
+        "access_rules": [
+          "^$check|20056301"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056301"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Windows (Slot 4)",
+        "access_rules": [
+          "^$check|20056302"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056302"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Seats (Slot 4)",
+        "access_rules": [
+          "^$check|20056303"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056303"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Doors (Slot 4)",
+        "access_rules": [
+          "^$check|20056304"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056304"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Foam Filled Interior (Slot 4)",
+        "access_rules": [
+          "^$check|20056305"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056305"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Transmission (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 410,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Transmission: Short Throw Shift Kit (Slot 4)",
+        "access_rules": [
+          "^$check|20056306"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056306"
+        ]
+      },
+      {
+        "name": "Transmission: Lightweight Flywheel (Slot 4)",
+        "access_rules": [
+          "^$check|20056307"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056307"
+        ]
+      },
+      {
+        "name": "Transmission: Differential (Slot 4)",
+        "access_rules": [
+          "^$check|20056308"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056308"
+        ]
+      },
+      {
+        "name": "Transmission: Limited Slip Differential (Slot 4)",
+        "access_rules": [
+          "^$check|20056309"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056309"
+        ]
+      },
+      {
+        "name": "Transmission: High Performance Clutch (Slot 4)",
+        "access_rules": [
+          "^$check|20056310"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056310"
+        ]
+      },
+      {
+        "name": "Transmission: 6 Speed Transmission (Slot 4)",
+        "access_rules": [
+          "^$check|20056311"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056311"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Nitrous (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 503,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 4)",
+        "access_rules": [
+          "^$check|20056312"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056312"
+        ]
+      },
+      {
+        "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 4)",
+        "access_rules": [
+          "^$check|20056313"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056313"
+        ]
+      },
+      {
+        "name": "Nitrous: Direct Port Nitrous Oxide (Slot 4)",
+        "access_rules": [
+          "^$check|20056314"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056314"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Engine (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 596,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Engine: Performance Exhaust (Slot 4)",
+        "access_rules": [
+          "^$check|20056315"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056315"
+        ]
+      },
+      {
+        "name": "Engine: Cold Air Intake System (Slot 4)",
+        "access_rules": [
+          "^$check|20056316"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056316"
+        ]
+      },
+      {
+        "name": "Engine: Replace Headers (Slot 4)",
+        "access_rules": [
+          "^$check|20056317"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056317"
+        ]
+      },
+      {
+        "name": "Engine: Mild Camshaft & Cam Gears (Slot 4)",
+        "access_rules": [
+          "^$check|20056318"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056318"
+        ]
+      },
+      {
+        "name": "Engine: Cat Back Exhaust System (Slot 4)",
+        "access_rules": [
+          "^$check|20056319"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056319"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Intake Manifold (Slot 4)",
+        "access_rules": [
+          "^$check|20056320"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056320"
+        ]
+      },
+      {
+        "name": "Engine: Larger Diameter Downpipe (Slot 4)",
+        "access_rules": [
+          "^$check|20056321"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056321"
+        ]
+      },
+      {
+        "name": "Engine: Racing Camshaft and Gears (Slot 4)",
+        "access_rules": [
+          "^$check|20056322"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056322"
+        ]
+      },
+      {
+        "name": "Engine: Port and Polish Heads (Slot 4)",
+        "access_rules": [
+          "^$check|20056323"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056323"
+        ]
+      },
+      {
+        "name": "Engine: Blueprint the Block (Slot 4)",
+        "access_rules": [
+          "^$check|20056324"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056324"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Headers (Slot 4)",
+        "access_rules": [
+          "^$check|20056325"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056325"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Turbo (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 690,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Turbo: Stage 1 Turbo Kit (Slot 4)",
+        "access_rules": [
+          "^$check|20056326"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056326"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 2 Turbo Kit (Slot 4)",
+        "access_rules": [
+          "^$check|20056327"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056327"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 3 Turbo Kit (Slot 4)",
+        "access_rules": [
+          "^$check|20056328"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056328"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Suspension (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 783,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Suspension: Sport Springs and Shocks (Slot 4)",
+        "access_rules": [
+          "^$check|20056329"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056329"
+        ]
+      },
+      {
+        "name": "Suspension: Strut Tower Bar (Slot 4)",
+        "access_rules": [
+          "^$check|20056330"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056330"
+        ]
+      },
+      {
+        "name": "Suspension: Performance Springs and Shocks (Slot 4)",
+        "access_rules": [
+          "^$check|20056331"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056331"
+        ]
+      },
+      {
+        "name": "Suspension: Front and Rear Sway Bars (Slot 4)",
+        "access_rules": [
+          "^$check|20056332"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056332"
+        ]
+      },
+      {
+        "name": "Suspension: Coil Over Suspension System (Slot 4)",
+        "access_rules": [
+          "^$check|20056335"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056335"
+        ]
+      },
+      {
+        "name": "Suspension: Adjustable Camber Plates (Slot 4)",
+        "access_rules": [
+          "^$check|20056336"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056336"
+        ]
+      },
+      {
+        "name": "Suspension: Large Diameter Sway Bars (Slot 4)",
+        "access_rules": [
+          "^$check|20056337"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056337"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Brakes (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 876,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Brakes: Street Compound Brake Pads (Slot 4)",
+        "access_rules": [
+          "^$check|20056338"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056338"
+        ]
+      },
+      {
+        "name": "Brakes: Steel Braided Brake Lines (Slot 4)",
+        "access_rules": [
+          "^$check|20056339"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056339"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled Rotors (Slot 4)",
+        "access_rules": [
+          "^$check|20056340"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056340"
+        ]
+      },
+      {
+        "name": "Brakes: Large Diameter Rotors (Slot 4)",
+        "access_rules": [
+          "^$check|20056341"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056341"
+        ]
+      },
+      {
+        "name": "Brakes: Race Compound Brake Pads (Slot 4)",
+        "access_rules": [
+          "^$check|20056342"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056342"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 4)",
+        "access_rules": [
+          "^$check|20056343"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056343"
+        ]
+      },
+      {
+        "name": "Brakes: 6 Piston Racing Calipers (Slot 4)",
+        "access_rules": [
+          "^$check|20056344"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056344"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: ECU (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 970,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "ECU: Remove Top Speed Limiter (Slot 4)",
+        "access_rules": [
+          "^$check|20056345"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056345"
+        ]
+      },
+      {
+        "name": "ECU: Performance Chip (Slot 4)",
+        "access_rules": [
+          "^$check|20056346"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056346"
+        ]
+      },
+      {
+        "name": "ECU: High Flow Fuel Pump (Slot 4)",
+        "access_rules": [
+          "^$check|20056347"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056347"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Pressure Regulator (Slot 4)",
+        "access_rules": [
+          "^$check|20056348"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056348"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Rail (Slot 4)",
+        "access_rules": [
+          "^$check|20056349"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056349"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Filter (Slot 4)",
+        "access_rules": [
+          "^$check|20056350"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056350"
+        ]
+      },
+      {
+        "name": "ECU: Engine Management Unit (Slot 4)",
+        "access_rules": [
+          "^$check|20056351"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056351"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Injectors (Slot 4)",
+        "access_rules": [
+          "^$check|20056352"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056352"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Tires (Car 4)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 1063,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Tires: Street Performance Tires (Slot 4)",
+        "access_rules": [
+          "^$check|20056353"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056353"
+        ]
+      },
+      {
+        "name": "Tires: Pro Performance Tires (Slot 4)",
+        "access_rules": [
+          "^$check|20056354"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056354"
+        ]
+      },
+      {
+        "name": "Tires: Extreme Performance Tires (Slot 4)",
+        "access_rules": [
+          "^$check|20056355"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056355"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Weight Reduction (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 316,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "Weight Reduction: Remove Rear Seats (Slot 5)",
+        "access_rules": [
+          "^$check|20056400"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056400"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Remove Interior Panels (Slot 5)",
+        "access_rules": [
+          "^$check|20056401"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056401"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Windows (Slot 5)",
+        "access_rules": [
+          "^$check|20056402"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056402"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Seats (Slot 5)",
+        "access_rules": [
+          "^$check|20056403"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056403"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Lightweight Doors (Slot 5)",
+        "access_rules": [
+          "^$check|20056404"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056404"
+        ]
+      },
+      {
+        "name": "Weight Reduction: Foam Filled Interior (Slot 5)",
+        "access_rules": [
+          "^$check|20056405"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056405"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Transmission (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 410,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "Transmission: Short Throw Shift Kit (Slot 5)",
+        "access_rules": [
+          "^$check|20056406"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056406"
+        ]
+      },
+      {
+        "name": "Transmission: Lightweight Flywheel (Slot 5)",
+        "access_rules": [
+          "^$check|20056407"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056407"
+        ]
+      },
+      {
+        "name": "Transmission: Differential (Slot 5)",
+        "access_rules": [
+          "^$check|20056408"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056408"
+        ]
+      },
+      {
+        "name": "Transmission: Limited Slip Differential (Slot 5)",
+        "access_rules": [
+          "^$check|20056409"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056409"
+        ]
+      },
+      {
+        "name": "Transmission: High Performance Clutch (Slot 5)",
+        "access_rules": [
+          "^$check|20056410"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056410"
+        ]
+      },
+      {
+        "name": "Transmission: 6 Speed Transmission (Slot 5)",
+        "access_rules": [
+          "^$check|20056411"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056411"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Nitrous (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 503,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "Nitrous: Dry Shot of Nitrous Oxide (Slot 5)",
+        "access_rules": [
+          "^$check|20056412"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056412"
+        ]
+      },
+      {
+        "name": "Nitrous: Wet Shot of Nitrous Oxide (Slot 5)",
+        "access_rules": [
+          "^$check|20056413"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056413"
+        ]
+      },
+      {
+        "name": "Nitrous: Direct Port Nitrous Oxide (Slot 5)",
+        "access_rules": [
+          "^$check|20056414"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056414"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Engine (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 596,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "Engine: Performance Exhaust (Slot 5)",
+        "access_rules": [
+          "^$check|20056415"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056415"
+        ]
+      },
+      {
+        "name": "Engine: Cold Air Intake System (Slot 5)",
+        "access_rules": [
+          "^$check|20056416"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056416"
+        ]
+      },
+      {
+        "name": "Engine: Replace Headers (Slot 5)",
+        "access_rules": [
+          "^$check|20056417"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056417"
+        ]
+      },
+      {
+        "name": "Engine: Mild Camshaft & Cam Gears (Slot 5)",
+        "access_rules": [
+          "^$check|20056418"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056418"
+        ]
+      },
+      {
+        "name": "Engine: Cat Back Exhaust System (Slot 5)",
+        "access_rules": [
+          "^$check|20056419"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056419"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Intake Manifold (Slot 5)",
+        "access_rules": [
+          "^$check|20056420"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056420"
+        ]
+      },
+      {
+        "name": "Engine: Larger Diameter Downpipe (Slot 5)",
+        "access_rules": [
+          "^$check|20056421"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056421"
+        ]
+      },
+      {
+        "name": "Engine: Racing Camshaft and Gears (Slot 5)",
+        "access_rules": [
+          "^$check|20056422"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056422"
+        ]
+      },
+      {
+        "name": "Engine: Port and Polish Heads (Slot 5)",
+        "access_rules": [
+          "^$check|20056423"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056423"
+        ]
+      },
+      {
+        "name": "Engine: Blueprint the Block (Slot 5)",
+        "access_rules": [
+          "^$check|20056424"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056424"
+        ]
+      },
+      {
+        "name": "Engine: High Flow Headers (Slot 5)",
+        "access_rules": [
+          "^$check|20056425"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056425"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Turbo (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 690,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "Turbo: Stage 1 Turbo Kit (Slot 5)",
+        "access_rules": [
+          "^$check|20056426"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056426"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 2 Turbo Kit (Slot 5)",
+        "access_rules": [
+          "^$check|20056427"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056427"
+        ]
+      },
+      {
+        "name": "Turbo: Stage 3 Turbo Kit (Slot 5)",
+        "access_rules": [
+          "^$check|20056428"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056428"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Suspension (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 783,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "Suspension: Sport Springs and Shocks (Slot 5)",
+        "access_rules": [
+          "^$check|20056429"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056429"
+        ]
+      },
+      {
+        "name": "Suspension: Strut Tower Bar (Slot 5)",
+        "access_rules": [
+          "^$check|20056430"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056430"
+        ]
+      },
+      {
+        "name": "Suspension: Performance Springs and Shocks (Slot 5)",
+        "access_rules": [
+          "^$check|20056431"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056431"
+        ]
+      },
+      {
+        "name": "Suspension: Front and Rear Sway Bars (Slot 5)",
+        "access_rules": [
+          "^$check|20056432"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056432"
+        ]
+      },
+      {
+        "name": "Suspension: Coil Over Suspension System (Slot 5)",
+        "access_rules": [
+          "^$check|20056435"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056435"
+        ]
+      },
+      {
+        "name": "Suspension: Adjustable Camber Plates (Slot 5)",
+        "access_rules": [
+          "^$check|20056436"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056436"
+        ]
+      },
+      {
+        "name": "Suspension: Large Diameter Sway Bars (Slot 5)",
+        "access_rules": [
+          "^$check|20056437"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056437"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Brakes (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 876,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "Brakes: Street Compound Brake Pads (Slot 5)",
+        "access_rules": [
+          "^$check|20056438"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056438"
+        ]
+      },
+      {
+        "name": "Brakes: Steel Braided Brake Lines (Slot 5)",
+        "access_rules": [
+          "^$check|20056439"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056439"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled Rotors (Slot 5)",
+        "access_rules": [
+          "^$check|20056440"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056440"
+        ]
+      },
+      {
+        "name": "Brakes: Large Diameter Rotors (Slot 5)",
+        "access_rules": [
+          "^$check|20056441"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056441"
+        ]
+      },
+      {
+        "name": "Brakes: Race Compound Brake Pads (Slot 5)",
+        "access_rules": [
+          "^$check|20056442"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056442"
+        ]
+      },
+      {
+        "name": "Brakes: Cross Drilled and Slotted Rotors (Slot 5)",
+        "access_rules": [
+          "^$check|20056443"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056443"
+        ]
+      },
+      {
+        "name": "Brakes: 6 Piston Racing Calipers (Slot 5)",
+        "access_rules": [
+          "^$check|20056444"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056444"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: ECU (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 970,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "ECU: Remove Top Speed Limiter (Slot 5)",
+        "access_rules": [
+          "^$check|20056445"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056445"
+        ]
+      },
+      {
+        "name": "ECU: Performance Chip (Slot 5)",
+        "access_rules": [
+          "^$check|20056446"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056446"
+        ]
+      },
+      {
+        "name": "ECU: High Flow Fuel Pump (Slot 5)",
+        "access_rules": [
+          "^$check|20056447"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056447"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Pressure Regulator (Slot 5)",
+        "access_rules": [
+          "^$check|20056448"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056448"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Rail (Slot 5)",
+        "access_rules": [
+          "^$check|20056449"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056449"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Filter (Slot 5)",
+        "access_rules": [
+          "^$check|20056450"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056450"
+        ]
+      },
+      {
+        "name": "ECU: Engine Management Unit (Slot 5)",
+        "access_rules": [
+          "^$check|20056451"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056451"
+        ]
+      },
+      {
+        "name": "ECU: Fuel Injectors (Slot 5)",
+        "access_rules": [
+          "^$check|20056452"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056452"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Performance parts: Tires (Car 5)",
+    "map_locations": [
+      {
+        "map": "career_per_car",
+        "x": 1063,
+        "y": 646
+      }
+    ],
+    "sections": [
+      {
+        "name": "Tires: Street Performance Tires (Slot 5)",
+        "access_rules": [
+          "^$check|20056453"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056453"
+        ]
+      },
+      {
+        "name": "Tires: Pro Performance Tires (Slot 5)",
+        "access_rules": [
+          "^$check|20056454"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056454"
+        ]
+      },
+      {
+        "name": "Tires: Extreme Performance Tires (Slot 5)",
+        "access_rules": [
+          "^$check|20056455"
+        ],
+        "visibility_rules": [
+          "$part_shown|20056455"
+        ]
+      }
+    ]
+  }
+]

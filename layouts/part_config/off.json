@@ -56,5 +56,11 @@
         }
       }
     ]
+  },
+  "career_board": {
+    "type": "map",
+    "maps": [
+      "career_off"
+    ]
   }
 }

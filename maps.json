@@ -4,5 +4,23 @@
     "location_size": 34,
     "location_border_thickness": 3,
     "img": "images/map.png"
+  },
+  {
+    "name": "career",
+    "location_size": 40,
+    "location_border_thickness": 3,
+    "img": "images/career.png"
+  },
+  {
+    "name": "career_off",
+    "location_size": 40,
+    "location_border_thickness": 3,
+    "img": "images/career_off.png"
+  },
+  {
+    "name": "career_per_car",
+    "location_size": 40,
+    "location_border_thickness": 3,
+    "img": "images/career_per_car.png"
   }
 ]

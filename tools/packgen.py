@@ -1,4 +1,5 @@
-"""Everything the pack derives from `data/` and the apworld: the map pins, the Lua id tables.
+"""Everything the pack derives from `data/` and the apworld: the map pins, the
+career board, the Lua id tables.
 
 `outputs(world, data_dir)` returns {pack-relative path: file text}; the sync
 command writes or compares them.
@@ -10,6 +11,8 @@ import ast
 import json
 from pathlib import Path
 
+import board
+
 RACE_TYPES = ("CIRCUIT", "SPRINT", "STREETX", "DRAG", "DRIFT", "SPONSOR")
 RACE_TYPE_NAMES = {"CIRCUIT": "Circuit", "SPRINT": "Sprint", "STREETX": "Street X",
                    "DRAG": "Drag", "DRIFT": "Drift", "SPONSOR": "Sponsor", "URL": "URL"}
@@ -19,6 +22,14 @@ DEMO_RECORDS = 1000
 
 MAP = "bayview"
 GENERATED_LUA = "scripts/generated/tables.lua"
+
+BOARD_NAMES = {
+    "regular_wins": "Stage {s} Race Wins",
+    "url_wins": "Stage {s} URL Wins",
+    "sponsor": "Stage {s} Sponsor Races",
+}
+PART_BOARD = "Performance parts: {category}"
+PART_CAR_BOARD = "Performance parts: {category} (Car {car})"
 
 
 #: The options the pack reads; each changes what the pack draws or how it
@@ -257,7 +268,7 @@ def unlock_items(world) -> dict:
     return out
 
 
-def tables(world, data: dict, unlocks: dict) -> dict:
+def tables(world, data: dict, unlocks: dict, board_sections: dict[int, str]) -> dict:
     ids, game = world.ids, world.data
     items = ids.item_name_to_id()
     locations = ids.location_name_to_id()
@@ -289,9 +300,13 @@ def tables(world, data: dict, unlocks: dict) -> dict:
                                            "grand_final": True}
 
     wins: dict[int, list] = {}
+    ladders: dict[int, dict[str, list[int]]] = {}
     for term in vocabulary:
         if term.kind == "win" and term.name in locations:
             wins[locations[term.name]] = [term.stage, term.word.value, term.n]
+    for location, (stage, counter, _n) in sorted(wins.items(), key=lambda pair: pair[1][2]):
+        if location in board_sections:
+            ladders.setdefault(stage, {}).setdefault(counter, []).append(location)
     sponsor_locations: dict[int, list] = {}
     for stage in stage_numbers(world):
         for slot in range(1, SPONSOR_SLOTS + 1):
@@ -323,6 +338,7 @@ def tables(world, data: dict, unlocks: dict) -> dict:
         "slot_items": unlocks["slot_items"],
         "item_names": unlocks["item_names"],
         "wins": wins,
+        "ladders": ladders,
         "sponsor_locations": sponsor_locations,
         "parts": parts,
         "race_type": {r["index"]: r["type"] for r in career_races},
@@ -335,6 +351,7 @@ def tables(world, data: dict, unlocks: dict) -> dict:
         "signable": signable,
         "car_slot_stage": {slot: game.career.garage_slot_stages[slot] for slot in garage_slots},
         "pins": pin_codes(data),
+        "board_sections": board_sections,
     }
 
 
@@ -358,6 +375,44 @@ def map_pins(data: dict) -> list[dict]:
     return out
 
 
+def board_pins(world) -> tuple[list[dict], dict[int, str]]:
+    """The career board's pins, and per location id the code of its section."""
+    ids, game = world.ids, world.data
+    locations = ids.location_name_to_id()
+    pins = []
+    codes: dict[int, str] = {}
+
+    def pin(board_row: str, stage: int, sections: list[tuple[str, int, str]]) -> dict:
+        name = BOARD_NAMES[board_row].format(s=stage)
+        for label, location_id, _rule in sections:
+            codes[location_id] = f"@{name}/{label}"
+        return {
+            "name": name,
+            "map_locations": [{"map": board.MAPS[variant], "x": board.column_x(stage),
+                               "y": board.row_y(board.row_index(board_row))}
+                              for variant in board.VARIANTS],
+            "sections": [{"name": label,
+                          "access_rules": [f"^$check|{location_id}"],
+                          "visibility_rules": [f"${rule}|{location_id}"]}
+                         for label, location_id, rule in sections],
+        }
+
+    for stage in game.career.win_stages:
+        for counter in ids.WIN_COUNTERS:
+            sections = []
+            for n in range(1, world.gamedata.COUNTER_CAP[counter] + 1):
+                name = ids.win_name(stage, counter, n)
+                if name in locations:
+                    sections.append((f"Win {n}", locations[name], "rung"))
+            pins.append(pin(counter.value, stage, sections))
+    for stage in game.career.sponsor_stages:
+        sections = [(f"Sponsor Race {slot}", locations[ids.sponsor_slot_name(stage, slot - 1)], "at")
+                    for slot in range(1, SPONSOR_SLOTS + 1)]
+        pins.append(pin("sponsor", stage, sections))
+    part_board, part_codes = part_pins(world)
+    return pins + part_board, codes | part_codes
+
+
 def parts_by_category(world) -> dict[int, list[dict]]:
     """Each category's parts in the shop's order, cheapest first: ascending
     catalogue index, the order a progressive item grants them in."""
@@ -366,6 +421,51 @@ def parts_by_category(world) -> dict[int, list[dict]]:
     for part in sorted(perf.parts, key=lambda p: p.id):
         out[part.category].append(part)
     return out
+
+
+def part_pins(world) -> tuple[list[dict], dict[int, str]]:
+    """The career board's part pins, a section per part check: under
+    perf_sanity career one pin per shop category on the career variant, under
+    per_car one per garage slot and category on the per_car variant, so a
+    pin's colour is one car's category. The stage a part can be bought from is
+    the seed's and shows as its colour. Also per location id the code of its
+    section."""
+    ids = world.ids
+    locations = ids.location_name_to_id()
+    garage_slots = tuple(range(world.gamedata.N_GARAGE_SLOTS))
+    if len(garage_slots) != board.GARAGE_SLOTS:
+        raise SyncError(f"the apworld has {len(garage_slots)} garage slots; the board draws {board.GARAGE_SLOTS}")
+    display = {c.category: c.display for c in world.data.shop.perf.categories.values()}
+    by_category = parts_by_category(world)
+    if len(by_category) != board.CATEGORIES:
+        raise SyncError(f"the apworld has {len(by_category)} part categories; "
+                        f"the board draws {board.CATEGORIES}")
+    codes: dict[int, str] = {}
+
+    def pin(name: str, x: int, y: int, variant: str, members: list, car_slots: tuple) -> dict:
+        sections = []
+        for part in members:
+            for slot in ids.part_slots(car_slots):
+                location_name = ids.part_location_name(part, slot)
+                if location_name in locations:
+                    location_id = locations[location_name]
+                    section = location_name.removeprefix("Buy ")
+                    codes[location_id] = f"@{name}/{section}"
+                    sections.append({"name": section,
+                                     "access_rules": [f"^$check|{location_id}"],
+                                     "visibility_rules": [f"$part_shown|{location_id}"]})
+        return {"name": name, "map_locations": [{"map": board.MAPS[variant], "x": x, "y": y}],
+                "sections": sections}
+
+    pins = []
+    for index, (category, members) in enumerate(by_category.items()):
+        pins.append(pin(PART_BOARD.format(category=display[category]), board.part_x(index), board.CAREER_Y,
+                        "career", members, ()))
+    for slot in garage_slots:
+        for index, (category, members) in enumerate(by_category.items()):
+            pins.append(pin(PART_CAR_BOARD.format(category=display[category], car=slot + 1), board.part_x(index),
+                            board.car_y(slot), "per_car", members, (slot,)))
+    return pins, codes
 
 
 # ---- items -------------------------------------------------------------------
@@ -426,9 +526,10 @@ def part_items(world) -> tuple[list[dict], dict[int, str], dict[str, str], dict[
     return definitions, codes, badges, rows
 
 
-#: The part configurations, by (perf_sanity, perf_progressive). A configuration's file defines `panel_vertical`,
-#: `panel_horizontal`, so scripts/options.lua swaps the
-#: side panel with one AddLayouts: PopTracker keeps the
+#: The part configurations, by (perf_sanity, perf_progressive), and the board
+#: variant each shows. A configuration's file defines `panel_vertical`,
+#: `panel_horizontal` and `career_board`, so scripts/options.lua swaps the
+#: side panel and the career tab with one AddLayouts: PopTracker keeps the
 #: selected tabs over one reload, not over two before the next draw.
 PART_CONFIGS = {"career_progressive": "career", "career_each": "career",
                 "per_car_progressive": "per_car", "per_car_each": "per_car",
@@ -479,7 +580,7 @@ def part_pieces(rows: dict[str, list]) -> dict[str, dict]:
 
 def part_config_layout(config: str, cars: int) -> dict:
     """One configuration's side panel, in both orientations (the shared
-    pieces by key, and its part items). Only per_car
+    pieces by key, and its part items), and its career board. Only per_car
     individual parts have a tab per car."""
     if config == "per_car_each":
         parts = {"type": "tabbed",
@@ -504,6 +605,7 @@ def part_config_layout(config: str, cars: int) -> dict:
                                                   {"type": "layout", "key": "options_group"}]}]},
                         group],
         },
+        "career_board": {"type": "map", "maps": [board.MAPS[PART_CONFIGS[config]]]},
     }
 
 
@@ -515,7 +617,8 @@ def outputs(world, data_dir: Path) -> dict[str, str]:
     data = read_data(data_dir)
     verify(world, data)
     unlocks = unlock_items(world)
-    lua_tables = tables(world, data, unlocks)
+    board_locations, board_sections = board_pins(world)
+    lua_tables = tables(world, data, unlocks, board_sections)
     options = read_options(world)
     lua_tables["options"] = options
     part_definitions, part_codes, part_badges, part_rows = part_items(world)
@@ -528,6 +631,7 @@ def outputs(world, data_dir: Path) -> dict[str, str]:
     return {
         GENERATED_LUA: head + "return " + lua(lua_tables) + "\n",
         "locations/bayview.json": dumps(map_pins(data)),
+        "locations/career.json": dumps(board_locations),
         "items/options.json": dumps(option_items(options)),
         "items/parts.json": dumps(part_definitions),
         **{part_config_file(config): dumps(part_config_layout(config, len(part_rows["per_car_each"])))

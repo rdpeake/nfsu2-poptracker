@@ -31,10 +31,11 @@ local function bump_logic()
     end
 end
 
--- The code of the section a location's check lives on: a race's pin section.
+-- The code of the section a location's check lives on: its career-board
+-- section, or a race's pin section.
 local function section_code(location)
     local record = LOGIC.record_of[location]
-    return (record ~= nil and TABLES.pins[record]) or nil
+    return TABLES.board_sections[location] or (record ~= nil and TABLES.pins[record]) or nil
 end
 
 local function room_locations()
@@ -105,7 +106,7 @@ local function on_clear(slot_data)
                 item.AcquiredCount = 0
             end
         end
-        for _, codes in ipairs({ TABLES.pins }) do
+        for _, codes in ipairs({ TABLES.pins, TABLES.board_sections }) do
             for _, code in pairs(codes) do
                 local section = Tracker:FindObjectForCode(code)
                 if section then

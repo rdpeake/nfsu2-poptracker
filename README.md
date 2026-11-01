@@ -10,6 +10,11 @@ reads the seed's career from slot data and shows what you can do next.
 - **Bayview** - the city map with a pin per career race. A pin is green when its check is in logic, yellow
   when it is out of logic only for drag parts short (a sequence break), red when it is not, grey once
   checked. Races sharing a marker in the game share a pin, with a section each.
+- **Career** - a board with the checks that have no place in the city: per stage the race-win and URL-win
+  counts and the sponsor slots, and the performance parts as the part sanity option has them - a pin per
+  shop category, a row of them per car under per-car part sanity, none when parts are not checks. A part
+  pin is coloured by whether the shops sell its parts yet. A win pin lists where you are on that count: the
+  last win sent, the next one, the first one in logic if the next is not, and any hinted one. Pins follow the room: ticking a section by hand does not count as sent.
 - **Options** - a button per seed option the pack reads, as "name: value" (Race Sanity, Stage Exit Checks,
   Per-Race Checks, Hidden Races, SUV Races, Sponsor Races, Performance Part Sanity, Progressive
   Performance Parts). They start at the apworld's defaults and take the room's settings when you connect;
