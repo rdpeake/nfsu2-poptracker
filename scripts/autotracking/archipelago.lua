@@ -1,11 +1,12 @@
 -- The tracked Archipelago room: slot data, the items received and the
 -- locations checked, kept in ROOM so logic (LOGIC, scripts/logic.lua) can be
--- rebuilt when an option button changes.
+-- rebuilt when an option button changes; the room's hints.
 --
 -- The handlers, registered at the bottom:
---   clear             on_clear        reset the room
+--   clear             on_clear        reset the room, subscribe to its keys
 --   item              on_item
 --   location          on_location
+--   retrieved/reply   on_hints        _read_hints_<team>_<slot>
 --   frame             on_frame        the redraws the handlers above defer
 --   option buttons    on_option       their value, the layouts, logic
 
@@ -26,7 +27,10 @@ local applying = false
 
 -- What a handler leaves to redraw once per frame: AP delivers items and
 -- locations one call each, and a connect delivers hundreds.
-local dirty = { panel = false }
+local dirty = { panel = false, hints = false }
+
+-- The room's hints, as the hints key last held them.
+local hints = {}
 
 -- Re-evaluates every pin's rule (scripts/rules.lua says how).
 local function bump_logic()
@@ -75,6 +79,10 @@ local function tick_section(location)
     end
 end
 
+local function hints_key()
+    return string.format("_read_hints_%d_%d", Archipelago.TeamNumber or 0, Archipelago.PlayerNumber)
+end
+
 -- ---- connect ----------------------------------------------------------------
 
 -- Logic from the room and the buttons: run at connect and whenever an option
@@ -97,7 +105,8 @@ local function rebuild()
 end
 
 -- A new connection: the room's options onto the buttons, every item and
--- section reset, logic rebuilt from the checked locations.
+-- section reset, logic rebuilt from the checked locations; then ask for and
+-- watch the hints.
 local function on_clear(slot_data)
     ROOM = { slot_data = slot_data, items = {}, checked = {} }
     applying = true
@@ -124,6 +133,8 @@ local function on_clear(slot_data)
                 end
             end
         end
+        hints = {}
+        dirty.hints = true
         show_layouts()
         local seen = {}
         for _, id in ipairs(Archipelago and Archipelago.CheckedLocations or {}) do
@@ -143,6 +154,9 @@ local function on_clear(slot_data)
         set_status("The tracker could not read this room: " .. tostring(err))
     end
     bump_logic()
+    local keys = { hints_key() }
+    Archipelago:SetNotify(keys)
+    Archipelago:Get(keys)
 end
 
 -- ---- items ------------------------------------------------------------------
@@ -181,13 +195,73 @@ local function on_location(location_id)
     ROOM.checked[#ROOM.checked + 1] = location_id
     LOGIC:check(location_id)
     tick_section(location_id)
+    dirty.hints = true
     dirty.panel = true
     bump_logic()
+end
+
+-- ---- hints ------------------------------------------------------------------
+
+-- Archipelago's HintStatus -> PopTracker's Highlight. A found hint (40) is
+-- not drawn.
+local HIGHLIGHT_OF_HINT_STATUS = {
+    [0] = "Unspecified",
+    [10] = "NoPriority",
+    [20] = "Avoid",
+    [30] = "Priority",
+}
+
+local highlighted = {}
+
+-- Draw the stored hints on this slot's unchecked locations, writing only the
+-- sections whose highlight changes.
+local function redraw_hints()
+    local wanted = {}
+    if Archipelago ~= nil then
+        local slot = Archipelago.PlayerNumber
+        for _, hint in ipairs(hints) do
+            local name = HIGHLIGHT_OF_HINT_STATUS[hint.status or 0]
+            if hint.finding_player == slot and not hint.found and name
+                    and not LOGIC.checked[hint.location] then
+                local code = section_code(hint.location)
+                if code then
+                    wanted[code] = Highlight[name]
+                end
+            end
+        end
+    end
+    for code in pairs(highlighted) do
+        if wanted[code] == nil then
+            local section = Tracker:FindObjectForCode(code)
+            if section then
+                section.Highlight = Highlight.None
+            end
+        end
+    end
+    for code, highlight in pairs(wanted) do
+        local section = Tracker:FindObjectForCode(code)
+        if section then
+            section.Highlight = highlight
+        end
+    end
+    highlighted = wanted
+end
+
+local function on_hints(key, value)
+    if key ~= hints_key() then
+        return
+    end
+    hints = type(value) == "table" and value or {}
+    dirty.hints = true
 end
 
 -- ---- the frame --------------------------------------------------------------
 
 local function on_frame()
+    if dirty.hints then
+        dirty.hints = false
+        redraw_hints()
+    end
     if dirty.panel then
         dirty.panel = false
         refresh_panel()
@@ -217,4 +291,6 @@ if Archipelago then
     Archipelago:AddClearHandler("nfsu2 clear", on_clear)
     Archipelago:AddItemHandler("nfsu2 item", on_item)
     Archipelago:AddLocationHandler("nfsu2 location", on_location)
+    Archipelago:AddRetrievedHandler("nfsu2 hints", on_hints)
+    Archipelago:AddSetReplyHandler("nfsu2 hints", on_hints)
 end

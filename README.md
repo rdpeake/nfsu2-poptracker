@@ -35,6 +35,13 @@ reads the seed's career from slot data and shows what you can do next.
 
 Logic follows the apworld's rules and is stated in items held, not races won.
 
+Hints on your own checks highlight their pin or board section by the hint's priority.
+
+**Available means in logic, not on the map right now.** The game shows only a few races of each type at
+once and brings in the next as races of that type are won. So
+a race the tracker shows as available, or one a hint points to, may appear only after you win others of
+its type.
+
 ## Use
 
 1. Install PopTracker 0.32 or newer and put the pack's zip in its `packs` folder.

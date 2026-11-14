@@ -8,6 +8,7 @@
 --              an AccessibilityLevel (race and check below)
 --   grey       its section's chest count at 0: the room checked the location
 --              (tick_section)
+--   highlight  a hint on it (redraw_hints), all in scripts/autotracking/archipelago.lua
 -- PopTracker re-evaluates rules when an item changes, not a Lua table, so the
 -- autotracker brings LOGIC's changes here by incrementing the "logic" counter
 -- item (bump_logic).

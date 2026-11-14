@@ -150,11 +150,28 @@ ImageReference = {
     FromPackRelativePath = function(_, path) return path end,
 }
 
+-- PopTracker calls every handler registered for an event, in order.
 local handlers = {}
+local function each_handler(list)
+    return function(...)
+        for _, f in ipairs(list) do
+            f(...)
+        end
+    end
+end
+local retrieved_handlers, set_reply_handlers = {}, {}
+handlers.retrieved = each_handler(retrieved_handlers)
+handlers.set_reply = each_handler(set_reply_handlers)
 Archipelago = {
     AddClearHandler = function(_, _, f) handlers.clear = f end,
     AddItemHandler = function(_, _, f) handlers.item = f end,
     AddLocationHandler = function(_, _, f) handlers.location = f end,
+    AddRetrievedHandler = function(_, _, f) table.insert(retrieved_handlers, f) end,
+    AddSetReplyHandler = function(_, _, f) table.insert(set_reply_handlers, f) end,
+    SetNotify = function(_, keys) handlers.notified = keys end,
+    Get = function(_, keys) handlers.asked = keys end,
+    PlayerNumber = 1,
+    TeamNumber = 0,
 }
 
 local real_print = print
@@ -484,6 +501,71 @@ expect(changed(base, colours()) > 0, "stage_exit_checks missable changes the hid
 press("stage_exit_checks", "auto_send")
 expect(changed(base, colours()) == 0, "stage_exit_checks back restores the room's logic")
 
+-- ---- hints ---------------------------------------------------------------
+
+expect(handlers.notified and handlers.notified[1] == "_read_hints_0_1"
+    and handlers.asked and handlers.asked[1] == "_read_hints_0_1",
+    "connecting asks for and watches the slot's hints")
+
+local function highlight(code)
+    return objects[code] and objects[code].Highlight or Highlight.None
+end
+
+-- An unchecked race on a marker shared with other records.
+local shared_race, shared_code
+for location, record in pairs(LOGIC.record_of) do
+    local code = TABLES.pins[record]
+    local name = code and code:match("^@(.-)/")
+    if name and #(marker[name] or {}) > 1 and not LOGIC.checked[location] then
+        shared_race, shared_code = location, code
+        break
+    end
+end
+local found_race
+for location, record in pairs(LOGIC.record_of) do
+    if location ~= shared_race and TABLES.pins[record] and not LOGIC.checked[location] then
+        found_race = location
+        break
+    end
+end
+local win_location
+for location in pairs(TABLES.wins) do
+    if LOGIC:location_exists(location) and not LOGIC.checked[location] then
+        win_location = location
+        break
+    end
+end
+handlers.retrieved("_read_hints_0_1", {
+    { receiving_player = 1, finding_player = 1, location = shared_race, item = 1,
+      found = false, status = 30 },
+    { receiving_player = 1, finding_player = 1, location = found_race, item = 1,
+      found = true, status = 40 },
+    { receiving_player = 1, finding_player = 1, location = win_location, item = 1,
+      found = false, status = 20 },
+    { receiving_player = 1, finding_player = 2, location = found_race, item = 1,
+      found = false, status = 30 },
+})
+expect(highlight(shared_code) == Highlight.None, "hints are drawn on the next frame")
+frame()
+expect(highlight(shared_code) == Highlight.Priority, "a priority hint highlights its race's section")
+local name = shared_code:match("^@(.-)/")
+for _, record in ipairs(marker[name]) do
+    local code = TABLES.pins[tonumber(record)]
+    if code ~= shared_code then
+        expect(highlight(code) == Highlight.None, "the other races on a shared marker stay plain")
+    end
+end
+expect(highlight(TABLES.pins[LOGIC.record_of[found_race]]) == Highlight.None,
+    "a found hint, or one on another slot's location, is not drawn")
+local win_code = TABLES.board_sections[win_location]
+expect(highlight(win_code) == Highlight.Avoid, "an avoid hint highlights its board section")
+handlers.location(shared_race, "")
+frame()
+expect(highlight(shared_code) == Highlight.None, "checking a hinted location clears its highlight")
+handlers.set_reply("_read_hints_0_1", {}, nil)
+frame()
+expect(highlight(win_code) == Highlight.None, "a hint that disappears clears its highlight")
+
 -- ---- part items ----------------------------------------------------------
 
 local item_of = {}
@@ -742,6 +824,18 @@ end
 expect(shown_rungs() == "12,13,15", "the next rung out of logic: the first in logic shows too ("
     .. shown_rungs() .. ")")
 LOGIC.in_logic = in_logic
+handlers.retrieved("_read_hints_0_1", {
+    { receiving_player = 1, finding_player = 1, location = ladder[30], item = 1,
+      found = false, status = 30 },
+})
+frame()
+expect(rung_shown(30), "a hinted win rung is shown")
+expect(highlight(TABLES.board_sections[ladder[30]])
+    == Highlight.Priority,
+    "the hinted rung's section is highlighted")
+handlers.set_reply("_read_hints_0_1", {}, nil)
+frame()
+expect(not rung_shown(30), "a rung whose hint is gone hides again")
 for n = 1, 35 do
     handlers.location(ladder[n], "")
 end
