@@ -2,6 +2,7 @@ TABLES = require("generated.tables")
 local Logic = require("logic")
 LOGIC = Logic.new(TABLES)
 
+Tracker:AddItems("items/unlocks.json")
 Tracker:AddItems("items/state.json")
 Tracker:AddItems("items/options.json")
 Tracker:AddItems("items/parts.json")

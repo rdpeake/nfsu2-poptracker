@@ -43,6 +43,9 @@ local function race_level(record)
     if location ~= nil and race_checks() and LOGIC:location_exists(location) then
         return accessibility(LOGIC.race_in_logic, record)
     end
+    if LOGIC.sponsor[record] ~= nil then
+        return accessibility(LOGIC.sponsor_race_open, record)
+    end
     if location ~= nil then
         return accessibility(LOGIC.race_in_logic, record)
     end
@@ -60,7 +63,7 @@ function race(record_text)
 end
 
 -- A visibility rule (a count, 0 or 1). With a seed tracked a pin shows only
--- the seed's races: records slot data names as races. Without one it shows every race. Either way a hidden race
+-- the seed's races: records slot data names as races, sponsor races. Without one it shows every race. Either way a hidden race
 -- shows only while the buttons make it a race of the seed. A marker shared by
 -- several records shows while any of them does.
 function pin(...)
@@ -70,7 +73,7 @@ function pin(...)
         if TABLES.hidden[record] and not hidden_shown() then
             shown = false
         elseif LOGIC.ready then
-            shown = LOGIC.race[record] ~= nil
+            shown = LOGIC.race[record] ~= nil or LOGIC.sponsor[record] ~= nil
         else
             shown = true
         end

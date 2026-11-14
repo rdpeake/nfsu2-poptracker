@@ -21,6 +21,14 @@
       "key": "options_grid"
     }
   },
+  "stages_group": {
+    "type": "group",
+    "header": "Stages and race unlocks",
+    "content": {
+      "type": "layout",
+      "key": "unlock_grid"
+    }
+  },
   "maps": {
     "type": "tabbed",
     "tabs": [

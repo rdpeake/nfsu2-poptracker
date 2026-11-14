@@ -33,6 +33,7 @@ function JsonItem:SetOverlay(text) self.overlay = text end
 function JsonItem:SetOverlayFontSize(size) self.font = size end
 function JsonItem:SetOverlayColor(colour) self.colour = colour end
 
+local frame_handlers = {}
 local section_handlers = {}
 
 -- A location section: a write that changes it calls the section-changed handlers.
@@ -109,6 +110,9 @@ ScriptHost = {
     AddWatchForCode = function(_, _, code, callback)
         watches[#watches + 1] = { code = code, callback = callback }
     end,
+    AddOnFrameHandler = function(_, _, handler)
+        frame_handlers[#frame_handlers + 1] = handler
+    end,
     AddOnLocationSectionChangedHandler = function(_, _, handler)
         section_handlers[#section_handlers + 1] = handler
     end,
@@ -157,6 +161,24 @@ local real_print = print
 print = function() end
 dofile(root .. "/scripts/init.lua")
 print = real_print
+
+-- PopTracker draws a frame: the frame handlers run.
+local function frame()
+    for _, handler in ipairs(frame_handlers) do
+        handler(0)
+    end
+end
+
+-- The sponsor slot items, by code.
+local function slot_items()
+    local out = {}
+    for _, codes in pairs(TABLES.item_codes.slot) do
+        for _, code in pairs(codes) do
+            out[code] = Tracker:FindObjectForCode(code)
+        end
+    end
+    return out
+end
 
 -- ---- no room: the buttons start at the apworld's defaults -----------------
 
@@ -294,6 +316,13 @@ local function shown_matches(slot_data, label)
     local named = {}
     for _, record in pairs(slot_data.tracker.races) do
         named[record] = true
+    end
+    for _, stage_offers in pairs(slot_data.tracker.sponsor_offers or {}) do
+        for _, offer in ipairs(stage_offers) do
+            for _, record in ipairs(offer.races) do
+                named[record] = true
+            end
+        end
     end
     local hidden_shown = 0
     for record in pairs(TABLES.pins) do
@@ -523,6 +552,10 @@ end
 Archipelago.MissingLocations = fixture.locations
 handlers.clear(fixture.slot_data)
 
+local card = Tracker:FindObjectForCode("stage1")
+expect(card.overlay:match("^%d+/%d+$") ~= nil and card.Name:find("Races won", 1, true) ~= nil,
+    "a stage card's badge counts the races open, its tooltip the races won: " .. card.overlay)
+
 -- a checked location clears its section
 local some_race
 for location, record in pairs(LOGIC.record_of) do
@@ -720,6 +753,146 @@ for n = 1, 35 do
 end
 expect(shown_rungs() == tostring(top), "every win sent: only the room's top rung shows, ticked ("
     .. shown_rungs() .. ")")
+
+-- ---- what blocks a stage's clear ---------------------------------------
+
+-- Connect to a fixture's room with every item of a point but those `left_out`.
+local function connect(room, items, left_out)
+    Archipelago.CheckedLocations = {}
+    Archipelago.MissingLocations = room.locations
+    handlers.clear(room.slot_data)
+    local n = 0
+    for id, copies in pairs(items) do
+        if not left_out[id] then
+            for _ = 1, copies do
+                n = n + 1
+                handlers.item(n, id, "")
+            end
+        end
+    end
+    frame()
+end
+
+local function marked_slot_items()
+    local out = {}
+    for code, item in pairs(slot_items()) do
+        if item.overlay == "!" then
+            out[code] = true
+        end
+    end
+    return out
+end
+
+local default_last = default_room.points[#default_room.points]
+connect(default_room, default_last.items, {})
+local marked_before = marked_slot_items()
+local blocked_stage, slot_id
+for stage = 1, 5 do
+    local needs = LOGIC.stage_needs[stage]
+    if blocked_stage == nil and LOGIC.cleared[stage] and needs and #needs.slot_items > 0 then
+        blocked_stage, slot_id = stage, needs.slot_items[#needs.slot_items]
+    end
+end
+expect(blocked_stage ~= nil, "the default room's last point clears a stage that needs sponsor slot items")
+connect(default_room, default_last.items, { [slot_id] = true })
+local slot_name = TABLES.item_names[slot_id]
+local slot_code = TABLES.item_codes.slot[blocked_stage][#LOGIC.stage_needs[blocked_stage].slot_items]
+local lines, missing = LOGIC:clear_needs(blocked_stage)
+expect(not LOGIC.cleared[blocked_stage] and #missing == 1 and missing[1] == slot_id and #lines == 1
+    and lines[1] == slot_name,
+    string.format("stage %d's clear waits only on %s (%s)", blocked_stage, slot_name, table.concat(lines, "; ")))
+local stage_card = Tracker:FindObjectForCode("stage" .. blocked_stage)
+local blocked_target = LOGIC.stage_needs[blocked_stage].target
+expect(stage_card.Name:find("Needs: " .. slot_name, 1, true) ~= nil
+    and stage_card.overlay == string.format("%d/%d", blocked_target, blocked_target) and stage_card.colour == "#ffb040",
+    "the stage card names the missing slot item and its badge is a full, orange count: " .. stage_card.overlay)
+local slot_item = Tracker:FindObjectForCode(slot_code)
+expect(slot_item.ItemState ~= nil and slot_item.overlay == "!"
+    and slot_item.Name:find("hint it", 1, true) ~= nil,
+    "the missing slot item is marked \"!\" and its tooltip says to hint it: " .. slot_item.Name)
+local newly_marked = {}
+for code in pairs(marked_slot_items()) do
+    if not marked_before[code] then
+        newly_marked[#newly_marked + 1] = code
+    end
+end
+expect(#newly_marked == 1 and newly_marked[1] == slot_code, string.format(
+    "leaving it out marks it and no other slot item (%s)", table.concat(newly_marked, ", ")))
+handlers.item(9999, slot_id, "")
+frame()
+expect(LOGIC.cleared[blocked_stage] and slot_item.overlay == "" and slot_item.ItemState.held
+    and stage_card.colour == "#40ff40",
+    "receiving it clears the stage, lights the item and drops the mark")
+
+-- ---- the sponsor table -----------------------------------------------------
+
+-- The lowest slot a race has over every sponsor of its stage.
+local function lowest_slot(stage_offers, record)
+    local lowest
+    for _, offer in ipairs(stage_offers) do
+        for k, offered in ipairs(offer.races) do
+            if offered == record and (lowest == nil or k < lowest) then
+                lowest = k
+            end
+        end
+    end
+    return lowest
+end
+
+local sponsor_rows, sponsors = 0, 0
+for _, name in ipairs(dofile(root .. "/tests/fixtures/index.lua")) do
+    local room = dofile(root .. "/tests/fixtures/" .. name .. ".lua")
+    connect(room, {}, {})
+    local offers = room.slot_data.tracker.sponsor_offers
+    expect((offers ~= nil) == (room.slot_data.options.sponsor_races == "per_slot"),
+        name .. ": the room has a sponsor table exactly under per_slot")
+    for stage_key, stage_offers in pairs(offers or {}) do
+        local stage = tonumber(stage_key)
+        local lowest = {}
+        for _, offer in ipairs(stage_offers) do
+            for k, record in ipairs(offer.races) do
+                lowest[record] = math.min(k, lowest[record] or k)
+            end
+        end
+        for record, slot in pairs(lowest) do
+            sponsor_rows = sponsor_rows + 1
+            expect(LOGIC.sponsor[record].item == TABLES.slot_items[stage][slot], string.format(
+                "%s: sponsor race %d opens with its lowest slot's item, slot %d", name, record, slot))
+        end
+    end
+    for stage_key, stage_offers in pairs(offers or {}) do
+        local stage = tonumber(stage_key)
+        for _, offer in ipairs(stage_offers) do
+            sponsors = sponsors + 1
+            for k, record in ipairs(offer.races) do
+                expect(LOGIC.sponsor[record] ~= nil and LOGIC.sponsor[record].stage == stage,
+                    string.format("%s: %s's slot %d race %d is a stage %d sponsor race", name, offer.sponsor, k,
+                        record, stage))
+                local slot = lowest_slot(stage_offers, record)
+                local item = Tracker:FindObjectForCode(TABLES.item_codes.slot[stage][slot])
+                expect(item.Name:find(TABLES.race_places[record], 1, true) ~= nil, string.format(
+                    "%s: the slot %d item, %s's race %d's lowest, names %s in its tooltip", name, slot,
+                    offer.sponsor, k, TABLES.race_places[record]))
+            end
+        end
+        local signed = stage_offers[1]
+        LOGIC.signed_sponsor[stage] = signed.hash
+        for record, sponsor in pairs(LOGIC.sponsor) do
+            if sponsor.stage == stage then
+                local listed = false
+                for _, offered in ipairs(signed.races) do
+                    listed = listed or offered == record
+                end
+                expect(LOGIC:sponsor_offers(record) == listed, string.format(
+                    "%s: signed with %s, race %d counts as offered exactly when %s offers it",
+                    name, signed.sponsor, record, signed.sponsor))
+            end
+        end
+        LOGIC.signed_sponsor[stage] = nil
+    end
+end
+expect(sponsor_rows > 0 and sponsors > 0, string.format("the sponsor table covers %d sponsor races, %d sponsors",
+    sponsor_rows, sponsors))
 
 if failures > 0 then
     print(string.format("%d room checks failed", failures))

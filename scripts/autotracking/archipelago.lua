@@ -6,6 +6,7 @@
 --   clear             on_clear        reset the room
 --   item              on_item
 --   location          on_location
+--   frame             on_frame        the redraws the handlers above defer
 --   option buttons    on_option       their value, the layouts, logic
 
 for code, badge in pairs(TABLES.part_badges) do
@@ -22,6 +23,10 @@ ROOM = { slot_data = nil, items = {}, checked = {} }
 -- Set while on_clear writes the room's options onto the buttons: their
 -- watches then leave logic to on_clear's own rebuild.
 local applying = false
+
+-- What a handler leaves to redraw once per frame: AP delivers items and
+-- locations one call each, and a connect delivers hundreds.
+local dirty = { panel = false }
 
 -- Re-evaluates every pin's rule (scripts/rules.lua says how).
 local function bump_logic()
@@ -86,6 +91,8 @@ local function rebuild()
         LOGIC:check(id)
     end
     LOGIC:update()
+    dirty.panel = false
+    refresh_panel()
     bump_logic()
 end
 
@@ -98,6 +105,9 @@ local function on_clear(slot_data)
     local ok, err = pcall(function()
         if type(slot_data) == "table" and type(slot_data.options) == "table" then
             set_options(slot_data.options)
+        end
+        for _, code in pairs(TABLES.unlock_item_codes) do
+            set_item_held(code, false)
         end
         for _, code in pairs(TABLES.part_item_codes) do
             local item = Tracker:FindObjectForCode(code)
@@ -141,6 +151,10 @@ local function on_item(_, item_id)
     ROOM.items[#ROOM.items + 1] = item_id
     LOGIC:add_item(item_id)
     LOGIC:update()
+    local code = TABLES.unlock_item_codes[item_id]
+    if code then
+        set_item_held(code, true)
+    end
     local part = TABLES.part_item_codes[item_id]
     if part ~= nil then
         local item = Tracker:FindObjectForCode(part)
@@ -152,6 +166,7 @@ local function on_item(_, item_id)
             item.Active = true
         end
     end
+    dirty.panel = true
     bump_logic()
 end
 
@@ -166,7 +181,17 @@ local function on_location(location_id)
     ROOM.checked[#ROOM.checked + 1] = location_id
     LOGIC:check(location_id)
     tick_section(location_id)
+    dirty.panel = true
     bump_logic()
+end
+
+-- ---- the frame --------------------------------------------------------------
+
+local function on_frame()
+    if dirty.panel then
+        dirty.panel = false
+        refresh_panel()
+    end
 end
 
 -- ---- the buttons ------------------------------------------------------------
@@ -183,6 +208,7 @@ end
 
 -- ---- registration -----------------------------------------------------------
 
+ScriptHost:AddOnFrameHandler("nfsu2 redraw", on_frame)
 for name in pairs(TABLES.options) do
     ScriptHost:AddWatchForCode("nfsu2 option " .. name, name, on_option)
 end

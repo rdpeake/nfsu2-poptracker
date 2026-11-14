@@ -13,6 +13,10 @@
         "key": "options_group"
       },
       {
+        "type": "layout",
+        "key": "stages_group"
+      },
+      {
         "type": "group",
         "header": "Performance parts",
         "content": {
@@ -44,6 +48,10 @@
                 "key": "options_group"
               }
             ]
+          },
+          {
+            "type": "layout",
+            "key": "stages_group"
           }
         ]
       },

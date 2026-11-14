@@ -1,5 +1,5 @@
 """Everything the pack derives from `data/` and the apworld: the map pins, the
-career board, the Lua id tables.
+career board, the unlock item grid and the Lua id tables.
 
 `outputs(world, data_dir)` returns {pack-relative path: file text}; the sync
 command writes or compares them.
@@ -41,6 +41,19 @@ OPTIONS = ("race_sanity", "stage_exit_checks", "per_race_checks", "hidden_races"
 class SyncError(Exception):
     """The apworld and the pack's data disagree, or the apworld breaks an
     assumption the pack's Lua is built on."""
+
+
+def item_code_group(stage: int, kind: str) -> str:
+    return f"group_{stage}_{kind.lower()}"
+
+
+def item_code_slot(stage: int, slot: int) -> str:
+    """A sponsor slot item's code; `slot` counts from 1, as the item names do."""
+    return f"slot_{stage}_{slot}"
+
+
+def item_code_finale(stage: int) -> str:
+    return f"finale_{stage}"
 
 
 def item_code_progressive(category: int, slot: int | None) -> str:
@@ -247,24 +260,46 @@ def stage_numbers(world) -> list[int]:
 def unlock_items(world) -> dict:
     """The race unlock items the apworld defines: per stage its race group
     items (by race type), its sponsor slot items (by slot, from 1) and its
-    finale, by id."""
+    finale, by id; each one's code; the JSON items of those that are not Lua
+    items (the sponsor slot items are, scripts/panel.lua, whose tooltips change
+    with the room); and the unlock grid's rows: per stage its card, group
+    items, slot items and finale."""
     ids = world.ids
     items = ids.item_name_to_id()
-    out = {"group_items": {}, "slot_items": {}, "finale_items": {}, "item_names": {}}
+    out = {"group_items": {}, "slot_items": {}, "finale_items": {}, "item_names": {},
+           "codes": {}, "json": [], "grid": []}
     for stage in stage_numbers(world):
+        row = [f"stage{stage}"]
         for kind in RACE_TYPES:
             name = ids.race_group_name(stage, kind)
+            code = ""
             if name in items:
+                code = item_code_group(stage, kind)
                 out["group_items"].setdefault(stage, {})[kind] = items[name]
+                out["codes"][items[name]] = code
+                out["json"].append({"name": name, "type": "toggle",
+                                    "img": f"images/icons/{kind.lower()}.png", "codes": code})
+            row.append(code)
         for slot in range(1, SPONSOR_SLOTS + 1):
             name = ids.sponsor_slot_name(stage, slot - 1)
+            code = ""
             if name in items:
+                code = item_code_slot(stage, slot)
                 out["slot_items"].setdefault(stage, {})[slot] = items[name]
                 out["item_names"][items[name]] = name
+                out["codes"][items[name]] = code
+            row.append(code)
         name = ids.league_last_name(stage)
+        code = ""
         if name in items:
+            code = item_code_finale(stage)
             out["finale_items"][stage] = items[name]
             out["item_names"][items[name]] = name
+            out["codes"][items[name]] = code
+            out["json"].append({"name": name, "type": "toggle",
+                                "img": "images/icons/finale.png", "codes": code})
+        row.append(code)
+        out["grid"].append(row)
     return out
 
 
@@ -336,7 +371,16 @@ def tables(world, data: dict, unlocks: dict, board_sections: dict[int, str]) -> 
         "race_locations": race_locations,
         "group_items": unlocks["group_items"],
         "slot_items": unlocks["slot_items"],
+        "finale_items": unlocks["finale_items"],
         "item_names": unlocks["item_names"],
+        "unlock_item_codes": unlocks["codes"],
+        "item_codes": {
+            "slot": {stage: {slot: item_code_slot(stage, slot) for slot in by_slot}
+                     for stage, by_slot in unlocks["slot_items"].items()},
+            "finale": {stage: item_code_finale(stage) for stage in unlocks["finale_items"]},
+        },
+        "race_places": {r["index"]: f"{section_name(r)} in {title_case(r['hood'])}"
+                        for r in career_races if "hood" in r},
         "wins": wins,
         "ladders": ladders,
         "sponsor_locations": sponsor_locations,
@@ -595,14 +639,18 @@ def part_config_layout(config: str, cars: int) -> dict:
             "type": "array", "orientation": "vertical", "margin": "4,4",
             "content": [{"type": "layout", "key": "room_group"},
                         {"type": "layout", "key": "options_group"},
+                        {"type": "layout", "key": "stages_group"},
                         group],
         },
+        # The top-docked panel of a tall window: room, options and stages side
+        # by side, the parts underneath, so no row is wider than the stages.
         "panel_horizontal": {
             "type": "array", "orientation": "vertical", "margin": "4,4",
             "content": [{"type": "array", "orientation": "horizontal",
                          "content": [{"type": "array", "orientation": "vertical",
                                       "content": [{"type": "layout", "key": "room_group"},
-                                                  {"type": "layout", "key": "options_group"}]}]},
+                                                  {"type": "layout", "key": "options_group"}]},
+                                     {"type": "layout", "key": "stages_group"}]},
                         group],
         },
         "career_board": {"type": "map", "maps": [board.MAPS[PART_CONFIGS[config]]]},
@@ -632,11 +680,15 @@ def outputs(world, data_dir: Path) -> dict[str, str]:
         GENERATED_LUA: head + "return " + lua(lua_tables) + "\n",
         "locations/bayview.json": dumps(map_pins(data)),
         "locations/career.json": dumps(board_locations),
+        "items/unlocks.json": dumps(unlocks["json"]),
         "items/options.json": dumps(option_items(options)),
         "items/parts.json": dumps(part_definitions),
         **{part_config_file(config): dumps(part_config_layout(config, len(part_rows["per_car_each"])))
            for config in PART_CONFIGS},
         "layouts/grid.json": dumps({
+            "unlock_grid": {"type": "itemgrid", "h_alignment": "left",
+                            "item_margin": "2,2", "item_size": "32,32",
+                            "rows": unlocks["grid"]},
             **part_pieces(part_rows),
             "options_grid": {"type": "itemgrid", "h_alignment": "left",
                              "item_margin": "1,1", "item_size": "250,16",

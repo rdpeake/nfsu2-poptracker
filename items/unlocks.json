@@ -1,0 +1,248 @@
+[
+  {
+    "name": "Stage 0 Circuit Races",
+    "type": "toggle",
+    "img": "images/icons/circuit.png",
+    "codes": "group_0_circuit"
+  },
+  {
+    "name": "Stage 0 Sprint Races",
+    "type": "toggle",
+    "img": "images/icons/sprint.png",
+    "codes": "group_0_sprint"
+  },
+  {
+    "name": "Stage 0 Street X Races",
+    "type": "toggle",
+    "img": "images/icons/streetx.png",
+    "codes": "group_0_streetx"
+  },
+  {
+    "name": "Stage 0 Drag Races",
+    "type": "toggle",
+    "img": "images/icons/drag.png",
+    "codes": "group_0_drag"
+  },
+  {
+    "name": "Stage 0 Drift Races",
+    "type": "toggle",
+    "img": "images/icons/drift.png",
+    "codes": "group_0_drift"
+  },
+  {
+    "name": "Stage 0 Sponsor Races",
+    "type": "toggle",
+    "img": "images/icons/sponsor.png",
+    "codes": "group_0_sponsor"
+  },
+  {
+    "name": "Stage 1 Circuit Races",
+    "type": "toggle",
+    "img": "images/icons/circuit.png",
+    "codes": "group_1_circuit"
+  },
+  {
+    "name": "Stage 1 Sprint Races",
+    "type": "toggle",
+    "img": "images/icons/sprint.png",
+    "codes": "group_1_sprint"
+  },
+  {
+    "name": "Stage 1 Street X Races",
+    "type": "toggle",
+    "img": "images/icons/streetx.png",
+    "codes": "group_1_streetx"
+  },
+  {
+    "name": "Stage 1 Drag Races",
+    "type": "toggle",
+    "img": "images/icons/drag.png",
+    "codes": "group_1_drag"
+  },
+  {
+    "name": "Stage 1 Drift Races",
+    "type": "toggle",
+    "img": "images/icons/drift.png",
+    "codes": "group_1_drift"
+  },
+  {
+    "name": "Stage 1 Sponsor Races",
+    "type": "toggle",
+    "img": "images/icons/sponsor.png",
+    "codes": "group_1_sponsor"
+  },
+  {
+    "name": "Stage 1 Finale",
+    "type": "toggle",
+    "img": "images/icons/finale.png",
+    "codes": "finale_1"
+  },
+  {
+    "name": "Stage 2 Circuit Races",
+    "type": "toggle",
+    "img": "images/icons/circuit.png",
+    "codes": "group_2_circuit"
+  },
+  {
+    "name": "Stage 2 Sprint Races",
+    "type": "toggle",
+    "img": "images/icons/sprint.png",
+    "codes": "group_2_sprint"
+  },
+  {
+    "name": "Stage 2 Street X Races",
+    "type": "toggle",
+    "img": "images/icons/streetx.png",
+    "codes": "group_2_streetx"
+  },
+  {
+    "name": "Stage 2 Drag Races",
+    "type": "toggle",
+    "img": "images/icons/drag.png",
+    "codes": "group_2_drag"
+  },
+  {
+    "name": "Stage 2 Drift Races",
+    "type": "toggle",
+    "img": "images/icons/drift.png",
+    "codes": "group_2_drift"
+  },
+  {
+    "name": "Stage 2 Sponsor Races",
+    "type": "toggle",
+    "img": "images/icons/sponsor.png",
+    "codes": "group_2_sponsor"
+  },
+  {
+    "name": "Stage 2 Finale",
+    "type": "toggle",
+    "img": "images/icons/finale.png",
+    "codes": "finale_2"
+  },
+  {
+    "name": "Stage 3 Circuit Races",
+    "type": "toggle",
+    "img": "images/icons/circuit.png",
+    "codes": "group_3_circuit"
+  },
+  {
+    "name": "Stage 3 Sprint Races",
+    "type": "toggle",
+    "img": "images/icons/sprint.png",
+    "codes": "group_3_sprint"
+  },
+  {
+    "name": "Stage 3 Street X Races",
+    "type": "toggle",
+    "img": "images/icons/streetx.png",
+    "codes": "group_3_streetx"
+  },
+  {
+    "name": "Stage 3 Drag Races",
+    "type": "toggle",
+    "img": "images/icons/drag.png",
+    "codes": "group_3_drag"
+  },
+  {
+    "name": "Stage 3 Drift Races",
+    "type": "toggle",
+    "img": "images/icons/drift.png",
+    "codes": "group_3_drift"
+  },
+  {
+    "name": "Stage 3 Sponsor Races",
+    "type": "toggle",
+    "img": "images/icons/sponsor.png",
+    "codes": "group_3_sponsor"
+  },
+  {
+    "name": "Stage 3 Finale",
+    "type": "toggle",
+    "img": "images/icons/finale.png",
+    "codes": "finale_3"
+  },
+  {
+    "name": "Stage 4 Circuit Races",
+    "type": "toggle",
+    "img": "images/icons/circuit.png",
+    "codes": "group_4_circuit"
+  },
+  {
+    "name": "Stage 4 Sprint Races",
+    "type": "toggle",
+    "img": "images/icons/sprint.png",
+    "codes": "group_4_sprint"
+  },
+  {
+    "name": "Stage 4 Street X Races",
+    "type": "toggle",
+    "img": "images/icons/streetx.png",
+    "codes": "group_4_streetx"
+  },
+  {
+    "name": "Stage 4 Drag Races",
+    "type": "toggle",
+    "img": "images/icons/drag.png",
+    "codes": "group_4_drag"
+  },
+  {
+    "name": "Stage 4 Drift Races",
+    "type": "toggle",
+    "img": "images/icons/drift.png",
+    "codes": "group_4_drift"
+  },
+  {
+    "name": "Stage 4 Sponsor Races",
+    "type": "toggle",
+    "img": "images/icons/sponsor.png",
+    "codes": "group_4_sponsor"
+  },
+  {
+    "name": "Stage 4 Finale",
+    "type": "toggle",
+    "img": "images/icons/finale.png",
+    "codes": "finale_4"
+  },
+  {
+    "name": "Stage 5 Circuit Races",
+    "type": "toggle",
+    "img": "images/icons/circuit.png",
+    "codes": "group_5_circuit"
+  },
+  {
+    "name": "Stage 5 Sprint Races",
+    "type": "toggle",
+    "img": "images/icons/sprint.png",
+    "codes": "group_5_sprint"
+  },
+  {
+    "name": "Stage 5 Street X Races",
+    "type": "toggle",
+    "img": "images/icons/streetx.png",
+    "codes": "group_5_streetx"
+  },
+  {
+    "name": "Stage 5 Drag Races",
+    "type": "toggle",
+    "img": "images/icons/drag.png",
+    "codes": "group_5_drag"
+  },
+  {
+    "name": "Stage 5 Drift Races",
+    "type": "toggle",
+    "img": "images/icons/drift.png",
+    "codes": "group_5_drift"
+  },
+  {
+    "name": "Stage 5 Sponsor Races",
+    "type": "toggle",
+    "img": "images/icons/sponsor.png",
+    "codes": "group_5_sponsor"
+  },
+  {
+    "name": "Stage 5 Finale",
+    "type": "toggle",
+    "img": "images/icons/finale.png",
+    "codes": "finale_5"
+  }
+]
