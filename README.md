@@ -11,7 +11,8 @@ reads the seed's career from slot data and shows what you can do next.
   when it is out of logic only for drag parts short (a sequence break), red when it is not, grey once
   checked. Races sharing a marker in the game share a pin, with a section each.
   Sponsor races have no check of their own (their checks are the stage's "Sponsor Race k" slots); their
-  pins are green when the race can be driven: its slot item held and a sponsor signable.
+  pins are green when the race can be driven: its slot item held and a sponsor signable. URL league races have no check of their own either: a league race's pin is green while it
+  can be driven, grey once no "URL Win" check of its stage is left.
 - **Career** - a board with the checks that have no place in the city: per stage the race-win and URL-win
   counts and the sponsor slots, and the performance parts as the part sanity option has them - a pin per
   shop category, a row of them per car under per-car part sanity, none when parts are not checks. A part

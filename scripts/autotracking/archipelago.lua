@@ -79,6 +79,20 @@ local function tick_section(location)
     end
 end
 
+-- A URL league race with no check of its own counts toward its stage's URL
+-- win checks: its pin section is cleared once none of them is left.
+local function clear_spent_league_pins()
+    for record, league in pairs(LOGIC.league) do
+        local code = TABLES.pins[record]
+        if code ~= nil and LOGIC.race[record] == nil and not LOGIC:url_win_open(league.stage) then
+            local section = Tracker:FindObjectForCode(code)
+            if section then
+                section.AvailableChestCount = 0
+            end
+        end
+    end
+end
+
 local function hints_key()
     return string.format("_read_hints_%d_%d", Archipelago.TeamNumber or 0, Archipelago.PlayerNumber)
 end
@@ -99,6 +113,7 @@ local function rebuild()
         LOGIC:check(id)
     end
     LOGIC:update()
+    clear_spent_league_pins()
     dirty.panel = false
     refresh_panel()
     bump_logic()
@@ -195,6 +210,10 @@ local function on_location(location_id)
     ROOM.checked[#ROOM.checked + 1] = location_id
     LOGIC:check(location_id)
     tick_section(location_id)
+    local win = TABLES.wins[location_id]
+    if win ~= nil and win[2] == "url_wins" then
+        clear_spent_league_pins()
+    end
     dirty.hints = true
     dirty.panel = true
     bump_logic()

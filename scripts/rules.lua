@@ -7,7 +7,7 @@
 --   colour     its access rule; the "^" in "^$race|61" means the rule returns
 --              an AccessibilityLevel (race and check below)
 --   grey       its section's chest count at 0: the room checked the location
---              (tick_section)
+--              (tick_section), or a league pin is spent (clear_spent_league_pins)
 --   highlight  a hint on it (redraw_hints), all in scripts/autotracking/archipelago.lua
 -- PopTracker re-evaluates rules when an item changes, not a Lua table, so the
 -- autotracker brings LOGIC's changes here by incrementing the "logic" counter
@@ -44,6 +44,9 @@ local function race_level(record)
     if location ~= nil and race_checks() and LOGIC:location_exists(location) then
         return accessibility(LOGIC.race_in_logic, record)
     end
+    if LOGIC.league[record] ~= nil and LOGIC.race[record] == nil then
+        return accessibility(LOGIC.league_race_open, record)
+    end
     if LOGIC.sponsor[record] ~= nil then
         return accessibility(LOGIC.sponsor_race_open, record)
     end
@@ -64,7 +67,8 @@ function race(record_text)
 end
 
 -- A visibility rule (a count, 0 or 1). With a seed tracked a pin shows only
--- the seed's races: records slot data names as races, sponsor races. Without one it shows every race. Either way a hidden race
+-- the seed's races: records slot data names as races, sponsor races or URL
+-- league races. Without one it shows every race. Either way a hidden race
 -- shows only while the buttons make it a race of the seed. A marker shared by
 -- several records shows while any of them does.
 function pin(...)
@@ -74,7 +78,7 @@ function pin(...)
         if TABLES.hidden[record] and not hidden_shown() then
             shown = false
         elseif LOGIC.ready then
-            shown = LOGIC.race[record] ~= nil or LOGIC.sponsor[record] ~= nil
+            shown = LOGIC.race[record] ~= nil or LOGIC.sponsor[record] ~= nil or LOGIC.league[record] ~= nil
         else
             shown = true
         end

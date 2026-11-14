@@ -341,6 +341,11 @@ local function shown_matches(slot_data, label)
             end
         end
     end
+    for _, seed_stage in pairs(slot_data.tracker.stages) do
+        for _, league_race in ipairs(seed_stage.league) do
+            named[league_race[1]] = true
+        end
+    end
     local hidden_shown = 0
     for record in pairs(TABLES.pins) do
         local want = named[record] and 1 or 0
@@ -917,6 +922,160 @@ frame()
 expect(LOGIC.cleared[blocked_stage] and slot_item.overlay == "" and slot_item.ItemState.held
     and stage_card.colour == "#40ff40",
     "receiving it clears the stage, lights the item and drops the mark")
+
+-- ---- URL league pins -------------------------------------------------------
+
+local function league_pins(room)
+    local open_seen, short_seen, spent_seen = 0, 0, 0
+    for _, step in ipairs(room.points) do
+        connect(room, step.items, {})
+        for record, league in pairs(LOGIC.league) do
+            if LOGIC.race[record] == nil and league.wins ~= nil and LOGIC:reached(league.stage)
+                    and LOGIC:region_open(record) then
+                local want = AccessibilityLevel.None
+                if LOGIC.opened[league.stage] >= league.wins then
+                    want = AccessibilityLevel.Normal
+                elseif LOGIC.out_of_logic.opened[league.stage] >= league.wins then
+                    want = AccessibilityLevel.SequenceBreak
+                end
+                expect(race(tostring(record)) == want and pin(tostring(record)) == 1, string.format(
+                    "%s: league race %d at %d wins, %d races open: %d", room.case, record, league.wins,
+                    LOGIC.opened[league.stage], race(tostring(record))))
+                if want == AccessibilityLevel.Normal then
+                    open_seen = open_seen + 1
+                elseif want == AccessibilityLevel.None then
+                    short_seen = short_seen + 1
+                end
+            end
+        end
+    end
+    for record, league in pairs(LOGIC.league) do
+        if LOGIC.race[record] == nil and league.wins ~= nil and race(tostring(record)) == AccessibilityLevel.Normal then
+            for _, location in ipairs(LOGIC.url_checks[league.stage]) do
+                handlers.location(location, "")
+            end
+            expect(Tracker:FindObjectForCode(TABLES.pins[record]).AvailableChestCount == 0,
+                "every URL win of its stage sent: a league race's pin is cleared")
+            spent_seen = spent_seen + 1
+            break
+        end
+    end
+    expect(open_seen > 0 and short_seen > 0 and spent_seen > 0, string.format(
+        "%s: league pins open past their threshold (%d) and not before it (%d)", room.case, open_seen, short_seen))
+end
+league_pins(default_room)
+league_pins(dofile(root .. "/tests/fixtures/full_missable.lua"))
+
+-- The league races of a stage that have no check of their own.
+local function league_only(stage)
+    local out = {}
+    for record, league in pairs(LOGIC.league) do
+        if league.stage == stage and LOGIC.race[record] == nil and TABLES.pins[record] then
+            out[#out + 1] = record
+        end
+    end
+    return out
+end
+
+local function url_wins_of(room, stage)
+    local out = {}
+    local exists = {}
+    for _, id in ipairs(room.locations) do
+        exists[id] = true
+    end
+    for location, win in pairs(TABLES.wins) do
+        if win[1] == stage and win[2] == "url_wins" and exists[location] then
+            out[#out + 1] = location
+        end
+    end
+    return out
+end
+
+-- Reconnecting to a room whose stage 2 URL wins are all sent, with a race and
+-- a race win sent too: the room's checked locations come back cleared.
+local reconnect_checked = url_wins_of(default_room, 2)
+local reconnect_race
+for location, record in pairs(default_room.slot_data.tracker.races) do
+    if TABLES.pins[record] and reconnect_race == nil then
+        reconnect_race = tonumber(location)
+        reconnect_checked[#reconnect_checked + 1] = reconnect_race
+    end
+end
+local reconnect_win
+for location, win in pairs(TABLES.wins) do
+    if win[1] == 3 and win[2] == "regular_wins" and win[3] == 1 then
+        reconnect_win = location
+    end
+end
+reconnect_checked[#reconnect_checked + 1] = reconnect_win
+Archipelago.CheckedLocations = reconnect_checked
+local reconnect_missing = {}
+local in_reconnect = {}
+for _, id in ipairs(reconnect_checked) do
+    in_reconnect[id] = true
+end
+for _, id in ipairs(default_room.locations) do
+    if not in_reconnect[id] then
+        reconnect_missing[#reconnect_missing + 1] = id
+    end
+end
+Archipelago.MissingLocations = reconnect_missing
+local connect_refreshes = 0
+local counted_refresh = refresh_panel
+refresh_panel = function()
+    connect_refreshes = connect_refreshes + 1
+    counted_refresh()
+end
+handlers.clear(default_room.slot_data)
+frame()
+refresh_panel = counted_refresh
+expect(connect_refreshes == 1, string.format("a connect refreshes the panel once (%d)", connect_refreshes))
+local spent = league_only(2)
+expect(#reconnect_checked > 3 and #spent > 0, "the reconnect scenario sends stage 2's URL wins")
+for _, record in ipairs(spent) do
+    expect(Tracker:FindObjectForCode(TABLES.pins[record]).AvailableChestCount == 0, string.format(
+        "reconnecting with every stage 2 URL win sent: league race %d's pin is cleared", record))
+end
+for _, record in ipairs(league_only(3)) do
+    expect(Tracker:FindObjectForCode(TABLES.pins[record]).AvailableChestCount == 1, string.format(
+        "reconnecting: stage 3's league race %d keeps its pin while its URL wins are open", record))
+end
+expect(Tracker:FindObjectForCode(TABLES.pins[LOGIC.record_of[reconnect_race]]).AvailableChestCount == 0,
+    "reconnecting: a sent race's pin is cleared")
+local reconnect_win_code = TABLES.board_sections[reconnect_win]
+expect(Tracker:FindObjectForCode(reconnect_win_code).AvailableChestCount == 0,
+    "reconnecting: a sent win's board section is cleared")
+for _, id in ipairs(reconnect_checked) do
+    expect(LOGIC.checked[id], string.format("reconnecting: location %d is checked in logic", id))
+end
+-- PopTracker's resync: the clear, then every checked location again.
+handlers.clear(default_room.slot_data)
+for _, id in ipairs(reconnect_checked) do
+    handlers.location(id, "")
+end
+expect(#ROOM.checked == #reconnect_checked, string.format(
+    "a resync keeps each checked location once (%d of %d)", #ROOM.checked, #reconnect_checked))
+
+-- A room with no URL win check at a stage: its league pins are cleared from connect.
+local without_url = {}
+local stage3_url = {}
+for _, id in ipairs(url_wins_of(default_room, 3)) do
+    stage3_url[id] = true
+end
+for _, id in ipairs(default_room.locations) do
+    if not stage3_url[id] then
+        without_url[#without_url + 1] = id
+    end
+end
+Archipelago.CheckedLocations = {}
+Archipelago.MissingLocations = without_url
+handlers.clear(default_room.slot_data)
+local no_url_pins = league_only(3)
+expect(#no_url_pins > 0, "the scenario has stage 3 league races")
+for _, record in ipairs(no_url_pins) do
+    expect(Tracker:FindObjectForCode(TABLES.pins[record]).AvailableChestCount == 0, string.format(
+        "a stage with no URL win checks: league race %d's pin is cleared at connect", record))
+end
 
 -- ---- the sponsor table -----------------------------------------------------
 
