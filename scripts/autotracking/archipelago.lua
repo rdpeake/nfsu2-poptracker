@@ -1,12 +1,15 @@
 -- The tracked Archipelago room: slot data, the items received and the
 -- locations checked, kept in ROOM so logic (LOGIC, scripts/logic.lua) can be
--- rebuilt when an option button changes; the room's hints.
+-- rebuilt when an option button changes; the room's hints; and the career as
+-- the NFSU2 client publishes it.
 --
 -- The handlers, registered at the bottom:
 --   clear             on_clear        reset the room, subscribe to its keys
 --   item              on_item
 --   location          on_location
 --   retrieved/reply   on_hints        _read_hints_<team>_<slot>
+--   retrieved/reply   on_career_key   nfsu2_<team>_<slot>_career, _offers, _live
+--   bounced           on_bounce       nfsu2_race, nfsu2_pos
 --   frame             on_frame        the redraws the handlers above defer
 --   option buttons    on_option       their value, the layouts, logic
 
@@ -93,8 +96,29 @@ local function clear_spent_league_pins()
     end
 end
 
+local CAREER_KEYS = { "career", "offers", "live" }
+
+local function career_key(name)
+    return string.format("nfsu2_%d_%d_%s", Archipelago.TeamNumber or 0, Archipelago.PlayerNumber, name)
+end
+
 local function hints_key()
     return string.format("_read_hints_%d_%d", Archipelago.TeamNumber or 0, Archipelago.PlayerNumber)
+end
+
+-- The sponsors the client reports signed, the only career fact logic reads.
+local function apply_signed_sponsors()
+    local career = ROOM.career
+    LOGIC.signed_sponsor = {}
+    if type(career) ~= "table" or type(career.sponsors) ~= "table" then
+        return
+    end
+    for stage_key, hash in pairs(career.sponsors) do
+        local stage = tonumber(stage_key)
+        if stage ~= nil then
+            LOGIC.signed_sponsor[stage] = hash
+        end
+    end
 end
 
 -- ---- connect ----------------------------------------------------------------
@@ -103,6 +127,7 @@ end
 -- button changes.
 local function rebuild()
     local message = LOGIC:reset(ROOM.slot_data, room_locations(), option_values())
+    apply_signed_sponsors()
     if ROOM.slot_data ~= nil then
         set_status(message)
     end
@@ -121,7 +146,7 @@ end
 
 -- A new connection: the room's options onto the buttons, every item and
 -- section reset, logic rebuilt from the checked locations; then ask for and
--- watch the hints.
+-- watch the hints and career keys.
 local function on_clear(slot_data)
     ROOM = { slot_data = slot_data, items = {}, checked = {} }
     applying = true
@@ -170,6 +195,9 @@ local function on_clear(slot_data)
     end
     bump_logic()
     local keys = { hints_key() }
+    for _, name in ipairs(CAREER_KEYS) do
+        keys[#keys + 1] = career_key(name)
+    end
     Archipelago:SetNotify(keys)
     Archipelago:Get(keys)
 end
@@ -274,6 +302,45 @@ local function on_hints(key, value)
     dirty.hints = true
 end
 
+-- ---- the client's career ----------------------------------------------------
+
+-- The signed sponsors reach logic, the rest is display (scripts/panel.lua).
+local function on_career_key(key, value)
+    for _, name in ipairs(CAREER_KEYS) do
+        if key == career_key(name) then
+            ROOM[name] = type(value) == "table" and value or nil
+            if name == "career" then
+                apply_signed_sponsors()
+                refresh_panel()
+                bump_logic()
+            else
+                show_client(name)
+            end
+            return
+        end
+    end
+end
+
+local function on_bounce(packet)
+    local data = type(packet) == "table" and packet.data or nil
+    if type(data) ~= "table" then
+        return
+    end
+    if data.type == "nfsu2_race" then
+        -- Only the start carries the laps, and an end has no field count: keep them from the race's earlier bounces.
+        local before = ROOM.race
+        if data.phase ~= "start" and before ~= nil and before.race == data.race then
+            data.laps = data.laps or before.laps
+            data.of = data.of or before.of
+        end
+        ROOM.race = data
+        show_client("race")
+    elseif data.type == "nfsu2_pos" and type(data.p) == "table" then
+        ROOM.position = { x = data.p[1], y = data.p[2], z = data.p[3], heading = data.h, speed = data.v }
+        show_client("position")
+    end
+end
+
 -- ---- the frame --------------------------------------------------------------
 
 local function on_frame()
@@ -312,4 +379,7 @@ if Archipelago then
     Archipelago:AddLocationHandler("nfsu2 location", on_location)
     Archipelago:AddRetrievedHandler("nfsu2 hints", on_hints)
     Archipelago:AddSetReplyHandler("nfsu2 hints", on_hints)
+    Archipelago:AddRetrievedHandler("nfsu2 career", on_career_key)
+    Archipelago:AddSetReplyHandler("nfsu2 career", on_career_key)
+    Archipelago:AddBouncedHandler("nfsu2 bounce", on_bounce)
 end

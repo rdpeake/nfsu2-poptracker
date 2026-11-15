@@ -28,7 +28,8 @@ apworld whose records, regions or race types disagree with `data/`.
 The pack's logic is static, keyed by fixed ids: `scripts/generated/tables.lua` holds what each location id
 and retail career record is (`packgen.tables()` names every table). At connect, slot data's `tracker`
 block says which record each location is and what each stage needs; the rules are then table lookups
-(`scripts/logic.lua`).
+(`scripts/logic.lua`). The game's offer quotas per stage are not in the apworld: `packgen.OFFER_QUOTAS`
+carries them from the retail stage settings.
 
 To refresh the fixtures after the apworld's logic changes, run `tests/make_fixtures.py` (its docstring
 names the environment it needs).

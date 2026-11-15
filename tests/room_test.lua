@@ -159,15 +159,17 @@ local function each_handler(list)
         end
     end
 end
-local retrieved_handlers, set_reply_handlers = {}, {}
+local retrieved_handlers, set_reply_handlers, bounced_handlers = {}, {}, {}
 handlers.retrieved = each_handler(retrieved_handlers)
 handlers.set_reply = each_handler(set_reply_handlers)
+handlers.bounced = each_handler(bounced_handlers)
 Archipelago = {
     AddClearHandler = function(_, _, f) handlers.clear = f end,
     AddItemHandler = function(_, _, f) handlers.item = f end,
     AddLocationHandler = function(_, _, f) handlers.location = f end,
     AddRetrievedHandler = function(_, _, f) table.insert(retrieved_handlers, f) end,
     AddSetReplyHandler = function(_, _, f) table.insert(set_reply_handlers, f) end,
+    AddBouncedHandler = function(_, _, f) table.insert(bounced_handlers, f) end,
     SetNotify = function(_, keys) handlers.notified = keys end,
     Get = function(_, keys) handlers.asked = keys end,
     PlayerNumber = 1,
@@ -1146,6 +1148,358 @@ for _, name in ipairs(dofile(root .. "/tests/fixtures/index.lua")) do
 end
 expect(sponsor_rows > 0 and sponsors > 0, string.format("the sponsor table covers %d sponsor races, %d sponsors",
     sponsor_rows, sponsors))
+
+-- ---- the client's career keys and bounces --------------------------------
+
+local function contains(text, part, what)
+    expect(text:find(part, 1, true) ~= nil, string.format("%s: %q in %q", what, part, text))
+end
+
+connect(default_room, {}, {})
+local career_keys_wanted = { "nfsu2_0_1_career", "nfsu2_0_1_offers", "nfsu2_0_1_live" }
+for _, key in ipairs(career_keys_wanted) do
+    local notified, asked = false, false
+    for _, watched in ipairs(handlers.notified) do
+        notified = notified or watched == key
+    end
+    for _, wanted in ipairs(handlers.asked) do
+        asked = asked or wanted == key
+    end
+    expect(notified and asked, "connecting asks for and watches " .. key)
+end
+contains(Tracker:FindObjectForCode("career_live").Name, "no client data", "before the keys arrive the career item says so")
+
+local offers_by_stage = default_room.slot_data.tracker.sponsor_offers
+local signed_stage = 2
+local signed = offers_by_stage[tostring(signed_stage)][2]
+handlers.retrieved("nfsu2_0_1_career", {
+    stage = 2,
+    sponsors = { [tostring(signed_stage)] = signed.hash },
+    dvds = { ["2"] = { 0, 1 } },
+    covers = { ["2"] = { 1, 5 } },
+})
+expect(ROOM.career ~= nil and ROOM.career.stage == 2, "the career key is kept in ROOM")
+expect(LOGIC.signed_sponsor[signed_stage] == signed.hash, "the career key sets the signed sponsor")
+local counted = LOGIC:stage_offers(signed_stage)
+expect(#counted == 1 and counted[1].sponsor == signed.sponsor, "the signed sponsor's offer alone counts")
+press("race_sanity", "full")
+press("race_sanity", "by_stage_and_type")
+expect(LOGIC.signed_sponsor[signed_stage] == signed.hash, "the signed sponsor survives a rebuild")
+contains(Tracker:FindObjectForCode("career_live").Name, "Stage: 2", "the career item names the current stage")
+expect(Tracker:FindObjectForCode("career_live").overlay == "S2", "the career item's badge is the current stage")
+contains(Tracker:FindObjectForCode("stage2").Name, "Stage 2 (current)", "the current stage's card says so")
+contains(Tracker:FindObjectForCode("stage2").Name, "DVDs: 0/1", "the stage card shows its DVDs")
+contains(Tracker:FindObjectForCode("stage2").Name, "Covers: 1/5", "the stage card shows its covers")
+expect(Tracker:FindObjectForCode("stage3").Name:find("current", 1, true) == nil, "another stage's card is not current")
+
+handlers.set_reply("nfsu2_0_1_career", { stage = 2, sponsors = {}, dvds = {}, covers = {} }, nil)
+expect(LOGIC.signed_sponsor[signed_stage] == nil, "a career key without the sponsor clears it")
+handlers.set_reply("nfsu2_0_1_career", { stage = 2, sponsors = { [tostring(signed_stage)] = signed.hash } }, nil)
+
+local offered = { 12, 40 }
+handlers.retrieved("nfsu2_0_1_offers", { offered = offered, unoffered = { 33 }, blocked = "dday-gate1-unset" })
+contains(Tracker:FindObjectForCode("career_offers").Name, "Offered: 2 (" .. TABLES.race_places[12], "the offers item lists the offered races")
+contains(Tracker:FindObjectForCode("career_offers").Name, "Unoffered: 1 (" .. TABLES.race_places[33] .. ")", "the offers item lists the unoffered races")
+contains(Tracker:FindObjectForCode("career_offers").Name, "Quota: 2 per race type, SUV 3, hidden 4",
+    "the offers item shows the stage's quota")
+contains(Tracker:FindObjectForCode("career_offers").Name, "Blocked: prologue not started", "the offers item says what blocks the offer list")
+expect(Tracker:FindObjectForCode("career_offers").overlay == "2" and Tracker:FindObjectForCode("career_offers").colour == "#ff4040", "a blocked offer list has a red count")
+
+handlers.set_reply("nfsu2_0_1_live",
+    { act = "free_roam", nbh = 1111178195, race = nil, car = 763140957, cash = 12000 }, nil)
+contains(Tracker:FindObjectForCode("career_live").Name, "Activity: free roam", "the career item shows the activity")
+contains(Tracker:FindObjectForCode("career_live").Name, "Area: Jackson Heights", "the career item names the neighbourhood")
+contains(Tracker:FindObjectForCode("career_live").Name, "Car: 3000GT", "the career item names the car")
+contains(Tracker:FindObjectForCode("career_live").Name, "Cash: $12,000", "the career item shows the cash")
+handlers.set_reply("nfsu2_0_1_live", { act = "race", nbh = 1111178195, race = 51, car = 763140957 }, nil)
+contains(Tracker:FindObjectForCode("career_live").Name, "Activity: race", "the career item shows a race")
+handlers.set_reply("nfsu2_0_2_live", { act = "menu" }, nil)
+contains(Tracker:FindObjectForCode("career_live").Name, "Activity: race", "another slot's key is ignored")
+
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "start", race = 51, leg = 1, legs = 1, laps = 2 } })
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "split", race = 51, leg = 1, legs = 1,
+    lap = 1, line = 0, t_ms = 61000, place = 2, of = 4, lap_ms = 61000 } })
+expect(ROOM.race.phase == "split" and ROOM.race.lap == 1 and ROOM.race.laps == 2 and ROOM.race.place == 2
+    and ROOM.race.of == 4, "a split keeps the phase, lap, laps and place")
+expect(Tracker:FindObjectForCode("career_race").Name == "Race: " .. TABLES.race_places[51] .. "; Phase: Running; Leg: 1/1",
+    "the race item shows the race, phase and leg, no per-split field: " .. Tracker:FindObjectForCode("career_race").Name)
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "finish", race = 51, leg = 1, legs = 1,
+    place = 1, t_ms = 125000 } })
+expect(ROOM.race.phase == "finish" and ROOM.race.of == 4, "a finish keeps the field count from the race's splits")
+contains(Tracker:FindObjectForCode("career_race").Name, "Phase: Finished; Leg: 1/1", "the race item shows the finish")
+expect(Tracker:FindObjectForCode("career_race").overlay == "", "a one-leg race has no badge")
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "ended", race = 159, leg = 1, legs = 2,
+    reason = "drag_totalled" } })
+contains(Tracker:FindObjectForCode("career_race").Name, "Phase: Ended: car wrecked; Leg: 1/2", "the race item says why a race ended")
+expect(Tracker:FindObjectForCode("career_race").overlay == "L1", "a multi-leg race's badge is the leg")
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_pos", p = { 1520, -340, 12 }, h = 270, v = 254 } })
+expect(ROOM.position and ROOM.position.x == 1520 and ROOM.position.y == -340 and ROOM.position.heading == 270
+    and ROOM.position.speed == 254, "a position bounce is kept")
+handlers.bounced({ cmd = "Bounced", data = { type = "other_game" } })
+handlers.bounced({ cmd = "Bounced" })
+expect(ROOM.race.race == 159, "a bounce of another stream changes nothing")
+
+connect(default_room, {}, {})
+expect(ROOM.career == nil and ROOM.race == nil and next(LOGIC.signed_sponsor) == nil,
+    "a new connection forgets the career until the keys arrive again")
+
+-- ---- the Stats tab ---------------------------------------------------------
+
+-- The stats fields: every value item stats_panel in layouts/tracker.json lists.
+local tracker_json = io.open(root .. "/layouts/tracker.json"):read("a")
+expect(tracker_json:find('"key": "stats_panel"', 1, true) ~= nil, "a tab shows the stats panel")
+local stats_codes = {}
+for code in tracker_json:gmatch('"stats_([%w_]+)"') do
+    if code ~= "panel" and not code:match("_label$") then
+        stats_codes[#stats_codes + 1] = code
+    end
+end
+local function is_lua_item(code)
+    for _, item in ipairs(lua_items) do
+        if item.CanProvideCodeFunc(item, code) then
+            return true
+        end
+    end
+    return false
+end
+expect(#stats_codes >= 16, "stats_panel lists the stats fields")
+for _, code in ipairs(stats_codes) do
+    expect(is_lua_item("stats_" .. code) and is_lua_item("stats_" .. code .. "_label"),
+        "the stats panel's field " .. code .. " has a label and a value item")
+    -- PopTracker shows no hover text for a nameless item, so a value never
+    -- takes over the status line.
+    expect(Tracker:FindObjectForCode("stats_" .. code).Name == ""
+        and Tracker:FindObjectForCode("stats_" .. code .. "_label").Name ~= "",
+        "the stats field " .. code .. "'s value item has no name, its label has one")
+end
+
+local function stat(code)
+    return Tracker:FindObjectForCode("stats_" .. code)
+end
+-- Every Lua item's change count, and which items changed since.
+local function all_changes()
+    local out = {}
+    for i, item in ipairs(lua_items) do
+        out[i] = item.changes
+    end
+    return out
+end
+local function items_changed(before)
+    local n = 0
+    for i, item in ipairs(lua_items) do
+        if item.changes ~= before[i] then
+            n = n + 1
+        end
+    end
+    return n
+end
+local function stat_writes()
+    local out = {}
+    for _, code in ipairs(stats_codes) do
+        out[code] = stat(code).changes
+    end
+    return out
+end
+local function rewritten(before)
+    local out = {}
+    for _, code in ipairs(stats_codes) do
+        if stat(code).changes ~= before[code] then
+            out[#out + 1] = code
+        end
+    end
+    table.sort(out)
+    return table.concat(out, ",")
+end
+
+connect(default_room, {}, {})
+local empty = true
+for _, code in ipairs(stats_codes) do
+    empty = empty and stat(code).overlay == "-"
+end
+expect(empty, "with no client data every stats field shows -")
+
+local panel_runs = 0
+local full_refresh = refresh_panel
+refresh_panel = function()
+    panel_runs = panel_runs + 1
+    full_refresh()
+end
+local stats_offers = default_room.slot_data.tracker.sponsor_offers["2"]
+handlers.retrieved("nfsu2_0_1_career", { stage = 2, sponsors = { ["2"] = stats_offers[3].hash },
+    dvds = { ["2"] = { 0, 1 } }, covers = {} })
+expect(panel_runs == 1, "the career key refreshes the whole panel")
+expect(stat("stage").overlay == "2", "stats: the stage")
+expect(stat("sponsor").overlay == stats_offers[3].sponsor:gsub("_", " "), "stats: the signed sponsor's name")
+expect(stat("quota").overlay == "2 per race type, SUV 3, hidden 4", "stats: the stage's quota")
+expect(stat("offered").overlay == "-" and stat("car").overlay == "-", "stats: fields of a key not yet read show -")
+
+local before = stat_writes()
+handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, cash = 12000 }, nil)
+expect(stat("activity").overlay == "free roam" and stat("area").overlay == "Jackson Heights"
+    and stat("car").overlay == "3000GT" and stat("cash").overlay == "$12,000", "stats: the live key's fields")
+expect(rewritten(before) == "activity,area,car,cash", "a live key writes only the live fields: " .. rewritten(before))
+before = stat_writes()
+handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, cash = 12000 }, nil)
+expect(rewritten(before) == "", "an unchanged live key writes nothing")
+local every_item = all_changes()
+handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, cash = 1250 }, nil)
+expect(rewritten(before) == "cash" and stat("cash").overlay == "$1,250", "a changed cash writes only the cash")
+expect(items_changed(every_item) == 2, string.format(
+    "a changed cash changes two Lua items, the career item and the cash (%d)", items_changed(every_item)))
+
+before = stat_writes()
+handlers.retrieved("nfsu2_0_1_offers", { offered = { 12, 40, 51 }, unoffered = {}, blocked = nil })
+expect(stat("offered").overlay == "3" and stat("unoffered").overlay == "0" and stat("blocked").overlay == "no",
+    "stats: the offered and unoffered counts, not blocked")
+expect(rewritten(before) == "blocked,offered,unoffered", "an offers key writes only the offers fields")
+
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "start", race = 51, leg = 1, legs = 1,
+    laps = 2 } })
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "split", race = 51, leg = 1, legs = 1,
+    lap = 1, line = 0, t_ms = 61000, place = 2, of = 4 } })
+expect(stat("race").overlay == TABLES.race_places[51] and stat("phase").overlay == "Running"
+    and stat("leg").overlay == "1/1" and stat("lap").overlay == "2/2" and stat("place").overlay == "2/4"
+    and stat("time").overlay == "1:01.000", "stats: a split's race fields")
+before = stat_writes()
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "split", race = 51, leg = 1, legs = 1,
+    lap = 1, line = 1, t_ms = 64500, place = 2, of = 4 } })
+expect(rewritten(before) == "time", "a split that moves only the time writes only the time")
+every_item = all_changes()
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "split", race = 51, leg = 1, legs = 1,
+    lap = 1, line = 2, t_ms = 66000, place = 2, of = 4 } })
+expect(items_changed(every_item) == 1, string.format(
+    "a split changes one Lua item, the time (%d)", items_changed(every_item)))
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "ended", race = 51, leg = 1, legs = 1,
+    reason = "abandoned" } })
+expect(stat("phase").overlay == "Ended: abandoned" and stat("place").overlay == "-", "stats: why a race ended")
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "ended", race = 51, leg = 1, legs = 1,
+    reason = "knocked_out" } })
+expect(stat("phase").overlay == "Ended: knocked out", "stats: an end reason in words")
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_race", phase = "ended", race = 51, leg = 1, legs = 1,
+    reason = "new_reason" } })
+expect(stat("phase").overlay == "Ended: new_reason", "stats: an end reason the pack does not know shows as sent")
+handlers.set_reply("nfsu2_0_1_offers", { offered = {}, unoffered = {}, blocked = "dday-race-b-current" }, nil)
+expect(stat("blocked").overlay == "prologue: garage next", "stats: what blocks the offer list, in words")
+handlers.set_reply("nfsu2_0_1_offers", { offered = {}, unoffered = {}, blocked = "new-block" }, nil)
+expect(stat("blocked").overlay == "new-block", "stats: a block the pack does not know shows as sent")
+handlers.bounced({ cmd = "Bounced", data = { type = "nfsu2_pos", p = { 1520, -340, 12 }, h = 270, v = 254 } })
+expect(stat("position").overlay == "1520, -340, 12, 270°, 91 km/h", "stats: the position, heading and speed")
+expect(panel_runs == 1, string.format("live, offers, race and position updates run no full refresh (%d)", panel_runs))
+refresh_panel = full_refresh
+
+connect(default_room, {}, {})
+expect(stat("stage").overlay == "-" and stat("position").overlay == "-" and stat("race").overlay == "-",
+    "a new connection empties the stats panel")
+handlers.retrieved("nfsu2_0_1_career", { stage = 2, sponsors = {} })
+expect(stat("sponsor").overlay == "none", "stats: no sponsor signed yet at a sponsor stage")
+handlers.retrieved("nfsu2_0_1_career", { stage = 6, sponsors = {} })
+expect(stat("stage").overlay == "finished", "stats: a finished career")
+contains(Tracker:FindObjectForCode("career_live").Name, "Stage: finished", "the career item says the career is finished")
+expect(stat("sponsor").overlay == "-", "stats: nothing to sign after the career")
+handlers.retrieved("nfsu2_0_1_career", { stage = 1, sponsors = {} })
+expect(stat("sponsor").overlay == "-", "stats: nothing to sign at a stage with no sponsors")
+
+-- ---- sponsor race pins -----------------------------------------------------
+
+local function sponsor_records(stage)
+    local out = {}
+    for record, sponsor in pairs(LOGIC.sponsor) do
+        if sponsor.stage == stage then
+            out[#out + 1] = record
+        end
+    end
+    table.sort(out)
+    return out
+end
+
+connect(default_room, default_last.items, {})
+local sponsor_stage = 2
+local open_races, inspect_races = 0, 0
+local unsigned_colour = {}
+for _, record in ipairs(sponsor_records(sponsor_stage)) do
+    local colour = race(tostring(record))
+    unsigned_colour[record] = colour
+    if colour == AccessibilityLevel.Normal then
+        open_races = open_races + 1
+    elseif colour == AccessibilityLevel.Inspect then
+        inspect_races = inspect_races + 1
+    end
+end
+expect(open_races > 0 and inspect_races == 0, string.format(
+    "before signing, sponsor races in logic are green, none blue (%d green, %d blue)", open_races, inspect_races))
+
+local stage_offers = default_room.slot_data.tracker.sponsor_offers[tostring(sponsor_stage)]
+local signed_offer = stage_offers[1]
+handlers.retrieved("nfsu2_0_1_career", { stage = sponsor_stage,
+    sponsors = { [tostring(sponsor_stage)] = signed_offer.hash } })
+local signed_races = {}
+for _, record in ipairs(signed_offer.races) do
+    signed_races[record] = true
+end
+local followed, closed, followed_open = 0, 0, 0
+for _, record in ipairs(sponsor_records(sponsor_stage)) do
+    local colour = race(tostring(record))
+    if signed_races[record] then
+        expect(colour == unsigned_colour[record], string.format(
+            "signed sponsor's race %d keeps the colour it had before signing", record))
+        followed = followed + 1
+        if colour == AccessibilityLevel.Normal then
+            followed_open = followed_open + 1
+        end
+    else
+        expect(colour == AccessibilityLevel.None, string.format("another sponsor's race %d is out of logic", record))
+        closed = closed + 1
+    end
+end
+expect(followed == 3 and followed_open > 0 and closed > 0, string.format(
+    "signed: %d races follow logic (%d green), %d are out of logic", followed, followed_open, closed))
+
+-- A1: a sponsor race needs a sponsor signable, as its slot checks do.
+local groups_left_out = {}
+for _, id in pairs(TABLES.group_items[sponsor_stage]) do
+    groups_left_out[id] = true
+end
+connect(default_room, default_last.items, groups_left_out)
+for _, id in pairs(TABLES.slot_items[sponsor_stage]) do
+    if not LOGIC:has(id) then
+        handlers.item(9000 + id % 1000, id, "")
+    end
+end
+expect(LOGIC:reached(sponsor_stage) and not LOGIC:signable(sponsor_stage),
+    "A1 scenario: the stage reached, no sponsor signable")
+for _, record in ipairs(sponsor_records(sponsor_stage)) do
+    expect(race(tostring(record)) == AccessibilityLevel.None, string.format(
+        "A1: sponsor race %d with no sponsor signable is out of logic", record))
+end
+
+-- A2: once signed, a race still opens with its lowest slot over every sponsor.
+local a2_stage = 3
+local a2_slots = TABLES.slot_items[a2_stage]
+connect(default_room, default_last.items, { [a2_slots[2]] = true, [a2_slots[3]] = true })
+if not LOGIC:has(a2_slots[1]) then
+    handlers.item(9999, a2_slots[1], "")
+end
+local a2_seen = 0
+for _, offer in ipairs(default_room.slot_data.tracker.sponsor_offers[tostring(a2_stage)]) do
+    handlers.set_reply("nfsu2_0_1_career", { stage = a2_stage, sponsors = { [tostring(a2_stage)] = offer.hash } }, nil)
+    for k, record in ipairs(offer.races) do
+        if k > 1 and LOGIC.sponsor[record].item == a2_slots[1] then
+            a2_seen = a2_seen + 1
+            expect(race(tostring(record)) == AccessibilityLevel.Normal, string.format(
+                "A2: %s's slot %d race %d opens with Sponsor Race 1 and is green", offer.sponsor, k, record))
+        end
+    end
+end
+expect(a2_seen > 0, "A2 scenario: some sponsor's later slot race opens with slot 1's item")
+
+-- Stages with no sponsors: their slot items say so and nothing else.
+for code, item in pairs(slot_items()) do
+    if TABLES.signable[item.ItemState.stage] == nil then
+        expect(item.Name == TABLES.item_names[TABLES.slot_items[item.ItemState.stage][item.ItemState.slot]] .. ": no sponsors"
+            and item.Name:find("opens", 1, true) == nil and item.overlay == "",
+            code .. ": a slot item of a stage with no sponsors says only that")
+    end
+end
 
 if failures > 0 then
     print(string.format("%d room checks failed", failures))

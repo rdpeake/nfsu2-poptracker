@@ -38,6 +38,21 @@ OPTIONS = ("race_sanity", "stage_exit_checks", "per_race_checks", "hidden_races"
            "sponsor_races", "perf_sanity", "perf_progressive")
 
 
+#: The game's offer quotas per stage, from the retail stage settings (bin
+#: 0x34A18, nfsu2.h circuitQuota..sprintQuota +0x30..+0x34, suvQuota +0x37):
+#: the most races of each plain race type, and of SUV races, the offer rebuild
+#: (0x00527D30) puts on the map. The apworld does not carry them; the hidden
+#: cap (+0x41) it does. URL races have no quota.
+OFFER_QUOTAS = {
+    0: {"race_type": 3, "suv": 3},
+    1: {"race_type": 1, "suv": 1},
+    2: {"race_type": 2, "suv": 3},
+    3: {"race_type": 3, "suv": 3},
+    4: {"race_type": 4, "suv": 3},
+    5: {"race_type": 4, "suv": 4},
+}
+
+
 class SyncError(Exception):
     """The apworld and the pack's data disagree, or the apworld breaks an
     assumption the pack's Lua is built on."""
@@ -396,7 +411,37 @@ def tables(world, data: dict, unlocks: dict, board_sections: dict[int, str]) -> 
         "car_slot_stage": {slot: game.career.garage_slot_stages[slot] for slot in garage_slots},
         "pins": pin_codes(data),
         "board_sections": board_sections,
+        **career_names(world),
+        "offer_quotas": offer_quotas(world),
     }
+
+
+def world_json(world, name: str) -> dict:
+    return json.loads(world.fingerprint_inputs[f"data/{name}.json"])
+
+
+def career_names(world) -> dict:
+    """The names of the hashes the client's live career key carries: the
+    neighbourhood the car is in and the active car, by unsigned hash. A
+    traffic car has no display text: its key names it."""
+    hoods = world_json(world, "neighbourhoods")["entries"]
+    cars = world_json(world, "items")["cars"]["items"]
+    return {
+        "neighbourhood_names": {int(hood["hash"], 16): title_case(hood["name"]) for hood in hoods},
+        "car_names": {int(car["key_hash"], 16): car["text"] or title_case(car["key"]) for car in cars},
+    }
+
+
+def offer_quotas(world) -> dict[int, dict]:
+    """Per stage, the offer quotas and the hidden-race cap."""
+    out = {}
+    for stage in world_json(world, "career_stages")["stages"]:
+        number = stage["stage_index"]
+        quota = dict(OFFER_QUOTAS[number])
+        if stage["hidden_cap"] >= 0:
+            quota["hidden"] = stage["hidden_cap"]
+        out[number] = quota
+    return out
 
 
 # ---- locations ---------------------------------------------------------------

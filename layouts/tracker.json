@@ -8,7 +8,10 @@
       "item_size": "32,32",
       "rows": [
         [
-          "status"
+          "status",
+          "career_live",
+          "career_offers",
+          "career_race"
         ]
       ]
     }
@@ -29,6 +32,131 @@
       "key": "unlock_grid"
     }
   },
+  "stats_panel": {
+    "type": "array",
+    "orientation": "horizontal",
+    "margin": "4,4",
+    "content": [
+      {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "1,1",
+        "item_size": "80,16",
+        "rows": [
+          [
+            "stats_stage_label"
+          ],
+          [
+            "stats_sponsor_label"
+          ],
+          [
+            "stats_activity_label"
+          ],
+          [
+            "stats_area_label"
+          ],
+          [
+            "stats_car_label"
+          ],
+          [
+            "stats_cash_label"
+          ],
+          [
+            "stats_offered_label"
+          ],
+          [
+            "stats_unoffered_label"
+          ],
+          [
+            "stats_quota_label"
+          ],
+          [
+            "stats_blocked_label"
+          ],
+          [
+            "stats_race_label"
+          ],
+          [
+            "stats_phase_label"
+          ],
+          [
+            "stats_leg_label"
+          ],
+          [
+            "stats_lap_label"
+          ],
+          [
+            "stats_place_label"
+          ],
+          [
+            "stats_time_label"
+          ],
+          [
+            "stats_position_label"
+          ]
+        ]
+      },
+      {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "1,1",
+        "item_size": "280,16",
+        "rows": [
+          [
+            "stats_stage"
+          ],
+          [
+            "stats_sponsor"
+          ],
+          [
+            "stats_activity"
+          ],
+          [
+            "stats_area"
+          ],
+          [
+            "stats_car"
+          ],
+          [
+            "stats_cash"
+          ],
+          [
+            "stats_offered"
+          ],
+          [
+            "stats_unoffered"
+          ],
+          [
+            "stats_quota"
+          ],
+          [
+            "stats_blocked"
+          ],
+          [
+            "stats_race"
+          ],
+          [
+            "stats_phase"
+          ],
+          [
+            "stats_leg"
+          ],
+          [
+            "stats_lap"
+          ],
+          [
+            "stats_place"
+          ],
+          [
+            "stats_time"
+          ],
+          [
+            "stats_position"
+          ]
+        ]
+      }
+    ]
+  },
   "maps": {
     "type": "tabbed",
     "tabs": [
@@ -46,6 +174,13 @@
         "content": {
           "type": "layout",
           "key": "career_board"
+        }
+      },
+      {
+        "title": "Stats",
+        "content": {
+          "type": "layout",
+          "key": "stats_panel"
         }
       }
     ]
