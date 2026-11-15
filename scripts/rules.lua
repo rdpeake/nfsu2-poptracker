@@ -15,6 +15,7 @@
 
 -- In logic, out of logic (only drag parts short), or neither, by one of
 -- Logic's tests; the out-of-logic view is asked only when logic says no.
+-- race() adds the other way to a SequenceBreak.
 local function accessibility(test, argument)
     if test(LOGIC, argument) then
         return AccessibilityLevel.Normal
@@ -56,13 +57,32 @@ local function race_level(record)
     return AccessibilityLevel.None
 end
 
--- A map pin's colour: its logic colour (race_level).
+-- A map pin's colour: its logic colour (race_level), or with the
+-- follow-offers button on and the game's offer list known:
+--   offered, in logic          Normal
+--   offered, not in logic      SequenceBreak, whatever logic says
+--   not offered, in logic      Inspect
+--   not offered, otherwise     its logic colour (SequenceBreak or None)
+-- So SequenceBreak is out_of_logic's (accessibility) or the game's offer.
 function race(record_text)
     if not LOGIC.ready then
         return AccessibilityLevel.Inspect
     end
     local record = tonumber(record_text)
     local colour = race_level(record)
+    local offered = ROOM.offered
+    if offered == nil or not view_toggle("follow_offers") then
+        return colour
+    end
+    if offered[record] then
+        if colour == AccessibilityLevel.Normal then
+            return colour
+        end
+        return AccessibilityLevel.SequenceBreak
+    end
+    if colour == AccessibilityLevel.Normal then
+        return AccessibilityLevel.Inspect
+    end
     return colour
 end
 

@@ -613,6 +613,9 @@
       ],
       [
         "perf_progressive"
+      ],
+      [
+        "follow_offers"
       ]
     ]
   }

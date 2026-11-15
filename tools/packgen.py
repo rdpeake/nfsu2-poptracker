@@ -37,6 +37,12 @@ PART_CAR_BOARD = "Performance parts: {category} (Car {car})"
 OPTIONS = ("race_sanity", "stage_exit_checks", "per_race_checks", "hidden_races", "suv_races",
            "sponsor_races", "perf_sanity", "perf_progressive")
 
+#: The pack's own view buttons, after the option buttons, off by default and
+#: never set from slot data: code -> name.
+VIEW_TOGGLES = {
+    "follow_offers": "Follow the Game's Offers",
+}
+
 
 #: The game's offer quotas per stage, from the retail stage settings (bin
 #: 0x34A18, nfsu2.h circuitQuota..sprintQuota +0x30..+0x34, suvQuota +0x37):
@@ -194,7 +200,7 @@ def read_options(world) -> dict[str, dict]:
 
 
 def option_items(options: dict) -> list[dict]:
-    """The option buttons: each a line of text, "Name: value", which
+    """The option and view buttons: each a line of text, "Name: value", which
     scripts/options.lua writes into its badge."""
     text_line = "images/icons/text_line.png"
     out = []
@@ -214,6 +220,9 @@ def option_items(options: dict) -> list[dict]:
         else:
             out.append({"name": option["display"], "type": "toggle", "img": text_line, "overlay_align": "left",
                         "codes": name, "initial_active_state": option["default"] == 1})
+    for code, display in VIEW_TOGGLES.items():
+        out.append({"name": display, "type": "toggle", "img": text_line, "overlay_align": "left",
+                    "codes": code, "initial_active_state": False})
     return out
 
 
@@ -413,6 +422,7 @@ def tables(world, data: dict, unlocks: dict, board_sections: dict[int, str]) -> 
         "board_sections": board_sections,
         **career_names(world),
         "offer_quotas": offer_quotas(world),
+        "view_toggles": VIEW_TOGGLES,
     }
 
 
@@ -737,6 +747,6 @@ def outputs(world, data_dir: Path) -> dict[str, str]:
             **part_pieces(part_rows),
             "options_grid": {"type": "itemgrid", "h_alignment": "left",
                              "item_margin": "1,1", "item_size": "250,16",
-                             "rows": [[code] for code in list(options)]},
+                             "rows": [[code] for code in list(options) + list(VIEW_TOGGLES)]},
         }),
     }

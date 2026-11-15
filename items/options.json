@@ -158,5 +158,13 @@
     "overlay_align": "left",
     "codes": "perf_progressive",
     "initial_active_state": true
+  },
+  {
+    "name": "Follow the Game's Offers",
+    "type": "toggle",
+    "img": "images/icons/text_line.png",
+    "overlay_align": "left",
+    "codes": "follow_offers",
+    "initial_active_state": false
   }
 ]

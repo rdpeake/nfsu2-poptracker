@@ -1,7 +1,9 @@
 -- The option buttons: a toggle per on/off option, a staged item per choice
 -- (items/options.json). They start at the apworld's defaults and take the
 -- room's values at connect; a player may flip them, which changes only what
--- the pack draws.
+-- the pack draws. Beside them the pack's view button, never set from slot
+-- data: follow_offers colours the pins by the game's offer list
+-- (scripts/rules.lua).
 --
 -- Rules read the buttons from `values`, which read_button keeps current, so
 -- a rule pass makes no item lookup.
@@ -25,6 +27,10 @@ function option(name)
     return values[name]
 end
 
+function view_toggle(name)
+    return values[name]
+end
+
 function option_values()
     local out = {}
     for name in pairs(TABLES.options) do
@@ -43,11 +49,11 @@ local function show_option(name)
     local value = values[name]
     local spec = TABLES.options[name]
     local text
-    if spec.keys then
+    if spec and spec.keys then
         text = spec.display .. ": " .. tostring(value)
     else
         local on = value == 1 or value == true
-        text = spec.display .. ": " .. (on and "Yes" or "No")
+        text = (spec and spec.display or TABLES.view_toggles[name]) .. ": " .. (on and "Yes" or "No")
         item:SetOverlayColor(on and "#ffffff" or "#a0a0a0")
     end
     item:SetOverlay(text)
@@ -81,6 +87,12 @@ for name, spec in pairs(TABLES.options) do
     defaults[name] = spec.default
 end
 set_options(defaults)
+
+for name in pairs(TABLES.view_toggles) do
+    local item = Tracker:FindObjectForCode(name)
+    values[name] = item ~= nil and item.Active == true
+    show_option(name)
+end
 
 -- A button changed: its value and its text. The watches that call this, and
 -- what each button changes after it, are in scripts/autotracking/archipelago.lua.

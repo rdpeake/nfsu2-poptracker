@@ -12,6 +12,7 @@
 --   bounced           on_bounce       nfsu2_race, nfsu2_pos
 --   frame             on_frame        the redraws the handlers above defer
 --   option buttons    on_option       their value, the layouts, logic
+--   view buttons      on_view         their value, then what each one shows
 
 for code, badge in pairs(TABLES.part_badges) do
     local item = Tracker:FindObjectForCode(code)
@@ -304,7 +305,37 @@ end
 
 -- ---- the client's career ----------------------------------------------------
 
--- The signed sponsors reach logic, the rest is display (scripts/panel.lua).
+-- The game's offered races as a set, for the pin rules.
+local function offered_set(offers)
+    if offers == nil then
+        return nil
+    end
+    local offered = {}
+    for _, record in ipairs(offers.offered or {}) do
+        offered[record] = true
+    end
+    return offered
+end
+
+local function same_set(a, b)
+    if a == nil or b == nil then
+        return a == b
+    end
+    for key in pairs(a) do
+        if not b[key] then
+            return false
+        end
+    end
+    for key in pairs(b) do
+        if not a[key] then
+            return false
+        end
+    end
+    return true
+end
+
+-- The signed sponsors reach logic, the offered races the pin colours under
+-- follow_offers, the rest is display (scripts/panel.lua).
 local function on_career_key(key, value)
     for _, name in ipairs(CAREER_KEYS) do
         if key == career_key(name) then
@@ -313,6 +344,13 @@ local function on_career_key(key, value)
                 apply_signed_sponsors()
                 refresh_panel()
                 bump_logic()
+            elseif name == "offers" then
+                local before = ROOM.offered
+                ROOM.offered = offered_set(ROOM.offers)
+                show_client("offers")
+                if view_toggle("follow_offers") and not same_set(before, ROOM.offered) then
+                    bump_logic()
+                end
             else
                 show_client(name)
             end
@@ -366,11 +404,20 @@ local function on_option(name)
     end
 end
 
+-- The view button (follow_offers): its value, then the pins redrawn.
+local function on_view(name)
+    read_button(name)
+    bump_logic()
+end
+
 -- ---- registration -----------------------------------------------------------
 
 ScriptHost:AddOnFrameHandler("nfsu2 redraw", on_frame)
 for name in pairs(TABLES.options) do
     ScriptHost:AddWatchForCode("nfsu2 option " .. name, name, on_option)
+end
+for name in pairs(TABLES.view_toggles) do
+    ScriptHost:AddWatchForCode("nfsu2 view " .. name, name, on_view)
 end
 
 if Archipelago then

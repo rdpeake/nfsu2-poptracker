@@ -15,6 +15,9 @@ reads the seed's career from slot data and shows what you can do next.
   reports the sponsor you signed, that sponsor's races follow logic and the other sponsors' races at the
   stage are red. URL league races have no check of their own either: a league race's pin is green while it
   can be driven, grey once no "URL Win" check of its stage is left.
+- **Follow the Game's Offers** (a view button, off by default): while the game client publishes its offer
+  list, a pin in logic the game does not offer is blue, and a race the game offers that is out of logic is
+  yellow. Without the client's data the pins follow logic alone.
 - **Career** - a board with the checks that have no place in the city: per stage the race-win and URL-win
   counts and the sponsor slots, and the performance parts as the part sanity option has them - a pin per
   shop category, a row of them per car under per-car part sanity, none when parts are not checks. A part
@@ -28,7 +31,8 @@ reads the seed's career from slot data and shows what you can do next.
 - **Options** - a button per seed option the pack reads, as "name: value" (Race Sanity, Stage Exit Checks,
   Per-Race Checks, Hidden Races, SUV Races, Sponsor Races, Performance Part Sanity, Progressive
   Performance Parts). They start at the apworld's defaults and take the room's settings when you connect;
-  flipping one changes only what the pack draws.
+  flipping one changes only what the pack draws. After them the pack's view button, off by default:
+  Follow the Game's Offers.
 - Next to each card, the stage's unlock items: the race groups, the sponsor slots and the finale. A sponsor
   slot or finale item marked "!" is one a stage's clear needs and you do not hold: one to hint. A sponsor
   slot's tooltip says whether its stage's clear needs it and which races it opens with each sponsor, or

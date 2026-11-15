@@ -212,6 +212,7 @@ expect(Tracker:FindObjectForCode("race_sanity").overlay == "Race Sanity: " .. de
     "a choice button reads name: value (" .. Tracker:FindObjectForCode("race_sanity").overlay .. ")")
 expect(Tracker:FindObjectForCode("per_race_checks").overlay == "Per-Race Checks: Yes",
     "a toggle button reads name: Yes")
+expect(Tracker:FindObjectForCode("follow_offers").overlay == "Follow the Game's Offers: No", "a view button reads name: No")
 
 -- Each part check's kind: a career check, or one garage slot's.
 local part_kind = {}
@@ -1243,6 +1244,19 @@ connect(default_room, {}, {})
 expect(ROOM.career == nil and ROOM.race == nil and next(LOGIC.signed_sponsor) == nil,
     "a new connection forgets the career until the keys arrive again")
 
+-- ---- the view buttons ------------------------------------------------------
+
+-- A player clicking a view button: its state changes, then PopTracker calls
+-- the watches for its code.
+local function flip(code, active)
+    Tracker:FindObjectForCode(code).Active = active
+    for _, watch in ipairs(watches) do
+        if watch.code == code then
+            watch.callback(code)
+        end
+    end
+end
+
 -- ---- the Stats tab ---------------------------------------------------------
 
 -- The stats fields: every value item stats_panel in layouts/tracker.json lists.
@@ -1500,6 +1514,89 @@ for code, item in pairs(slot_items()) do
             code .. ": a slot item of a stage with no sponsors says only that")
     end
 end
+
+-- ---- following the game's offers -------------------------------------------
+
+connect(default_room, default_last.items, groups_left_out)
+local plain_colours = {}
+local in_logic_record, out_of_logic_record
+for record in pairs(TABLES.pins) do
+    local colour = race(tostring(record))
+    plain_colours[record] = colour
+    if colour == AccessibilityLevel.Normal and in_logic_record == nil then
+        in_logic_record = record
+    elseif colour == AccessibilityLevel.None and LOGIC.race[record] and out_of_logic_record == nil then
+        out_of_logic_record = record
+    end
+end
+expect(in_logic_record ~= nil and out_of_logic_record ~= nil, "the scenario has pins in and out of logic")
+local function same_as_plain(what)
+    local moved = 0
+    for record, colour in pairs(plain_colours) do
+        if race(tostring(record)) ~= colour then
+            moved = moved + 1
+        end
+    end
+    expect(moved == 0, string.format("%s: pins keep their logic colours (%d moved)", what, moved))
+end
+flip("follow_offers", true)
+same_as_plain("follow offers on, no offers data")
+local tick = Tracker:FindObjectForCode("logic").AcquiredCount
+handlers.retrieved("nfsu2_0_1_offers", { offered = { out_of_logic_record }, unoffered = {} })
+expect(Tracker:FindObjectForCode("logic").AcquiredCount > tick, "with follow offers on an offers key redraws logic")
+expect(race(tostring(in_logic_record)) == AccessibilityLevel.Inspect, "in logic, not offered: Inspect")
+expect(race(tostring(out_of_logic_record)) == AccessibilityLevel.SequenceBreak,
+    "offered, out of logic: a sequence break")
+handlers.set_reply("nfsu2_0_1_offers", { offered = { in_logic_record }, unoffered = {} }, nil)
+expect(race(tostring(in_logic_record)) == AccessibilityLevel.Normal, "in logic and offered: Normal")
+tick = Tracker:FindObjectForCode("logic").AcquiredCount
+handlers.set_reply("nfsu2_0_1_offers", { offered = { in_logic_record }, unoffered = { 33 } }, nil)
+expect(Tracker:FindObjectForCode("logic").AcquiredCount == tick, "an offers key with the same offered races redraws no logic")
+expect(race(tostring(out_of_logic_record)) == plain_colours[out_of_logic_record],
+    "out of logic, not offered: its logic colour")
+flip("follow_offers", false)
+same_as_plain("follow offers off")
+connect(default_room, default_last.items, groups_left_out)
+flip("follow_offers", true)
+same_as_plain("follow offers on after a new connection")
+connect(default_room, default_last.items, {})
+local sponsor_green = {}
+for _, record in ipairs(sponsor_records(sponsor_stage)) do
+    sponsor_green[record] = race(tostring(record)) == AccessibilityLevel.Normal
+end
+handlers.retrieved("nfsu2_0_1_offers", { offered = { in_logic_record }, unoffered = {} })
+local sponsor_blue = 0
+for _, record in ipairs(sponsor_records(sponsor_stage)) do
+    if sponsor_green[record] then
+        expect(race(tostring(record)) == AccessibilityLevel.Inspect, string.format(
+            "follow offers before signing: sponsor race %d in logic, not offered, is Inspect", record))
+        sponsor_blue = sponsor_blue + 1
+    end
+end
+expect(sponsor_blue > 0, "the scenario has sponsor races in logic before signing")
+flip("follow_offers", false)
+
+-- A drag race without its parts (SequenceBreak by logic) under follow
+-- offers: offered it stays yellow, not offered it is not blue.
+local drag_point, drag_record
+for _, point in ipairs(default_room.points) do
+    connect(default_room, point.items, {})
+    for record in pairs(TABLES.pins) do
+        if drag_record == nil and race(tostring(record)) == AccessibilityLevel.SequenceBreak then
+            drag_point, drag_record = point, record
+        end
+    end
+end
+expect(drag_record ~= nil, "the default fixture has a point with a pin out of logic only for drag parts")
+connect(default_room, drag_point.items, {})
+flip("follow_offers", true)
+handlers.retrieved("nfsu2_0_1_offers", { offered = { drag_record }, unoffered = {} })
+expect(race(tostring(drag_record)) == AccessibilityLevel.SequenceBreak,
+    "follow offers: offered, out of logic only for drag parts, stays SequenceBreak")
+handlers.set_reply("nfsu2_0_1_offers", { offered = {}, unoffered = {} }, nil)
+expect(race(tostring(drag_record)) == AccessibilityLevel.SequenceBreak,
+    "follow offers: not offered, out of logic only for drag parts, keeps SequenceBreak, not Inspect")
+flip("follow_offers", false)
 
 if failures > 0 then
     print(string.format("%d room checks failed", failures))

@@ -10177,6 +10177,9 @@ return {
     [20064000] = "finale_4",
     [20065000] = "finale_5",
   },
+  view_toggles = {
+    follow_offers = "Follow the Game's Offers",
+  },
   wins = {
     [20058001] = {0, "regular_wins", 1},
     [20058002] = {0, "regular_wins", 2},
