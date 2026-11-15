@@ -12,6 +12,7 @@ Nothing under `tools/`, `tests/` or `data/` ships: `.gitattributes` marks them `
 | `tests/logic_test.lua` | replays `tests/fixtures/*.lua`: the pack's logic must agree with Archipelago's own at every point |
 | `tests/make_fixtures.py`, `tests/ap_core.py` | writes the fixtures from real seeds; needs an Archipelago checkout with this world (the script's docstring says how) |
 | `tests/room_test.lua` | the room handlers, option buttons and rule functions against a stand-in for PopTracker's Lua API |
+| `tests/acceptance_dump.lua`, `tests/acceptance.py` | live acceptance: appended to a test copy's `init.lua`, the dump prints what the running pack shows to `log.txt`; `acceptance.py` compares it with Universal Tracker's `--list` and the apworld's own numbers for the same received items |
 
 ## Syncing to the apworld
 

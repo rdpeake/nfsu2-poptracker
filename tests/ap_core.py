@@ -1,4 +1,5 @@
-"""An Archipelago core started in-process, for the fixtures writer: `NFSU2_AP_CORE` names a checkout whose worlds/ holds this
+"""An Archipelago core started in-process, for the fixtures writer and the
+acceptance check: `NFSU2_AP_CORE` names a checkout whose worlds/ holds this
 game's apworld, `NFSU2_AP_PYLIBS` its requirements (a pip --target tree).
 """
 
