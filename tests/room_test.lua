@@ -1207,13 +1207,18 @@ contains(Tracker:FindObjectForCode("career_offers").Name, "Blocked: prologue not
 expect(Tracker:FindObjectForCode("career_offers").overlay == "2" and Tracker:FindObjectForCode("career_offers").colour == "#ff4040", "a blocked offer list has a red count")
 
 handlers.set_reply("nfsu2_0_1_live",
-    { act = "free_roam", nbh = 1111178195, race = nil, car = 763140957, cash = 12000 }, nil)
+    { act = "free_roam", nbh = 1111178195, race = nil, car = 763140957, stars = 3.25, suv = true, cash = 12000 }, nil)
 contains(Tracker:FindObjectForCode("career_live").Name, "Activity: free roam", "the career item shows the activity")
 contains(Tracker:FindObjectForCode("career_live").Name, "Area: Jackson Heights", "the career item names the neighbourhood")
 contains(Tracker:FindObjectForCode("career_live").Name, "Car: 3000GT", "the career item names the car")
+contains(Tracker:FindObjectForCode("career_live").Name, "Stars: 3.25", "the career item shows the car's stars")
+contains(Tracker:FindObjectForCode("career_live").Name, "SUV: yes", "the career item says the car is an SUV")
 contains(Tracker:FindObjectForCode("career_live").Name, "Cash: $12,000", "the career item shows the cash")
 handlers.set_reply("nfsu2_0_1_live", { act = "race", nbh = 1111178195, race = 51, car = 763140957 }, nil)
 contains(Tracker:FindObjectForCode("career_live").Name, "Activity: race", "the career item shows a race")
+expect(not Tracker:FindObjectForCode("career_live").Name:find("Stars", 1, true)
+    and not Tracker:FindObjectForCode("career_live").Name:find("SUV", 1, true),
+    "the career item leaves out null stars and SUV")
 handlers.set_reply("nfsu2_0_2_live", { act = "menu" }, nil)
 contains(Tracker:FindObjectForCode("career_live").Name, "Activity: race", "another slot's key is ignored")
 
@@ -1348,13 +1353,30 @@ expect(stat("quota").overlay == "2 per race type, SUV 3, hidden 4", "stats: the 
 expect(stat("offered").overlay == "-" and stat("car").overlay == "-", "stats: fields of a key not yet read show -")
 
 local before = stat_writes()
-handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, cash = 12000 }, nil)
+handlers.set_reply("nfsu2_0_1_live",
+    { act = "free_roam", nbh = 1111178195, car = 763140957, stars = 3.25, suv = true, cash = 12000 }, nil)
 expect(stat("activity").overlay == "free roam" and stat("area").overlay == "Jackson Heights"
     and stat("car").overlay == "3000GT" and stat("cash").overlay == "$12,000", "stats: the live key's fields")
-expect(rewritten(before) == "activity,area,car,cash", "a live key writes only the live fields: " .. rewritten(before))
+expect(stat("stars").overlay == "3.25" and stat("suv").overlay == "yes", "stats: the car's stars and SUV")
+expect(rewritten(before) == "activity,area,car,cash,stars,suv",
+    "a live key writes only the live fields: " .. rewritten(before))
 before = stat_writes()
-handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, cash = 12000 }, nil)
+handlers.set_reply("nfsu2_0_1_live",
+    { act = "free_roam", nbh = 1111178195, car = 763140957, stars = 3.25, suv = true, cash = 12000 }, nil)
 expect(rewritten(before) == "", "an unchanged live key writes nothing")
+handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, stars = 0, suv = false,
+    cash = 12000 }, nil)
+expect(stat("stars").overlay == "0.00" and stat("suv").overlay == "no", "stats: 0 stars, not an SUV")
+handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, stars = 10, suv = false,
+    cash = 12000 }, nil)
+expect(stat("stars").overlay == "10.00", "stats: 10 stars")
+handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, stars = 1.39, suv = false,
+    cash = 12000 }, nil)
+expect(stat("stars").overlay == "1.39", "stats: stars to two decimals")
+handlers.set_reply("nfsu2_0_1_live", { act = "menu", cash = 12000 }, nil)
+expect(stat("stars").overlay == "-" and stat("suv").overlay == "-", "stats: null stars and SUV show -")
+handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, cash = 12000 }, nil)
+before = stat_writes()
 local every_item = all_changes()
 handlers.set_reply("nfsu2_0_1_live", { act = "free_roam", nbh = 1111178195, car = 763140957, cash = 1250 }, nil)
 expect(rewritten(before) == "cash" and stat("cash").overlay == "$1,250", "a changed cash writes only the cash")

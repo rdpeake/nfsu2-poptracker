@@ -192,6 +192,15 @@ local FIELDS = {
     { code = "car", label = "Car", key = "live", value = function(live)
         return live.car and (TABLES.car_names[live.car] or "unknown")
     end },
+    { code = "stars", label = "Stars", key = "live", value = function(live)
+        return type(live.stars) == "number" and string.format("%.2f", live.stars) or nil
+    end },
+    { code = "suv", label = "SUV", key = "live", value = function(live)
+        if type(live.suv) ~= "boolean" then
+            return nil
+        end
+        return live.suv and "yes" or "no"
+    end },
     { code = "cash", label = "Cash", key = "live", value = function(live)
         if live.cash == nil then
             return nil
@@ -303,7 +312,7 @@ local ROOM_ITEMS = {
     {
         item = panel_item("career_live", "images/icons/career_live.png", "Career: no client data"),
         title = "Career",
-        fields = { "stage", "sponsor", "activity", "area", "car", "cash" },
+        fields = { "stage", "sponsor", "activity", "area", "car", "stars", "suv", "cash" },
         badge = function()
             local career = ROOM.career
             return career and (career.stage == 6 and "END" or string.format("S%d", career.stage)) or "", "#ffffff"

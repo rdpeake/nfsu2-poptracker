@@ -38,10 +38,10 @@ reads the seed's career from slot data and shows what you can do next.
   slot's tooltip says whether its stage's clear needs it and which races it opens with each sponsor, or
   with the sponsor you signed once the game reports it.
 - **Room** - beside the status icon, what the game client publishes once it runs: **NOW** (stage, signed
-  sponsor, activity, area, car, cash; badge: the stage), **OFR** (the races the game offers and the
-  received races it leaves out, the stage's offer quota, what blocks the offer list; badge: races offered,
-  red while blocked) and **RCE** (the race in progress: race, phase, leg; badge: the leg of a multi-leg
-  race). The current stage's card says "(current)".
+  sponsor, activity, area, car, the car's visual stars, SUV or not, cash; badge: the stage), **OFR** (the
+  races the game offers and the received races it leaves out, the stage's offer quota, what blocks the
+  offer list; badge: races offered, red while blocked) and **RCE** (the race in progress: race, phase,
+  leg; badge: the leg of a multi-leg race). The current stage's card says "(current)".
 - **Stats** - a tab beside Bayview and Career: the room row's fields as a list, with the race's lap, place
   and time and the car's position, heading and speed. A field shows "-" until the client has sent it.
 - **Performance parts** - the part items you hold, in the form your seed uses: a count per category for

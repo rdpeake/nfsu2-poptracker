@@ -59,6 +59,12 @@
             "stats_car_label"
           ],
           [
+            "stats_stars_label"
+          ],
+          [
+            "stats_suv_label"
+          ],
+          [
             "stats_cash_label"
           ],
           [
@@ -116,6 +122,12 @@
           ],
           [
             "stats_car"
+          ],
+          [
+            "stats_stars"
+          ],
+          [
+            "stats_suv"
           ],
           [
             "stats_cash"
