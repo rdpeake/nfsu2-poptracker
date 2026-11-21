@@ -1,0 +1,12 @@
+{
+  "versions": [
+    {
+      "package_version": "0.1.0",
+      "download_url": "https://github.com/rdpeake/nfsu2-poptracker/releases/download/v0.1.0/nfsu2-poptracker-0.1.0.zip",
+      "sha256": "13a43e1745a2ee1f34c3e520953119017a127744b662ca8b0dd97a33c41d4af0",
+      "changelog": [
+        "- First release: Bayview map with a pin per race of the seed, stage panel, option buttons, Archipelago auto-tracking for nfsu2.apworld 0.1.0"
+      ]
+    }
+  ]
+}
