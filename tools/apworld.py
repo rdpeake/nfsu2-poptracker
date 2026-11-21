@@ -47,6 +47,7 @@ DEPENDS = (
     "data/showcase_offers.json",
     "data/showcases.json",
     "data/sponsors.json",
+    "data/visual_rating_bands.json",
     "docs/tracker_en.md",
 )
 
