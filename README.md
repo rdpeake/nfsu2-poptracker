@@ -10,13 +10,12 @@ A [PopTracker](https://github.com/black-sliver/PopTracker) pack for the Need for
 ## Install
 
 1. Install [PopTracker](https://github.com/black-sliver/PopTracker/releases) 0.32 or newer.
-2. Linux: install `zenity` (or `kdialog`). The AP button's input boxes need it.
-3. Download `nfsu2-poptracker-0.1.0.zip` from the
+2. Download `nfsu2-poptracker-0.1.0.zip` from the
    [v0.1.0 release page](https://github.com/rdpeake/nfsu2-poptracker/releases/tag/v0.1.0)
    ([direct link](https://github.com/rdpeake/nfsu2-poptracker/releases/download/v0.1.0/nfsu2-poptracker-0.1.0.zip)).
-4. Put the zip, unextracted, in PopTracker's `packs` folder: the one beside the PopTracker program,
-   `Documents/PopTracker/packs` (Windows) or `~/PopTracker/packs` (Linux).
-5. Start PopTracker.
+3. Put the zip, unextracted, in PopTracker's `packs` folder: the one beside `PopTracker.exe`, or
+   `Documents/PopTracker/packs`.
+4. Start PopTracker.
 
 ## Load and connect
 
