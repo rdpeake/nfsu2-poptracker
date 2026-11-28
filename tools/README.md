@@ -55,6 +55,9 @@ python3 tools/release.py 0.1.0 --recut [--dry-run]       # an unpublished releas
 python3 tools/release.py --check-published 0.1.0
 ```
 
+Before `release.py`, set the README's version lines: "Pack X: for nfsu2-apworld Y" (`synced.json`'s
+`world_version`) and the release page and zip links.
+
 The script's docstring gives the steps, the beta rule and the re-cut. `.gitattributes` decides what ships:
 a new path a player does not need gets an `export-ignore` line in the same commit. The maintainer then
 pushes the commits and the tag and uploads `dist/nfsu2-poptracker-VERSION.zip` as the GitHub release
